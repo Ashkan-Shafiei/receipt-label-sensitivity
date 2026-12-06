@@ -1,0 +1,15 @@
+seed: 42
+dataset: sroie
+fields: [company, date, address, total]
+split_targets: {reference: 200, gate_train: 300, development: 63, calibration: 63}
+duplicate_hamming_max: 4
+smoke: {gate_train: 20, development: 0}
+pilot: {gate_train: 60, development: 40}
+retrieval: {index: ocr_bm25, device: cpu, top_k: 2, max_context_tokens: 512}
+conditions:
+  smoke: [none, natural]
+  pilot: [none, natural, masked, contradictory]
+allow_official_test: false
+oracle_min_absolute_gain: 0.02
+pilot_min_helpful_fields: 8
+pilot_min_corrupted_fields: 8

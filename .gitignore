@@ -1,0 +1,44 @@
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets and API keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Datasets
+data/
+
+# AI models and checkpoints
+models/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.ckpt
+
+# Experiment outputs
+results/
+logs/
+outputs/
+wandb/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local IDE and AI agent settings
+.vscode/
+.claude/settings.local.json
+
+# Temporary files
+*.tmp
+*.log
+
+# Hugging Face cache
+.venv-cache/
