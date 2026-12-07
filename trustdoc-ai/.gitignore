@@ -13,3 +13,18 @@ __pycache__/
 *.pt
 *.pth
 *.part
+/.cache/
+/runs/
+/logs/
+/site*.private.json
+/build/
+/dist/
+!/src/trustdoc/data/
+!/src/trustdoc/data/*.py
+
+# Never commit corpora, archives, documents or credential files
+*.parquet
+*.zip
+*.pdf
+*.token
+/secrets/

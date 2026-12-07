@@ -34,7 +34,6 @@ wandb/
 
 # Local IDE and AI agent settings
 .vscode/
-.claude/settings.local.json
 
 # Temporary files
 *.tmp

@@ -1,5 +1,0 @@
-seed: 42
-dataset_config: configs/datasets.yaml
-hardware_config: configs/hardware.yaml
-pilot_config: configs/pilot.yaml
-dataset_batch_rows: 8
