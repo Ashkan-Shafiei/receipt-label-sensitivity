@@ -179,6 +179,20 @@ class DICLTests(unittest.TestCase):
                     for i in range(100) for demo in ("none", "conflict")]
             self.assertEqual(cells(rows, 500)[0]["present"], expected, events)
 
+    def test_budget_counts_each_job_once_and_queued_jobs_at_their_limit(self):
+        from pathlib import Path
+
+        path = Path(__file__).resolve().parents[1] / "scripts/dicl/submit.py"
+        spec = importlib.util.spec_from_file_location("dicl_submit", path)
+        submit = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(submit)
+        gpu = "gres/gpu=1"
+        running = f"2|td-q-train|RUNNING|50|10||{gpu}"
+        lines = [f"1|td-q-diagnose|COMPLETED|100|120|{gpu}|{gpu}", running, running,
+                 f"3|td-q-evaluate|PENDING|0|20||{gpu}", "4|td-q-report|PENDING|0|120||cpu=4",
+                 f"5|zsclip|RUNNING|9|999|{gpu}|{gpu}"]
+        self.assertEqual(submit.gpu_seconds(lines), 100 + 600 + 1200)
+
 
 if __name__ == "__main__":
     unittest.main()

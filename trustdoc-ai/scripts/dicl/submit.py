@@ -37,10 +37,20 @@ def header(script):
 
 def gpu_seconds_committed():
     """GPU seconds used by project jobs, plus the full limit of any not yet finished."""
+    user = getpass.getuser()
+    # A date-range query omits jobs still waiting on a dependency, so queued jobs are asked for by number.
+    queued = output("squeue", "-u", user, "-h", "-o", "%i").split()
+    form = "--format=JobID,JobName,State,ElapsedRaw,TimelimitRaw,AllocTRES,ReqTRES"
+    lines = output("sacct", "-u", user, "-S", "2026-12-01", "-X", "-nP", form).splitlines()
+    if queued:
+        lines += output("sacct", "-X", "-nP", "-j", ",".join(queued), form).splitlines()
+    return gpu_seconds(lines)
+
+
+def gpu_seconds(lines):
+    jobs = {line.split("|")[0]: line.split("|")[1:] for line in lines}
     total = 0
-    for line in output("sacct", "-u", getpass.getuser(), "-S", "2026-12-01", "-X", "-nP",
-                       "--format=JobName,State,ElapsedRaw,TimelimitRaw,AllocTRES,ReqTRES").splitlines():
-        name, state, elapsed, limit, allocated, requested = line.split("|")
+    for name, state, elapsed, limit, allocated, requested in jobs.values():
         if name.startswith("td-") and "gres/gpu" in allocated + requested:
             total += 60 * int(limit) if state in {"PENDING", "RUNNING"} else int(elapsed)
     return total
