@@ -132,6 +132,53 @@ class DICLTests(unittest.TestCase):
 
         self.assertFalse(decide({"E6": [({}, [])]}, config())["evaluated"])
 
+    def test_plain_request_drops_every_warning(self):
+        from trustdoc.dicl.demos import request
+
+        shown = [{"total": "12.00"}]
+        warned = str(request(("total",), shown))
+        plain = str(request(("total",), shown, warn=False))
+        self.assertIn("different purchase", warned)
+        for phrase in ("different purchase", "Other document", "format only"):
+            self.assertNotIn(phrase, plain)
+        self.assertIn("12.00", plain)
+
+    def test_hiding_a_piece_changes_only_that_piece(self):
+        from PIL import ImageChops
+
+        from trustdoc.dicl import synth
+
+        content = synth.content(200_000, 0)
+        names = []
+        original = synth.render(content, 200_000, pieces_of=names)
+        self.assertEqual({n.split(":")[0] for n in names}, {"company", "address", "date", "total"})
+        self.assertEqual(original.tobytes(), synth.render(content, 200_000).tobytes())
+        date = next(n for n in names if n.startswith("date"))
+        changed = ImageChops.difference(original, synth.render(content, 200_000, hide={date})).convert("L")
+        box = changed.point(lambda p: 255 if p > 25 else 0).getbbox()
+        self.assertIsNotNone(box)
+        self.assertLess(box[3] - box[1], original.height // 5)
+
+    def test_degrading_stays_near_the_box_and_needs_events_to_report_copying(self):
+        from PIL import Image, ImageChops, ImageDraw
+
+        from trustdoc.dicl.legibility import LEVELS, cells, degrade
+
+        page = Image.new("RGB", (200, 100), "white")
+        ImageDraw.Draw(page).text((50, 40), "123.45", fill="black")
+        for level in list(LEVELS)[1:]:
+            box = ImageChops.difference(page, degrade(page, [(50, 40, 90, 52)], level)).getbbox()
+            self.assertTrue(box[0] >= 47 and box[1] >= 37 and box[2] <= 93 and box[3] <= 55, (level, box))
+
+        def record(i, demo, copied):
+            return {"doc": f"d{i}", "field": "total", "dataset": "synth", "level": "hidden", "warn": "plain",
+                    "demo": demo, "copied": copied, "correct": 0.0, "null": 0.0, "other": 1.0 - copied}
+
+        for events, expected in ((0, False), (14, False), (20, True)):
+            rows = [record(i, demo, float(demo == "conflict" and i < events))
+                    for i in range(100) for demo in ("none", "conflict")]
+            self.assertEqual(cells(rows, 500)[0]["present"], expected, events)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -192,3 +192,13 @@ purchase. The `authority` condition only adds to that. The result is therefore
 "no measurable copying when the request already warns against it", not "the
 model does not copy". A request without the warning, and pages whose target
 value is hard to read, were not tested.
+
+## Amendment 3 (2026-12-08, found while training was running)
+
+**Font substitution in the rendered receipts.** The GPU node has no Liberation
+or Ubuntu fonts, and the renderer silently used the image library's default font
+instead. Training layouts 3, 4 and 5 therefore share one typeface, so training
+pages use four typefaces, not six. Held-out layouts 6 and 7 used their intended
+fonts (FreeMono, FreeSerif), which no training page uses. Checked by
+re-rendering one page of each layout. Pages and results are kept as produced.
+Rebuilding the rendered pages requires the same set of installed fonts.

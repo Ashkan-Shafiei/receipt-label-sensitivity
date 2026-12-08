@@ -51,6 +51,8 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--from-stage", choices=[g[0] for g in GRAPH], default="prepare",
                         help="resubmit this stage and everything after it")
+    parser.add_argument("--follow-up", action="store_true",
+                        help="submit only the legibility test, after the queued report job")
     args = parser.parse_args()
     if output("git", "-C", str(PROJECT), "status", "--porcelain", "--", "src", "scripts", "configs", "tests",
               "docs/methodology").strip():
@@ -60,7 +62,15 @@ def main():
     queue = [line.split(maxsplit=1) for line in output(
         "squeue", "-u", getpass.getuser(), "-h", "-o", "%i %j").splitlines() if line.strip()]
     active = [job for job, name in queue if name.startswith("td-q-")]
-    if active:
+    waiting_for = None
+    if args.follow_up:
+        if any(name == "td-q-legibility" for _, name in queue):
+            raise SystemExit("the follow-up is already queued or running")
+        waiting_for = next((job for job, name in queue if name == "td-q-report"), None)
+        if active and not waiting_for:
+            raise SystemExit(f"study jobs are queued without a report job to wait for: {active}")
+        graph = [("legibility", None, None)]
+    elif active:
         raise SystemExit(f"study jobs already queued or running: {active}")
     if len(queue) + len(graph) > SUBMIT_LIMIT:
         raise SystemExit(f"{len(queue)} jobs queued; {len(graph)} more would exceed the limit of {SUBMIT_LIMIT}")
@@ -95,15 +105,17 @@ def main():
         for name, kind, parent in graph:
             command = ["sbatch", "--parsable", "--kill-on-invalid-dep=yes",
                        f"--output={run}/logs/{name}-%j.out", f"--error={run}/logs/{name}-%j.err"]
-            if kind:
-                command.append(f"--dependency={kind}:{jobs[parent]['job']}")
+            dependency = f"{kind}:{jobs[parent]['job']}" if kind else None
+            if waiting_for:
+                dependency = f"afterany:{waiting_for}"
+            if dependency:
+                command.append(f"--dependency={dependency}")
             command += [str(source / "scripts/slurm/dicl" / f"{name}.sbatch"), str(source),
                         str(PROJECT / ".venv/bin/python"), str(PROJECT)]
             submitted = subprocess.run(command, capture_output=True, text=True, timeout=60)
             if submitted.returncode:
                 raise RuntimeError(f"sbatch rejected {name}: {submitted.stderr.strip()}")
-            jobs[name] = {"job": submitted.stdout.strip(),
-                          "dependency": f"{kind}:{jobs[parent]['job']}" if kind else None, **resources[name]}
+            jobs[name] = {"job": submitted.stdout.strip(), "dependency": dependency, **resources[name]}
     except Exception:
         for row in jobs.values():
             subprocess.run(["scancel", row["job"]], timeout=60)

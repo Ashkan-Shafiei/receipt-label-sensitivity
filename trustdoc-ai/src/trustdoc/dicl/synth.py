@@ -125,8 +125,12 @@ def wrap(draw, text, face, width):
     return lines + [current]
 
 
-def render(data, seed):
-    """Draw one receipt. Layout and degradation depend only on ``seed`` and the layout number."""
+def render(data, seed, hide=(), pieces_of=None):
+    """Draw one receipt. Layout and degradation depend only on ``seed`` and the layout number.
+
+    Printed pieces that reveal a field carry a name like ``total:3``. Names in
+    ``hide`` are drawn invisibly (to locate them); ``pieces_of`` collects all names.
+    """
     rng = Random(f"render-{seed}")
     layout = data["layout"]
     width, margin = 576, 28 + 6 * (layout % 3)
@@ -137,14 +141,26 @@ def render(data, seed):
     draw = ImageDraw.Draw(image)
     y = 30
 
-    def line(left, right=None, face=face, centre=False):
+    count = 0
+
+    def ink(tag):
+        nonlocal count
+        if tag is None:
+            return 0
+        count += 1
+        name = f"{tag}:{count}"
+        if pieces_of is not None:
+            pieces_of.append(name)
+        return 255 if name in hide else 0
+
+    def line(left, right=None, face=face, centre=False, tag=None):
         nonlocal y
         pieces = wrap(draw, left, face, width - 2 * margin) if right is None else [left]
         for piece in pieces:
             x = (width - draw.textlength(piece, font=face)) / 2 if centre else margin
-            draw.text((x, y), piece, font=face, fill=0)
+            draw.text((x, y), piece, font=face, fill=ink(tag) if right is None else 0)
             if right is not None:
-                draw.text((width - margin - draw.textlength(right, font=face), y), right, font=face, fill=0)
+                draw.text((width - margin - draw.textlength(right, font=face), y), right, font=face, fill=ink(tag))
             y += face.size + 9
 
     def rule():
@@ -158,13 +174,13 @@ def render(data, seed):
     show = lambda value: symbol + money(value, data["currency"])
     subtotal, tax, total, cash, change = amounts(data)
     when = f"Date: {data['date']}  {data['time']}"
-    line(data["company"], face=big, centre=centred)
-    line(data["address"], centre=centred)
+    line(data["company"], face=big, centre=centred, tag="company")
+    line(data["address"], centre=centred, tag="address")
     if layout in (1, 4, 7):
         line(f"Receipt No: {data['number']}")
-        line(when)
+        line(when, tag="date")
     else:
-        line(when)
+        line(when, tag="date")
         line(f"Invoice #{data['number']}")
     rule()
     for name, quantity, price in data["items"]:
@@ -174,12 +190,12 @@ def render(data, seed):
         else:
             line(f"{quantity}  {name}", show(quantity * price))
     rule()
-    line("Subtotal", show(subtotal))
+    line("Subtotal", show(subtotal), tag="total")
     if data["tax"]:
-        line(f"Tax {data['tax']}%", show(tax))
-    line(TOTAL_LABELS[layout % len(TOTAL_LABELS)], show(total), face=big if layout % 2 == 0 else face)
-    line("CASH", show(cash))
-    line("CHANGE", show(change))
+        line(f"Tax {data['tax']}%", show(tax), tag="total")
+    line(TOTAL_LABELS[layout % len(TOTAL_LABELS)], show(total), face=big if layout % 2 == 0 else face, tag="total")
+    line("CASH", show(cash), tag="total")
+    line("CHANGE", show(change), tag="total")
     rule()
     line(f"TOTAL ITEMS: {sum(q for _, q, _ in data['items'])}")
     line("THANK YOU, PLEASE COME AGAIN", centre=True)
