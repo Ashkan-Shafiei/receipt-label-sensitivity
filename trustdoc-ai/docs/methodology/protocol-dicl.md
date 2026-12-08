@@ -202,3 +202,16 @@ pages use four typefaces, not six. Held-out layouts 6 and 7 used their intended
 fonts (FreeMono, FreeSerif), which no training page uses. Checked by
 re-rendering one page of each layout. Pages and results are kept as produced.
 Rebuilding the rendered pages requires the same set of installed fonts.
+
+## Amendment 4 (2026-12-08, found in the AI check of the page pairs)
+
+**Degradation is not always identical within a pair.** The renderer draws the
+noise strength after drawing one random number per pixel. When an edited name or
+address wraps onto a different number of lines, the page height changes, and so
+does the noise strength (it ranges from 0.02 to 0.10). This affects 51 of 600
+training pairs, 9 of 100 development pairs and 23 of 200 evaluation pairs
+(median difference in strength about 0.02, largest 0.08). No control page is
+affected. An affected pair therefore differs in noise as well as in the edited
+field. Pages and results are kept as produced, and the renderer is unchanged
+while queued jobs use it. Whether the evaluation results change when the 23
+pairs are left out has not been checked yet; if reported, that check is post hoc.
