@@ -1,6 +1,6 @@
 # TrustDoc AI
 
-TrustDoc studies when examples from other documents help a frozen model extract fields and when those fields need review. The current workflow checks syntax, field types and evidence from the target document independently.
+TrustDoc is a research prototype that studies when examples from other documents help a frozen model extract fields and when those fields need review. It checks syntax, field types and evidence from the target document independently. It is not validated for production use.
 
 ```mermaid
 flowchart LR
@@ -13,17 +13,21 @@ flowchart LR
     F --> G[Extracted fields or review]
 ```
 
-| Historical study | Image only | Structure examples | Full examples |
-|---|---:|---:|---:|
-| CVEG 2.0 SROIE development, 252 annotated fields | 49.60% | 58.73% | 59.52% |
-| CVEG 2.1 SROIE official test, 1,444 annotated fields | 43.70% | 53.95% | 56.44% |
-| CVEG 2.1 CORD official test, 32 scorable totals | 12.50% | 12.50% | 12.50% |
+<!-- recovery-status:start -->
+## Current status (recovery study)
 
-All values are normalized field exact match. The CVEG 2.1 learned router missed its development acceptance criteria. Both CORD augmentation arms fell back to the image-only result. CVEG 3.0 treats those two official test sets as previously examined. [CVEG 2.0](trustdoc-ai/docs/development-results.md) · [CVEG 2.1](trustdoc-ai/docs/followup-v21-results.md) · [CVEG 3.0](trustdoc-ai/docs/cveg3/README.md)
+An audit found that two headline results do not hold. A repaired re-test is in progress; no new result is claimed yet.
 
-The separate CUAD extension evaluates clause spans on official contracts. The local demo supports a contract template with page evidence and review. [CUAD study](trustdoc-ai/docs/cuad/README.md)
+| Historical study | Image only | Structure examples | Full examples | Status |
+|---|---:|---:|---:|---|
+| CVEG 2.0 SROIE development, 252 fields | 49.60% | 58.73% | 59.52% | Confounded by output typing |
+| CVEG 2.1 SROIE official test, 1,444 fields | 43.70% | 53.95% | 56.44% | Confounded by output typing; the structure gain falls to +0.48 pp once corrected |
+| CVEG 2.1 CORD official test, 32 totals | 12.50% | 12.50% | 12.50% | **Invalid**: the model copied the request; no arm extracted |
 
-The publication follow-up diagnoses the vision failure, compares pretrained baselines, and reports the counterfactual selection result. [Publication validation](trustdoc-ai/docs/publication/README.md)
+[Integrity report](trustdoc-ai/docs/audit/scientific-integrity-report.md) · [Recovery protocol](trustdoc-ai/docs/recovery/protocol.md) · [Reproduce](trustdoc-ai/docs/recovery/reproduce.md)
+<!-- recovery-status:end -->
+
+Earlier study notes, kept as history: [CVEG 2.0](trustdoc-ai/docs/development-results.md) · [CVEG 2.1](trustdoc-ai/docs/followup-v21-results.md) · [CVEG 3.0](trustdoc-ai/docs/cveg3/README.md) · [CUAD](trustdoc-ai/docs/cuad/README.md) · [Publication follow-up](trustdoc-ai/docs/publication/README.md). Their statements about retrieval benefit are superseded by the integrity report.
 
 ## Local demo
 

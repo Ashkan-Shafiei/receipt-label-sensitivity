@@ -1,6 +1,7 @@
 """Receipt cohorts fixed by ``docs/recovery/protocol.md``. Labels stay out of inference inputs."""
 
 from functools import cached_property
+import os
 from pathlib import Path
 
 from trustdoc.experiment import load_ocr
@@ -10,6 +11,15 @@ from trustdoc.storage import identity, read_json
 DUPLICATE_THRESHOLD = 4
 SELECTION_SIZE = 40
 CORD_CONFIRMATION = 200
+
+
+def smoke_limit():
+    """Documents per cohort in an end-to-end smoke run (0 otherwise).
+
+    A smoke run never shows a confirmation document to a model: confirmation is
+    redirected to development documents.
+    """
+    return int(os.environ.get("TD_SMOKE_LIMIT", 0))
 
 
 def hash_order(keys):
@@ -35,9 +45,14 @@ class SROIE:
         return sorted(k for k, row in self.docs.items() if row["experimental_split"] == name)
 
     def cohort(self, name):
+        limit = smoke_limit()
+        if limit and name == "confirmation":
+            name = "development"
         if name == "selection":
-            return hash_order(self.split("gate_train"))[:SELECTION_SIZE]
-        return self.split({"confirmation": "calibration"}.get(name, name))
+            keys = hash_order(self.split("gate_train"))[:SELECTION_SIZE]
+        else:
+            keys = self.split({"confirmation": "calibration"}.get(name, name))
+        return keys[:limit] if limit and name != "reference" else keys
 
     def image(self, key):
         return self.prepare / self.docs[key]["image_path"]
@@ -73,6 +88,13 @@ class CORD:
         return hash_order(usable)
 
     def cohort(self, name):
+        limit = smoke_limit()
+        if limit and name != "reference":
+            name = "development" if name == "confirmation" else name
+            return self._cohort(name)[:limit]
+        return self._cohort(name)
+
+    def _cohort(self, name):
         if name == "development":
             return sorted(k for k, row in self.docs.items() if row["split"] == "validation")
         ordered = self._train_order()
