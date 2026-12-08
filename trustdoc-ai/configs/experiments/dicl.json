@@ -1,0 +1,28 @@
+{
+  "version": "dicl-v1",
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "max_pixels": 524288,
+  "max_new_tokens": 192,
+  "batch": 8,
+  "lora": {"r": 16, "alpha": 32, "dropout": 0.05},
+  "learning_rate": 0.0001,
+  "warmup": 0.05,
+  "forwards_per_step": 8,
+  "delta": 1.0,
+  "lambdas": [0.3, 1.0],
+  "pilot_fraction": 0.25,
+  "gate": {"copy_rate": 0.03, "copy_events": 15, "valid_output": 0.95},
+  "acceptance": {"relative_reduction": 0.3, "absolute_reduction": 0.01, "accuracy_margin": 0.01},
+  "bootstrap_draws": 10000,
+  "gpu_cap_seconds": 259200,
+  "gpu_seconds_before": 51887,
+  "counts": {
+    "cord_pool": 150,
+    "synth_train": 600, "synth_pool": 200, "synth_dev": 100, "synth_eval": 200,
+    "fatura_train": 300, "fatura_pool": 200, "fatura_dev": 60, "fatura_eval": 300,
+    "wild_pool": 300,
+    "coru_pool": 200, "coru_eval": 400,
+    "review": 40
+  }
+}
