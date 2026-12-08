@@ -16,15 +16,28 @@ flowchart LR
 <!-- recovery-status:start -->
 ## Current status (recovery study)
 
-An audit found that two headline results do not hold. A repaired re-test is in progress; no new result is claimed yet.
+| Historical result | Status |
+|---|---|
+| SROIE: structure examples add 10 points over image only | **Invalid** as a retrieval effect: output-typing artifact |
+| CORD test, 12.50% in all three arms | **Invalid**: the model copied the request; no arm extracted |
+| CUAD text-rule span F1, full-example guidance above target-only | Verified arithmetic; project metric, not the publisher's |
+| SmolVLM2 receipt replication | Inconclusive: dominated by fallback |
 
-| Historical study | Image only | Structure examples | Full examples | Status |
-|---|---:|---:|---:|---|
-| CVEG 2.0 SROIE development, 252 fields | 49.60% | 58.73% | 59.52% | Confounded by output typing |
-| CVEG 2.1 SROIE official test, 1,444 fields | 43.70% | 53.95% | 56.44% | Confounded by output typing; the structure gain falls to +0.48 pp once corrected |
-| CVEG 2.1 CORD official test, 32 totals | 12.50% | 12.50% | 12.50% | **Invalid**: the model copied the request; no arm extracted |
+Confirmed under pre-registered rules:
 
-[Integrity report](trustdoc-ai/docs/audit/scientific-integrity-report.md) · [Recovery protocol](trustdoc-ai/docs/recovery/protocol.md) · [Reproduce](trustdoc-ai/docs/recovery/reproduce.md)
+- Full example guidance on cord/confirmation: +7.50 pp exact match, 95% interval [+3.00, +12.50]
+- Full-example guidance over target-only contract rules: +5.67 pp span F1, interval [+1.61, +10.27] (55 contracts)
+- Repaired contract-page vision (natural_1310k) vs historical: +18.71 pp quote F1, interval [+9.29, +27.82]
+
+Tested and not supported:
+
+- Structure-only example guidance on cord/confirmation: -1.00 pp exact match, 95% interval [-4.50, +2.50] — no benefit may be claimed
+- Structure-only example guidance on sroie/confirmation: -0.40 pp exact match, 95% interval [-4.55, +2.87] — no benefit may be claimed
+- Full example guidance on sroie/confirmation: +1.59 pp exact match, 95% interval [-1.17, +4.74] — no benefit may be claimed
+- Evidence-completeness selection vs static_V on cord/confirmation: +0.00 pp
+- Evidence-completeness selection vs static_V on sroie/confirmation: +0.79 pp
+
+[Integrity report](trustdoc-ai/docs/audit/scientific-integrity-report.md) · [Recovery results](trustdoc-ai/docs/recovery/results.md) · [Manuscript draft](trustdoc-ai/docs/recovery/manuscript.md) · [Reproduce](trustdoc-ai/docs/recovery/reproduce.md)
 <!-- recovery-status:end -->
 
 Earlier study notes, kept as history: [CVEG 2.0](trustdoc-ai/docs/development-results.md) · [CVEG 2.1](trustdoc-ai/docs/followup-v21-results.md) · [CVEG 3.0](trustdoc-ai/docs/cveg3/README.md) · [CUAD](trustdoc-ai/docs/cuad/README.md) · [Publication follow-up](trustdoc-ai/docs/publication/README.md). Their statements about retrieval benefit are superseded by the integrity report.
