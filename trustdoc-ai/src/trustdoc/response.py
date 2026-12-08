@@ -67,7 +67,8 @@ def _decode(text):
     """Return ``(object, recoveries)``; numbers stay as the digits the model printed."""
     recoveries = []
     text = text.strip()
-    fence = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n?```", text, flags=re.S | re.I)
+    # Generation stops at the closing brace, so a fence the model opened is often never closed.
+    fence = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)(?:\r?\n?```)?", text, flags=re.S | re.I)
     if fence:
         text = fence[1].strip()
         recoveries.append("markdown_fence")

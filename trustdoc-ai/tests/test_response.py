@@ -51,6 +51,16 @@ class ResponseContractTests(unittest.TestCase):
                                  normalizer=amount_normalizer("cord-id-mixed"))
         self.assertEqual(response.normalized["total_amount"], "59500")
 
+class UnclosedFenceTests(unittest.TestCase):
+    def test_generation_stopped_at_the_brace_leaves_a_readable_answer(self):
+        response = read_response('```json\n{"total": "9.00"}\n', ("total",))
+        self.assertTrue(response.valid)
+        self.assertEqual(response.values["total"], "9.00")
+        self.assertIn("markdown_fence", response.recoveries)
+
+    def test_an_incomplete_object_is_still_invalid(self):
+        self.assertFalse(read_response('```json\n{"total": "9.0', ("total",)).valid)
+
 
 if __name__ == "__main__":
     unittest.main()
