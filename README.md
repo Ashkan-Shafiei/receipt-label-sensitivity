@@ -25,7 +25,7 @@ flowchart LR
 
 Confirmed under pre-registered rules:
 
-- Full example guidance on cord/confirmation: +7.50 pp exact match, 95% interval [+3.00, +12.50]
+- Full example guidance on cord/confirmation: +7.50 pp exact match, 95% interval [+3.00, +12.50]. Caveat (post-hoc): on the 24 receipts whose examples print the same total the gain is +29.17 pp, and on the other 176 it is +4.55 pp [+0.00, +9.09]
 - Full-example guidance over target-only contract rules: +5.67 pp span F1, interval [+1.61, +10.27] (55 contracts)
 - Repaired contract-page vision (natural_1310k) vs historical: +18.71 pp quote F1, interval [+9.29, +27.82]
 
@@ -34,6 +34,10 @@ Tested and not supported:
 - Structure-only example guidance on cord/confirmation: -1.00 pp exact match, 95% interval [-4.50, +2.50] — no benefit may be claimed
 - Structure-only example guidance on sroie/confirmation: -0.40 pp exact match, 95% interval [-4.55, +2.87] — no benefit may be claimed
 - Full example guidance on sroie/confirmation: +1.59 pp exact match, 95% interval [-1.17, +4.74] — no benefit may be claimed
+- Second family (internvl), structure-only example guidance on cord/confirmation: +0.50 pp, 95% interval [-4.00, +5.00] — no benefit may be claimed
+- Second family (internvl), full example guidance on cord/confirmation: -2.00 pp, 95% interval [-7.00, +3.00] — no benefit may be claimed
+- Second family (internvl), structure-only example guidance on sroie/confirmation: +0.40 pp, 95% interval [-2.94, +3.88] — no benefit may be claimed
+- Second family (internvl), full example guidance on sroie/confirmation: +1.98 pp, 95% interval [-2.61, +6.56] — no benefit may be claimed
 - Evidence-completeness selection vs static_V on cord/confirmation: +0.00 pp
 - Evidence-completeness selection vs static_V on sroie/confirmation: +0.79 pp
 
