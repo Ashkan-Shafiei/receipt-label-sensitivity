@@ -31,6 +31,7 @@ jobs:
       - run: python -m compileall -q src scripts
       - run: bash -n scripts/slurm/cpu.sbatch && bash -n scripts/slurm/gpu.sbatch
       - run: for f in scripts/slurm/phases/*; do bash -n "$f"; done
+      - run: for f in scripts/slurm/dicl/*; do bash -n "$f"; done
       - run: python -m unittest discover -s tests -v
   report-demo:
     runs-on: ubuntu-latest

@@ -25,6 +25,7 @@ checkpoints/
 
 # Experiment outputs
 results/
+!trustdoc-ai/docs/results/
 logs/
 outputs/
 wandb/

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=td-q-prepare
+#SBATCH --partition=A100
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+#SBATCH --time=240
+#SBATCH --no-requeue
+. "$1/scripts/slurm/dicl/common.sh"
+stage prepare
