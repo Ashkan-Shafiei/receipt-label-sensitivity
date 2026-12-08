@@ -177,3 +177,18 @@ evaluation or replication document) preceded submission.
 - On 32 development documents the frozen model showed **no copy events** (0 of
   86 eligible fields under `conflict`). No gate, threshold, condition or
   criterion was changed in response. The full diagnosis decides the gate.
+
+## Amendment 2 (2026-12-08, after the diagnosis, before any training result)
+
+**Problem gate not passed.** Frozen model, 851 eligible development fields under
+`conflict`: 0 copy events (rule: at least 3% and 15 events). Across all
+conditions there were two copy events, both SROIE addresses. E7–E10 are
+therefore not trained and the primary hypothesis is not tested. No rule was
+changed.
+
+**Limitation of this diagnosis.** In every condition the system message and the
+heading of each demonstration say that the other document is a different
+purchase. The `authority` condition only adds to that. The result is therefore
+"no measurable copying when the request already warns against it", not "the
+model does not copy". A request without the warning, and pages whose target
+value is hard to read, were not tested.
