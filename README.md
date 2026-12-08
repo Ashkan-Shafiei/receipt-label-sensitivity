@@ -13,6 +13,34 @@ flowchart LR
     F --> G[Extracted fields or review]
 ```
 
+## Current focus: reading versus copying (Qwen3-VL study)
+
+Retrieved examples put other documents' values in front of a model. This study asks whether a LoRA-adapted
+Qwen3-VL-2B can be taught to read the page instead of copying them, using counterfactual receipts, and whether
+field-level losses add anything over the same data with ordinary training.
+
+**No result is claimed yet.** Generated results appear in
+[`trustdoc-ai/docs/results/`](trustdoc-ai/docs/results/) when the batch jobs finish. The ingredients have
+precedents; the study is an application and ablation, not a new loss function.
+
+```mermaid
+flowchart LR
+    P[Document page] --> Q[Qwen3-VL-2B + LoRA on language layers]
+    R[Retrieved values from other documents] --> Q
+    Q --> J[JSON fields, all marked for review]
+    subgraph Training interventions
+      A[Alter the shown values: answer must not change]
+      B[Alter the page: answer must change]
+    end
+    A -.-> R
+    B -.-> P
+```
+
+[Protocol](trustdoc-ai/docs/methodology/protocol-dicl.md) ·
+[Related work](trustdoc-ai/docs/methodology/literature-novelty-matrix.md) ·
+[Reproduce](trustdoc-ai/docs/experiments/reproduce-dicl.md) ·
+[Earlier studies](trustdoc-ai/docs/historical/README.md)
+
 <!-- recovery-status:start -->
 ## Current status (recovery study)
 
