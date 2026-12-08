@@ -20,6 +20,7 @@ sys.path.insert(0, str(PROJECT / "src"))
 from trustdoc.dicl import config
 
 SUBMIT_LIMIT = 8
+FOLLOW_UPS = ("legibility", "guided")
 # job, dependency type, parent
 GRAPH = (("prepare", None, None), ("diagnose", "afterok", "prepare"), ("train", "afterok", "diagnose"),
          ("evaluate", "afterany", "train"), ("report", "afterany", "evaluate"))
@@ -61,8 +62,8 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--from-stage", choices=[g[0] for g in GRAPH], default="prepare",
                         help="resubmit this stage and everything after it")
-    parser.add_argument("--follow-up", action="store_true",
-                        help="submit only the legibility test, after the queued report job")
+    parser.add_argument("--follow-up", choices=FOLLOW_UPS,
+                        help="submit only this follow-up, after the last queued study job")
     args = parser.parse_args()
     if output("git", "-C", str(PROJECT), "status", "--porcelain", "--", "src", "scripts", "configs", "tests",
               "docs/methodology").strip():
@@ -74,12 +75,11 @@ def main():
     active = [job for job, name in queue if name.startswith("td-q-")]
     waiting_for = None
     if args.follow_up:
-        if any(name == "td-q-legibility" for _, name in queue):
+        if any(name == f"td-q-{args.follow_up}" for _, name in queue):
             raise SystemExit("the follow-up is already queued or running")
-        waiting_for = next((job for job, name in queue if name == "td-q-report"), None)
-        if active and not waiting_for:
-            raise SystemExit(f"study jobs are queued without a report job to wait for: {active}")
-        graph = [("legibility", None, None)]
+        # Waiting for the newest study job keeps one GPU job at a time.
+        waiting_for = max(active, key=int) if active else None
+        graph = [(args.follow_up, None, None)]
     elif active:
         raise SystemExit(f"study jobs already queued or running: {active}")
     if len(queue) + len(graph) > SUBMIT_LIMIT:

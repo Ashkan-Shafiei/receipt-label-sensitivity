@@ -193,6 +193,74 @@ class DICLTests(unittest.TestCase):
                  f"5|zsclip|RUNNING|9|999|{gpu}|{gpu}"]
         self.assertEqual(submit.gpu_seconds(lines), 100 + 600 + 1200)
 
+    def test_arithmetic_check_uses_only_printed_amounts(self):
+        from trustdoc.dicl.arithmetic import check, summary
+
+        self.assertEqual(check({"total": "45", "cash": "50", "change": "5"}), "consistent")
+        self.assertEqual(check({"total": "45", "cash": "50", "change": "-5.00"}), "consistent")
+        self.assertEqual(check({"total": "12.36", "cash": "12.36"}), "consistent")
+        self.assertEqual(check({"total": "27.1", "subtotal": "24.9", "tax": "2.2"}), "consistent")
+        self.assertEqual(check({"total": "77.43", "subtotal": "77.43", "tax": "7.04"}), "consistent")
+        self.assertEqual(check({"total": "373", "cash": "373", "change": None, "subtotal": "372.7"}), "consistent")
+        self.assertEqual(check({"total": "54.95", "subtotal": "44.95", "tax": "0"}), "inconsistent")
+        self.assertEqual(check({"total": "45"}), "uncheckable")
+        self.assertEqual(check({"total": None, "cash": "5"}), "uncheckable")
+        self.assertEqual(check({"total": "text:abc", "cash": "5"}), "uncheckable")
+        result = summary([{"check": "inconsistent", "correct": 0.0}, {"check": "consistent", "correct": 1.0},
+                          {"check": "uncheckable", "correct": 0.0}])
+        self.assertEqual((result["flagged"], result["wrong_among_flagged"], result["wrong_flagged"]),
+                         (100 / 3, 100.0, 50.0))
+
+    def test_secondary_score_is_partial_only_for_names_and_addresses(self):
+        from trustdoc.dicl.fields import canon
+        from trustdoc.dicl.lenient import score
+
+        name = lambda v: canon("company", v, "wildreceipt")
+        self.assertEqual(score("company", name("Taj Mahal"), name("Taj Mahal")), 1.0)
+        self.assertGreater(score("company", name("SHELL KINGSWAY"), name("SHELLKINGSMAY")), 0.9)
+        self.assertEqual(score("company", name("Rite Aid Pharmacy"), name("Jollibee")), 0.0)
+        self.assertEqual(score("total", "33.95", "33.99"), 0.0)
+        self.assertEqual(score("address", None, "x"), 0.0)
+
+    def test_rules_request_asks_for_the_extra_amounts_without_examples(self):
+        from trustdoc.dicl.guided import EXTRA, keys, message, plan
+
+        row = {"id": "coru/a", "dataset": "coru", "split": "pool", "fields": {"total": "1"}}
+        text = str(message(row, "rules"))
+        for name in ("company", "date", "total", *EXTRA):
+            self.assertIn(f"- {name}:", text)
+        self.assertNotIn("- address:", text)
+        self.assertNotIn("different purchase", text)
+        self.assertEqual(keys("cord", "current"), ("total",))
+        current = str(message(row, "current"))
+        self.assertNotIn("- subtotal:", current)
+        self.assertNotIn("Other document", current)
+        tasks = plan([row, {**row, "id": "coru/b", "split": "evaluation"},
+                      {**row, "id": "cord/c", "dataset": "cord", "split": "train"}])
+        self.assertEqual(len(tasks), 8)
+        self.assertTrue(all(t["row"]["id"] == "coru/a" for t in tasks[:4]))
+
+    def test_choice_needs_a_clear_gain_and_no_regression(self):
+        from trustdoc.dicl.guided import BASELINE, choose
+
+        def records(gain, regression_drop):
+            result = []
+            for i in range(200):
+                for prompt in ("current", "rules"):
+                    for pixels in ("standard", "high"):
+                        better = prompt == "rules" and pixels == "high"
+                        result.append({"doc": f"d{i}", "field": "total", "role": "choosing", "prompt": prompt,
+                                       "pixels": pixels, "correct": float(i < 100 + (gain if better else 0))})
+                        result.append({"doc": f"r{i}", "field": "total", "role": "regression", "prompt": prompt,
+                                       "pixels": pixels,
+                                       "correct": float(i < 150 - (regression_drop if better else 0))})
+            return result
+
+        self.assertEqual(choose(records(40, 0), 500)["adopted"], ("rules", "high"))
+        self.assertEqual(choose(records(40, 10), 500)["adopted"], BASELINE)
+        self.assertEqual(choose(records(1, 0), 500)["adopted"], BASELINE)
+        self.assertEqual(choose(records(0, 0), 500)["adopted"], BASELINE)
+
 
 if __name__ == "__main__":
     unittest.main()
