@@ -65,3 +65,7 @@ Source: [calib-study.md](calib-study.md)
   - S-s1 configuration chosen on the calibration set: standard
   - R-s1 calibrated vs S-s1 chosen: 74.8 vs 73.4, difference 1.3 points, 97.5% interval [-0.4, 3.0], 487 documents
   - R-s2 calibrated vs S-s2 chosen: 74.3 vs 73.2, difference 1.1 points, 97.5% interval [-0.3, 2.5], 487 documents
+
+## 6. Verify and escalate (VEX): cheap 2B, escalate uncertain receipts to 8B
+
+Not available yet (`vex-study.md` missing).

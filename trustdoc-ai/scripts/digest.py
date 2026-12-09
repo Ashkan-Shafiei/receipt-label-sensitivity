@@ -57,6 +57,9 @@ def main():
                    [("lines", r"^\*\*Verdict"), ("section", "Primary criteria")])
     parts += study("calib-study.md", "5. Calibrating the rules on 100 labelled receipts",
                    [("lines", r"^\*\*Verdict"), ("section", "Primary criteria")])
+    parts += study("vex-study.md", "6. Verify and escalate (VEX): cheap 2B, escalate uncertain receipts to 8B",
+                   [("lines", r"^\*\*Verdict"), ("section", "Primary criteria"),
+                    ("section", "Question 3")])
     (RESULTS / "DIGEST.md").write_text("\n".join(parts).rstrip() + "\n")
     print(f"written {RESULTS / 'DIGEST.md'} ({len(parts)} lines)")
 
