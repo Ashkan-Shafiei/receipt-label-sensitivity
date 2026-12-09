@@ -118,3 +118,14 @@ against two human label sets, so any difference is labelling, not reading.
 - **Secondary:** per-model style alignment (on fields where the labels differ, whose label the answer matches),
   rankings and Kendall's tau per source.
 - **Dropped to save GPU time:** the variant sets and the card request are not run. Job limit 300 minutes.
+
+## Amendment 2 (2026-12-09, found while the job was running; no result of the study had been read)
+
+**SmolVLM2 could not start:** its processor needs the Python package `num2words`, which was not installed, so the
+smoke test failed with an `ImportError` and the model was skipped (as the protocol requires). A missing package says
+nothing about the model, and four families are needed for a verdict. The package was installed in the project
+environment and the model is run **once more with unchanged settings** after the main job ends: a failure marked as
+`ImportError` or `ModuleNotFoundError` is retried once; any other failure, or a second failure, is final. Models whose
+answers are already complete are not reloaded. No criterion, request, image size or decoding setting changes.
+Interim scores of the two models that had finished were looked at before this amendment, but nothing in the criteria
+depends on them.

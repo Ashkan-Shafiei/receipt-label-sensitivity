@@ -12,6 +12,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from trustdoc.dicl.evaluate import done
 from trustdoc.pipeline import now
 from trustdoc.storage import write_json
 from trustdoc.styles import config, data, runner, score
@@ -39,15 +40,24 @@ def main():
     try:
         for spec in settings["models"]:
             failed = root / "failed" / f"{spec['name']}.json"
+            retried = False
             if failed.is_file():
-                print(f"{spec['name']}: failed before; skipped")
+                info = json.loads(failed.read_text())
+                # A missing package is a technical failure, retried once with unchanged settings (amendment 2).
+                if info.get("retried") or not info["error"].startswith(("ImportError", "ModuleNotFoundError")):
+                    print(f"{spec['name']}: failed before; skipped")
+                    continue
+                failed.rename(failed.with_name(f"{spec['name']}.first-attempt.json"))
+                retried = True
+            if not [t for t in tasks if f"{t['id']}" not in done(root / "raw" / f"{spec['name']}.jsonl")]:
+                print(f"{spec['name']}: all answers cached")
                 continue
             try:
                 model = runner.Model(spec, settings["max_new_tokens"])
                 runner.run(model, tasks[:settings["smoke_documents"]], root / "smoke" / f"{spec['name']}.jsonl",
                            settings["max_pixels"])
             except Exception as error:  # noqa: BLE001 - recorded; the protocol skips a model that cannot answer
-                write_json(failed, {"error": repr(error), "at": now()})
+                write_json(failed, {"error": repr(error), "at": now(), "retried": retried})
                 print(f"{spec['name']}: smoke test failed: {error!r}", flush=True)
                 continue
             finished = runner.run(model, tasks, root / "raw" / f"{spec['name']}.jsonl", settings["max_pixels"],
