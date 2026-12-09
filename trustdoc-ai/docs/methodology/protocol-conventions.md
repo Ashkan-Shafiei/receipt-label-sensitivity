@@ -135,3 +135,11 @@ parts.
 Fresh documents come from inspected sources; rule cards were written by the AI assistant, not a person; one model
 family is trained; synthetic conventions are a simplification of real ones. A new, unseen source and a human label
 check are needed before any publication claim.
+
+## Amendment 1 (2026-12-09, found while training was running, before any trained model was evaluated)
+
+**Fewer fresh CORU documents.** The CORU archive held only 120 unused documents with a labelled total that are
+not near-duplicates of documents used before (536 had no total, 10 were near-duplicates, 4 were unreadable). The
+fresh set is therefore 400 WildReceipt and 120 CORU documents, not 400 and 400. Criteria and analyses are
+unchanged; criterion 2 is pooled over both sources and so is weighted towards WildReceipt. Seen in
+`runs/conv/data/summary.json`; only the gate's frozen-model answers existed at that point.
