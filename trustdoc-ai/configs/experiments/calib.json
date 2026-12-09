@@ -1,0 +1,10 @@
+{
+  "version": "calib-v1",
+  "adapters_from": "runs/conv/train",
+  "calibration_documents": 100,
+  "test_documents": 500,
+  "models": ["frozen", "R-s1", "S-s1", "R-s2", "S-s2", "U-s1", "reference"],
+  "interval_level": 0.975,
+  "bootstrap_draws": 10000,
+  "report_reserve_seconds": 900
+}
