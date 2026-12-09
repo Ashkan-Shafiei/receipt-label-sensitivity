@@ -129,3 +129,6 @@ environment and the model is run **once more with unchanged settings** after the
 answers are already complete are not reloaded. No criterion, request, image size or decoding setting changes.
 Interim scores of the two models that had finished were looked at before this amendment, but nothing in the criteria
 depends on them.
+
+Detail for amendment 2: the package was installed after the amendment was first committed, with
+`uv pip install num2words` (num2words 0.5.14, which pulled in docopt 0.6.2); the SmolVLM2 processor then loaded.
