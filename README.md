@@ -19,9 +19,15 @@ Retrieved examples put other documents' values in front of a model. This study a
 Qwen3-VL-2B can be taught to read the page instead of copying them, using counterfactual receipts, and whether
 field-level losses add anything over the same data with ordinary training.
 
-**No result is claimed yet.** Generated results appear in
-[`trustdoc-ai/docs/results/`](trustdoc-ai/docs/results/) when the batch jobs finish. The ingredients have
-precedents; the study is an application and ablation, not a new loss function.
+**Result: the training idea could not be tested, and the follow-up studies were mostly negative.** The frozen model
+did not copy shown values from readable pages (0 of 851), so there was nothing for the new losses to fix; copying
+appeared only when the target value was blurred or hidden. Training helped on receipt types seen in training
+(CORD/SROIE 88.7% → 92.3%) but not on new sources (WildReceipt/CORU 75.3% → 75.7%). Training a reader to follow
+written labelling rules worked on generated receipts but not on real ones, and calibrating the rules only undid the
+cost of a bad rule. A larger untrained model and a sharper image helped most. A later study compares models against
+two human label sets of the same receipts: see
+[`trustdoc-ai/docs/results/DIGEST.md`](trustdoc-ai/docs/results/DIGEST.md) for every study's headline and
+[`trustdoc-ai/docs/app.md`](trustdoc-ai/docs/app.md) for the app. No label has been audited by a person.
 
 ```mermaid
 flowchart LR
@@ -84,5 +90,11 @@ python -m venv .venv-demo
 python -m pip install -r requirements-demo.lock
 python -m streamlit run scripts/demo_streamlit.py --server.address 127.0.0.1
 ```
+
+### Containers
+
+`trustdoc-ai/docker/` holds a CPU image (web page, API, OCR), a GPU image (Qwen view) and an Apptainer recipe; run
+`docker compose up --build` from `trustdoc-ai/`. The Docker files are tested for what they would contain but have not
+been built yet; see [the app guide](trustdoc-ai/docs/app.md).
 
 [API and schema examples](trustdoc-ai/docs/cveg3/schema_examples.md) · [Research reproduction](trustdoc-ai/docs/cveg3/reproduce.md) · [Data and licenses](trustdoc-ai/docs/cveg3/data.md)

@@ -1,6 +1,7 @@
 """Qwen3-VL loading, batched generation, LoRA attachment and per-value log-probabilities."""
 
 import json
+import os
 from pathlib import Path
 
 from trustdoc.dicl.data import load_image
@@ -13,7 +14,9 @@ END = "<|im_end|>"
 
 def snapshot(config):
     name = config["model"].replace("/", "--")
-    path = Path.home() / f".cache/huggingface/hub/models--{name}/snapshots/{config['revision']}"
+    # HF_HUB_CACHE lets a container mount the weights anywhere; the default is the user's Hugging Face cache.
+    cache = Path(os.environ.get("HF_HUB_CACHE") or Path.home() / ".cache/huggingface/hub")
+    path = cache / f"models--{name}/snapshots/{config['revision']}"
     correctness(path.is_dir(), f"pinned model revision {config['revision']} is not in the local cache")
     return str(path)
 

@@ -16,22 +16,26 @@ def number(value):
         return None
 
 
+def candidates(amounts):
+    """``[(description, value)]``: the amounts the printed total may equal, from the other printed amounts."""
+    subtotal, tax, cash, change = (number(amounts.get(name)) for name in AMOUNTS)
+    found = []
+    if cash is not None:
+        found.append(("cash" if change is None else "cash minus change", cash if change is None else cash - abs(change)))
+    if subtotal is not None:
+        found.append(("subtotal", subtotal))
+        if tax is not None:
+            found.append(("subtotal plus tax", subtotal + tax))
+    return found
+
+
 def check(amounts):
     """``consistent``, ``inconsistent`` or ``uncheckable`` for ``amounts['total']``."""
     total = number(amounts.get("total"))
-    if total is None:
+    options = candidates(amounts)
+    if total is None or not options:
         return "uncheckable"
-    subtotal, tax, cash, change = (number(amounts.get(name)) for name in AMOUNTS)
-    candidates = []
-    if cash is not None:
-        candidates.append(cash if change is None else cash - abs(change))
-    if subtotal is not None:
-        candidates.append(subtotal)
-        if tax is not None:
-            candidates.append(subtotal + tax)
-    if not candidates:
-        return "uncheckable"
-    return "consistent" if any(abs(c - total) <= TOLERANCE for c in candidates) else "inconsistent"
+    return "consistent" if any(abs(value - total) <= TOLERANCE for _, value in options) else "inconsistent"
 
 
 def summary(records):
