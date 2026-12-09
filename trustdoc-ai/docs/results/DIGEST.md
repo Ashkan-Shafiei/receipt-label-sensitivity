@@ -69,3 +69,24 @@ Source: [calib-study.md](calib-study.md)
 ## 6. Verify and escalate (VEX): cheap 2B, escalate uncertain receipts to 8B
 
 Not available yet (`vex-study.md` missing).
+
+## 7. ReceiptBench overlap and two human label sets (no model)
+
+Source: [styles-twins.md](styles-twins.md)
+
+Of 4611 ReceiptBench shop and restaurant receipts, 1470 are images of WildReceipt, 1484 of CORU and 109 of SROIE; 1531 matched none of them, 17 could not be read. The matched receipts come from 2756 distinct source images, so ReceiptBench also repeats some images.
+| Source | Field | Twins | Agree % | Kinds of disagreement |
+| coru | company | 628 | 82.2 | one name contains the other 69, different name 43 |
+| coru | date | 352 | 98.0 | different date 4, same date, written differently 3 |
+| coru | total | 361 | 95.6 | different amount 10, amounts within 1% 6 |
+| sroie | company | 108 | 76.9 | different name 14, one name contains the other 11 |
+| sroie | date | 108 | 93.5 | different date 7 |
+| sroie | total | 108 | 97.2 | different amount 1, amounts within 1% 1, amount not comparable 1 |
+| wildreceipt | company | 997 | 61.4 | one name contains the other 240, different name 145 |
+| wildreceipt | date | 1088 | 95.6 | different date 46, same date, written differently 2 |
+| wildreceipt | total | 1199 | 97.3 | amounts within 1% 17, different amount 15 |
+Agreement uses the earlier normalisation (case, spacing and punctuation ignored; amounts as numbers; dates by their printed number groups). Disagreements include labelling choices and annotation mistakes in either set; the kinds are assigned by rule, not judged.
+
+## 8. Reading or labelling? Five models scored against two human label sets
+
+Not available yet (`styles-study.md` missing).

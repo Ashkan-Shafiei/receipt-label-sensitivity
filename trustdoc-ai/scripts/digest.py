@@ -60,6 +60,10 @@ def main():
     parts += study("vex-study.md", "6. Verify and escalate (VEX): cheap 2B, escalate uncertain receipts to 8B",
                    [("lines", r"^\*\*Verdict"), ("section", "Primary criteria"),
                     ("section", "Question 3")])
+    parts += study("styles-twins.md", "7. ReceiptBench overlap and two human label sets (no model)",
+                   [("section", "Overlap"), ("section", "Agreement of the two human label sets")])
+    parts += study("styles-study.md", "8. Reading or labelling? Five models scored against two human label sets",
+                   [("lines", r"^\*\*Verdict"), ("section", "Primary criteria")])
     (RESULTS / "DIGEST.md").write_text("\n".join(parts).rstrip() + "\n")
     print(f"written {RESULTS / 'DIGEST.md'} ({len(parts)} lines)")
 

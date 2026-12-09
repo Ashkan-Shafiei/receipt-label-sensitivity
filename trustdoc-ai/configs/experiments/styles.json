@@ -1,0 +1,64 @@
+{
+  "version": "styles-v1",
+  "models": [
+    {
+      "name": "qwen3vl-2b",
+      "family": "Qwen3-VL",
+      "repo": "Qwen/Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "quantize": null,
+      "batch": 8
+    },
+    {
+      "name": "internvl25-2b",
+      "family": "InternVL2.5",
+      "repo": "OpenGVLab/InternVL2_5-2B-MPO-hf",
+      "revision": "7118a7ea7e78f25376c64f977ef81d8f48be64d5",
+      "quantize": null,
+      "batch": 8
+    },
+    {
+      "name": "smolvlm2-2b",
+      "family": "SmolVLM2",
+      "repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+      "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+      "quantize": null,
+      "batch": 4
+    },
+    {
+      "name": "qwen3vl-8b",
+      "family": "Qwen3-VL",
+      "repo": "unsloth/Qwen3-VL-8B-Instruct-bnb-4bit",
+      "revision": "10d842936325905934ea24e64325d774693f166e",
+      "quantize": null,
+      "batch": 4
+    },
+    {
+      "name": "llava-ov-7b",
+      "family": "LLaVA-OneVision",
+      "repo": "llava-hf/llava-onevision-qwen2-7b-ov-hf",
+      "revision": "0d50680527681998e456c7b78950205bedd8a068",
+      "quantize": "nf4",
+      "batch": 2
+    }
+  ],
+  "max_pixels": 524288,
+  "max_new_tokens": 256,
+  "counts": {
+    "receiptbench": 300,
+    "cord": 100
+  },
+  "smoke_documents": 4,
+  "minimum_families": 4,
+  "c1_margin": 0.02,
+  "c1_level": 0.99,
+  "c2_level": 0.99833,
+  "bootstrap_draws": 10000,
+  "gpu_cap_seconds": 259200,
+  "report_reserve_seconds": 900,
+  "twin_counts": {
+    "wildreceipt": 600,
+    "coru": 300,
+    "sroie": 108
+  }
+}
