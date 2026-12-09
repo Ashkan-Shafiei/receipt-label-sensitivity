@@ -56,4 +56,12 @@ Source: [conv-study.md](conv-study.md)
 
 ## 5. Calibrating the rules on 100 labelled receipts
 
-Not available yet (`calib-study.md` missing).
+Source: [calib-study.md](calib-study.md)
+
+**Verdict: calibration helps, rule training adds nothing.**
+- **H1: passed.**
+  - R-s1 calibrated vs R-s1 base: 74.8 vs 70.7, difference 4.0 points, 97.5% interval [2.7, 5.4], 487 documents
+- **H2: not passed.**
+  - S-s1 configuration chosen on the calibration set: standard
+  - R-s1 calibrated vs S-s1 chosen: 74.8 vs 73.4, difference 1.3 points, 97.5% interval [-0.4, 3.0], 487 documents
+  - R-s2 calibrated vs S-s2 chosen: 74.3 vs 73.2, difference 1.1 points, 97.5% interval [-0.3, 2.5], 487 documents
