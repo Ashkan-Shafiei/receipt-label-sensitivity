@@ -79,8 +79,9 @@ def slope(s, title, mode):
                            xanchor="left", xshift=10, font={"color": c["text"], "size": 12})
         fig.add_annotation(x="Label set A", y=left[m], text=f"{100 * a[m]:.1f}", showarrow=False,
                            xanchor="right", xshift=-10, font={"color": c["text_2"], "size": 12})
-    fig.update_yaxes(title_text="exact match (%)", title_font={"size": 12, "color": c["text_2"]})
-    fig.update_xaxes(range=[-0.3, 2.6])
+    # Values are labelled at both ends, so tick labels would only collide with them on narrow screens.
+    fig.update_yaxes(title_text="exact match (%)", title_font={"size": 12, "color": c["text_2"]}, showticklabels=False)
+    fig.update_xaxes(range=[-0.45, 2.6])
     return _layout(fig, title, mode, height=420)
 
 

@@ -1,0 +1,86 @@
+# LabelLens
+
+How much of a benchmark score belongs to the label set rather than to the model? LabelLens scores the same model
+answers against two label sets of the same documents, shows how far scores and rankings move, and ranks fields for
+human review where the models agree on a value that matches neither label.
+
+## Results (receipt extraction, five small vision-language models)
+
+3,063 of 4,611 ReceiptBench shop receipts are copies of WildReceipt, CORU or SROIE images, so each carries two
+separately produced human label sets. Five frozen models answered 1,005 of them. The numbers below are generated from
+`docs/results/lsens-analysis.json` by `scripts/readme_assets.py`; the same numbers are in `docs/results/DIGEST.md`.
+
+<!-- results:start -->
+Answers that flip between right and wrong with the label set: **8.9 points**, 99% interval [7.7, 10.2] (T1). Significant ranking reversals: **0 of 30** model pairs (T2).
+
+| Model | Under source labels (A) % | Under ReceiptBench labels (B) % | Strict % [95%] | Lenient % [95%] | Width |
+|---|---|---|---|---|---|
+| Qwen3-VL-8B (4-bit) | 84.9 | 87.5 | 81.0 [79.5, 82.5] | 91.4 [90.2, 92.6] | 10.4 |
+| Qwen3-VL-2B | 83.5 | 85.1 | 79.4 [77.8, 81.0] | 89.1 [87.8, 90.4] | 9.7 |
+| InternVL2.5-2B | 79.8 | 81.3 | 76.0 [74.5, 77.6] | 85.0 [83.6, 86.5] | 9.0 |
+| LLaVA-OV-7B (NF4) | 77.5 | 80.3 | 74.7 [73.0, 76.4] | 83.2 [81.7, 84.8] | 8.6 |
+| SmolVLM2-2.2B | 60.9 | 60.9 | 57.5 [55.5, 59.5] | 64.3 [62.4, 66.2] | 6.8 |
+
+![Interval per model](docs/interval-chart.png)
+
+### Extract benchmark
+
+Extract benchmark: not run yet.
+<!-- results:end -->
+
+Strict = right under both label sets; lenient = right under either; the width of [strict, lenient] is the share of
+answers that flip with the choice of labels. A pair is robustly ordered when one model's strict score is above the
+other's lenient score.
+
+## Run it
+
+**Audit mode (CPU, no model, no dataset).** Takes a CSV with one row per answer:
+`item_id, field, model, answer, label_set_A, label_set_B` and optionally `group`, `answer_logprob`,
+`label_a_logprob`, `label_b_logprob`, `label_set_A_alternatives`, `label_set_B_alternatives` (separated by ` || `).
+Without the log-probability columns the anomaly score falls back to model consensus and says so.
+
+```bash
+docker compose -f labellens/docker/compose.yaml --profile audit up --build      # http://localhost:7860
+# without Docker:
+cd labellens && pip install -r requirements-audit.txt && python -m app.main
+```
+
+**Extract mode (one NVIDIA GPU, local).** FastAPI + vLLM return company, date, address and total for an uploaded
+receipt, with a switch between Qwen3-VL-2B (BF16) and Qwen3-VL-8B (4-bit) and the measured latency.
+
+```bash
+docker compose -f labellens/docker/compose.yaml --profile extract up --build    # app :7860, API :8000
+curl -F image=@receipt.jpg -F model=2b http://localhost:8000/extract
+```
+
+The shop-name style switch ("shortest" / "full") is offered only for models where the pre-registered steering test
+(D3) passed; set `LABELLENS_STEERING` to those models.
+
+**Command line.** `python -m labellens.cli audit answers.csv --out report.json` prints the headline numbers and
+writes the full summary and review queue.
+
+Tests: `PYTHONPATH=. python -m unittest discover -s tests` (core, app, service, Docker allow-lists, and drift tests
+that fail when the saved results and the digest disagree).
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Summary](docs/screenshots/summary-desktop-light.png) | ![Intervals](docs/screenshots/intervals-desktop-light.png) |
+| ![Anomalies](docs/screenshots/anomalies-desktop-light.png) | ![Intervals, dark](docs/screenshots/intervals-desktop-dark.png) |
+
+All tabs at desktop and phone width, light and dark: `docs/screenshots/`. The app ships only synthetic example data.
+
+## Limits
+
+- It measures label sensitivity; it does **not** decide which label set is correct.
+- Anomaly flags are **candidates for human review**, not verified label errors. The calibrated threshold and its
+  precision exist only after a person has reviewed the sample (`scripts/lsens/anomaly_review.py` in the parent repo).
+- Contamination was tested only as pre-registered (B1: twins against non-matched receipts with difficulty strata);
+  that test is weak, and a difference cannot separate contamination from a difference in sources.
+- The receipt results cover five small models, two in 4-bit, on 1,005 receipts; the twin matches were found by an
+  automatic rule that a person has not yet checked.
+- Docker images were written and tested by simulation (allow-lists) on a cluster without Docker access; CI builds
+  them.
+- No third-party receipt image or label is included; dataset licences (WildReceipt, CORU, SROIE, ReceiptBench) apply
+  to anyone who rebuilds the tables.
