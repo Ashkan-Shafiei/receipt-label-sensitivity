@@ -214,9 +214,12 @@ def build():
                 kinds_head = gr.Markdown()
                 kinds = gr.Plot(label="Kinds of disagreement", show_label=False)
             with gr.Tab("Table"):
-                grid = gr.Dataframe(headers=["item", "field", "group", "label A", "label B", "kind", "models matching A",
-                                             "models matching B", "models matching neither"], wrap=True,
-                                    label="Fields whose two labels differ")
+                grid = gr.Dataframe(headers=["item", "field", "group", "label A", "label B", "kind", "match A",
+                                             "match B", "neither"], wrap=True,
+                                    column_widths=["90px", "80px", "100px", "220px", "220px", "190px", "80px", "80px",
+                                                   "80px"],
+                                    label="Fields whose two labels differ (match A / B / neither = number of models whose answer matches)",
+                                    elem_classes=["ll-scroll"])
                 with gr.Row():
                     json_out = gr.DownloadButton("Download JSON")
                     pdf_out = gr.DownloadButton("Download one-page PDF")
@@ -229,7 +232,8 @@ def build():
                 class_plot = gr.Plot(label="Fields per anomaly class", show_label=False)
                 queue = gr.Dataframe(headers=QUEUE_COLUMNS, wrap=True, column_widths=QUEUE_WIDTHS,
                                      label="Review queue (highest score first). S2 = mean log-probability of the "
-                                           "agreeing answers; S3 = how much less likely the models find a label")
+                                           "agreeing answers; S3 = how much less likely the models find a label",
+                                     elem_classes=["ll-scroll"])
                 queue_csv = gr.DownloadButton("Download review queue (CSV)")
                 with gr.Accordion("Calibrated threshold from a human review", open=False):
                     review = gr.File(label="lsens-anomaly-review.json", file_types=[".json"])

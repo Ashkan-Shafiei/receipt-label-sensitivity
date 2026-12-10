@@ -41,11 +41,13 @@ def class_colour(name, mode):
 
 CSS = """
 :root { --ll-space: 12px; }
-.gradio-container { font-family: %(font)s; font-size: %(size)spx; max-width: 1200px !important; margin: auto; }
+.gradio-container { font-family: %(font)s; font-size: %(size)spx; max-width: min(1200px, 100vw) !important; margin: auto; }
+.gradio-container .main { max-width: 100%% !important; }
 .ll-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--ll-space); }
 .tab-container, [role="tablist"] { flex-wrap: wrap !important; overflow: visible !important; }
 .gradio-container, .gradio-container .main, .gradio-container .wrap { min-width: 0 !important; }
-.table-wrap, .gradio-dataframe { max-width: 100%%; overflow-x: auto; }
+.ll-scroll { max-width: calc(min(1200px, 100vw) - 40px) !important; min-width: 0 !important; overflow-x: auto !important; }
+.ll-scroll .table-wrap, .ll-scroll table { max-width: none; }
 .ll-card { border: 1px solid var(--border-color-primary); border-radius: 10px; padding: 14px 16px; background: var(--block-background-fill); }
 .ll-card .v { font-size: 1.55rem; font-weight: 650; line-height: 1.2; color: var(--body-text-color); white-space: nowrap; }
 .ll-card .k { font-size: .85rem; color: var(--body-text-color-subdued); margin-top: 2px; }
