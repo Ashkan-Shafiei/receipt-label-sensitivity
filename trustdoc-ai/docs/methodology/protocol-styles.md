@@ -153,3 +153,12 @@ precision of the matching rule.
 - **Who judges:** a person. An AI check is not recorded in this file and is never described as a human check.
 - **Not covered:** accuracy on the 1531 non-matched receipts compared with the twins needs a new GPU run and falls
   under the novelty gate of 2026-12-09; it is not part of this amendment.
+
+## Amendment 4 (2026-12-10, after the results; wording only, no criterion changed)
+
+The rank-stability analysis pre-registered in [protocol-lsens.md](protocol-lsens.md) (2a) found that on CORU twins
+InternVL2.5-2B and LLaVA-OV-7B have exactly the same accuracy under the source labels (a tie) and differ by 0.70 points
+under ReceiptBench's labels. The earlier `kendall` helper counted a tie as agreement and printed tau 1.00; Kendall
+tau-b for CORU is 0.95. Following the rule fixed in protocol-lsens.md before the analysis, the sentence "none of 30
+model pairs changed order" is replaced by "no model pair showed a significant reversal (T2)". T1, T2 and the verdict
+are unchanged. Numbers: [lsens-analysis.md](../results/lsens-analysis.md).

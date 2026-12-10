@@ -1,0 +1,3454 @@
+{
+ "date": "2026-12-10",
+ "table warnings": [
+  "2 field(s) have an empty label in one set; no answer can match the empty label",
+  "no log-probability columns: the anomaly score uses model consensus only"
+ ],
+ "part1": {
+  "2a rank stability": {
+   "coru": {
+    "items": 300,
+    "fields": 570,
+    "scores under A": {
+     "qwen3vl-2b": 0.8508771929824561,
+     "internvl25-2b": 0.7140350877192982,
+     "smolvlm2-2b": 0.5280701754385965,
+     "qwen3vl-8b": 0.8280701754385965,
+     "llava-ov-7b": 0.7140350877192982
+    },
+    "scores under B": {
+     "qwen3vl-2b": 0.8298245614035088,
+     "internvl25-2b": 0.7105263157894737,
+     "smolvlm2-2b": 0.5035087719298246,
+     "qwen3vl-8b": 0.8280701754385965,
+     "llava-ov-7b": 0.7175438596491228
+    },
+    "Kendall tau-b": 0.9486832980505138,
+    "tau-b interval": [
+     0.6,
+     1.0
+    ],
+    "share of draws with tau below 1": 0.5604,
+    "pairs": [
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "internvl25-2b"
+      ],
+      "difference under A": 0.13684210526315788,
+      "difference under B": 0.11929824561403513,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "smolvlm2-2b"
+      ],
+      "difference under A": 0.32280701754385965,
+      "difference under B": 0.3263157894736842,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": 0.02280701754385961,
+      "difference under B": 0.0017543859649122862,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.38425
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.13684210526315788,
+      "difference under B": 0.11228070175438598,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "smolvlm2-2b"
+      ],
+      "difference under A": 0.18596491228070178,
+      "difference under B": 0.2070175438596491,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.11403508771929827,
+      "difference under B": -0.11754385964912284,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.0,
+      "difference under B": -0.007017543859649145,
+      "order changes": true,
+      "tie": true,
+      "flip probability": 0.2297
+     },
+     {
+      "pair": [
+       "smolvlm2-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.30000000000000004,
+      "difference under B": -0.32456140350877194,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "smolvlm2-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": -0.18596491228070178,
+      "difference under B": -0.21403508771929824,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-8b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.11403508771929827,
+      "difference under B": 0.1105263157894737,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     }
+    ]
+   },
+   "sroie": {
+    "items": 105,
+    "fields": 315,
+    "scores under A": {
+     "qwen3vl-2b": 0.834920634920635,
+     "internvl25-2b": 0.8761904761904762,
+     "smolvlm2-2b": 0.546031746031746,
+     "qwen3vl-8b": 0.9079365079365079,
+     "llava-ov-7b": 0.7587301587301587
+    },
+    "scores under B": {
+     "qwen3vl-2b": 0.834920634920635,
+     "internvl25-2b": 0.873015873015873,
+     "smolvlm2-2b": 0.5333333333333333,
+     "qwen3vl-8b": 0.8857142857142857,
+     "llava-ov-7b": 0.7936507936507936
+    },
+    "Kendall tau-b": 1.0,
+    "tau-b interval": [
+     0.8,
+     1.0
+    ],
+    "share of draws with tau below 1": 0.3416,
+    "pairs": [
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "internvl25-2b"
+      ],
+      "difference under A": -0.041269841269841234,
+      "difference under B": -0.03809523809523807,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0442
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "smolvlm2-2b"
+      ],
+      "difference under A": 0.288888888888889,
+      "difference under B": 0.3015873015873016,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.07301587301587298,
+      "difference under B": -0.050793650793650724,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.00265
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.07619047619047625,
+      "difference under B": 0.041269841269841345,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.05125
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "smolvlm2-2b"
+      ],
+      "difference under A": 0.3301587301587302,
+      "difference under B": 0.3396825396825397,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.031746031746031744,
+      "difference under B": -0.012698412698412653,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.2122
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.11746031746031749,
+      "difference under B": 0.07936507936507942,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.00015
+     },
+     {
+      "pair": [
+       "smolvlm2-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.36190476190476195,
+      "difference under B": -0.35238095238095235,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "smolvlm2-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": -0.21269841269841272,
+      "difference under B": -0.2603174603174603,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-8b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.14920634920634923,
+      "difference under B": 0.09206349206349207,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     }
+    ]
+   },
+   "wildreceipt": {
+    "items": 600,
+    "fields": 1511,
+    "scores under A": {
+     "qwen3vl-2b": 0.828590337524818,
+     "internvl25-2b": 0.8127068166776968,
+     "smolvlm2-2b": 0.6532097948378557,
+     "qwen3vl-8b": 0.8451356717405691,
+     "llava-ov-7b": 0.8021178027796162
+    },
+    "scores under B": {
+     "qwen3vl-2b": 0.8623428193249504,
+     "internvl25-2b": 0.8385175380542687,
+     "smolvlm2-2b": 0.6644606221045665,
+     "qwen3vl-8b": 0.8901389808074123,
+     "llava-ov-7b": 0.8378557246856386
+    },
+    "Kendall tau-b": 1.0,
+    "tau-b interval": [
+     0.7378647873726218,
+     1.0
+    ],
+    "share of draws with tau below 1": 0.4352,
+    "pairs": [
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "internvl25-2b"
+      ],
+      "difference under A": 0.01588352084712119,
+      "difference under B": 0.02382528127068173,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.05085
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "smolvlm2-2b"
+      ],
+      "difference under A": 0.17538054268696235,
+      "difference under B": 0.19788219722038392,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.016545334215751106,
+      "difference under B": -0.02779616148246189,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.01695
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.026472534745201837,
+      "difference under B": 0.024487094639311757,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.01
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "smolvlm2-2b"
+      ],
+      "difference under A": 0.15949702183984116,
+      "difference under B": 0.17405691594970218,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.0324288550628723,
+      "difference under B": -0.05162144275314362,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0005
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.010589013898080646,
+      "difference under B": 0.0006618133686300265,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.35865
+     },
+     {
+      "pair": [
+       "smolvlm2-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.19192587690271345,
+      "difference under B": -0.2256783587028458,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "smolvlm2-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": -0.1489080079417605,
+      "difference under B": -0.17339510258107216,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-8b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.04301786896095294,
+      "difference under B": 0.05228325612177365,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 5e-05
+     }
+    ]
+   },
+   "pooled": {
+    "items": 1005,
+    "fields": 2396,
+    "scores under A": {
+     "qwen3vl-2b": 0.8347245409015025,
+     "internvl25-2b": 0.7975792988313857,
+     "smolvlm2-2b": 0.6093489148580968,
+     "qwen3vl-8b": 0.8493322203672788,
+     "llava-ov-7b": 0.7754590984974958
+    },
+    "scores under B": {
+     "qwen3vl-2b": 0.8510016694490818,
+     "internvl25-2b": 0.8126043405676127,
+     "smolvlm2-2b": 0.6089315525876461,
+     "qwen3vl-8b": 0.8747913188647746,
+     "llava-ov-7b": 0.8034223706176962
+    },
+    "Kendall tau-b": 1.0,
+    "tau-b interval": [
+     0.8,
+     1.0
+    ],
+    "share of draws with tau below 1": 0.1613,
+    "pairs": [
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "internvl25-2b"
+      ],
+      "difference under A": 0.037145242070116824,
+      "difference under B": 0.038397328881469184,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "smolvlm2-2b"
+      ],
+      "difference under A": 0.22537562604340566,
+      "difference under B": 0.24207011686143576,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.014607679465776346,
+      "difference under B": -0.023789649415692726,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.01885
+     },
+     {
+      "pair": [
+       "qwen3vl-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.05926544240400666,
+      "difference under B": 0.047579298831385675,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "smolvlm2-2b"
+      ],
+      "difference under A": 0.18823038397328884,
+      "difference under B": 0.20367278797996657,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.05175292153589317,
+      "difference under B": -0.06218697829716191,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "internvl25-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.02212020033388984,
+      "difference under B": 0.00918196994991649,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.1382
+     },
+     {
+      "pair": [
+       "smolvlm2-2b",
+       "qwen3vl-8b"
+      ],
+      "difference under A": -0.239983305509182,
+      "difference under B": -0.2658597662771285,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "smolvlm2-2b",
+       "llava-ov-7b"
+      ],
+      "difference under A": -0.166110183639399,
+      "difference under B": -0.19449081803005008,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     },
+     {
+      "pair": [
+       "qwen3vl-8b",
+       "llava-ov-7b"
+      ],
+      "difference under A": 0.07387312186978301,
+      "difference under B": 0.0713689482470784,
+      "order changes": false,
+      "tie": false,
+      "flip probability": 0.0
+     }
+    ]
+   }
+  },
+  "2b intervals": {
+   "coru": {
+    "qwen3vl-2b": {
+     "fields": 570,
+     "items": 300,
+     "A": {
+      "estimate": 0.8508771929824561,
+      "interval": [
+       0.8212476682236715,
+       0.8791593695271454
+      ]
+     },
+     "B": {
+      "estimate": 0.8298245614035088,
+      "interval": [
+       0.7986230636833046,
+       0.8602160295064691
+      ]
+     },
+     "strict": {
+      "estimate": 0.7964912280701755,
+      "interval": [
+       0.7628861241661613,
+       0.8291389071841118
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8842105263157894,
+      "interval": [
+       0.8566492445378456,
+       0.9094076655052264
+      ]
+     },
+     "flip": {
+      "estimate": 0.08771929824561403,
+      "interval": [
+       0.06587837837837837,
+       0.1105564723988948
+      ]
+     }
+    },
+    "internvl25-2b": {
+     "fields": 570,
+     "items": 300,
+     "A": {
+      "estimate": 0.7140350877192982,
+      "interval": [
+       0.678818105338778,
+       0.7482879624452521
+      ]
+     },
+     "B": {
+      "estimate": 0.7105263157894737,
+      "interval": [
+       0.6743352704723918,
+       0.7448275862068966
+      ]
+     },
+     "strict": {
+      "estimate": 0.6807017543859649,
+      "interval": [
+       0.6449803764657872,
+       0.7150590660100702
+      ]
+     },
+     "lenient": {
+      "estimate": 0.743859649122807,
+      "interval": [
+       0.7084805653710248,
+       0.7771932097082083
+      ]
+     },
+     "flip": {
+      "estimate": 0.06315789473684211,
+      "interval": [
+       0.04440497335701599,
+       0.08199643493761141
+      ]
+     }
+    },
+    "smolvlm2-2b": {
+     "fields": 570,
+     "items": 300,
+     "A": {
+      "estimate": 0.5280701754385965,
+      "interval": [
+       0.4859142487433435,
+       0.5699490602801248
+      ]
+     },
+     "B": {
+      "estimate": 0.5035087719298246,
+      "interval": [
+       0.46085059735638034,
+       0.546713413034059
+      ]
+     },
+     "strict": {
+      "estimate": 0.49122807017543857,
+      "interval": [
+       0.4486486486486487,
+       0.5338986735445836
+      ]
+     },
+     "lenient": {
+      "estimate": 0.5403508771929825,
+      "interval": [
+       0.4982391244630906,
+       0.5816884798995371
+      ]
+     },
+     "flip": {
+      "estimate": 0.04912280701754386,
+      "interval": [
+       0.03197158081705151,
+       0.06747404844290658
+      ]
+     }
+    },
+    "qwen3vl-8b": {
+     "fields": 570,
+     "items": 300,
+     "A": {
+      "estimate": 0.8280701754385965,
+      "interval": [
+       0.7962640562132242,
+       0.8596187175043327
+      ]
+     },
+     "B": {
+      "estimate": 0.8280701754385965,
+      "interval": [
+       0.7967907225022121,
+       0.8589076418190342
+      ]
+     },
+     "strict": {
+      "estimate": 0.7824561403508772,
+      "interval": [
+       0.7495652173913043,
+       0.8153879310344827
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8736842105263158,
+      "interval": [
+       0.8449197860962567,
+       0.9012137064852258
+      ]
+     },
+     "flip": {
+      "estimate": 0.0912280701754386,
+      "interval": [
+       0.06932409012131716,
+       0.11443661971830986
+      ]
+     }
+    },
+    "llava-ov-7b": {
+     "fields": 570,
+     "items": 300,
+     "A": {
+      "estimate": 0.7140350877192982,
+      "interval": [
+       0.6770833333333334,
+       0.7517605633802817
+      ]
+     },
+     "B": {
+      "estimate": 0.7175438596491228,
+      "interval": [
+       0.6811594202898551,
+       0.7541040331272334
+      ]
+     },
+     "strict": {
+      "estimate": 0.6842105263157895,
+      "interval": [
+       0.6473681968976956,
+       0.7221238938053097
+      ]
+     },
+     "lenient": {
+      "estimate": 0.7473684210526316,
+      "interval": [
+       0.7112676056338029,
+       0.7837849712630028
+      ]
+     },
+     "flip": {
+      "estimate": 0.06315789473684211,
+      "interval": [
+       0.044293015332197615,
+       0.08333333333333333
+      ]
+     }
+    }
+   },
+   "sroie": {
+    "qwen3vl-2b": {
+     "fields": 315,
+     "items": 105,
+     "A": {
+      "estimate": 0.834920634920635,
+      "interval": [
+       0.7904761904761904,
+       0.8793650793650793
+      ]
+     },
+     "B": {
+      "estimate": 0.834920634920635,
+      "interval": [
+       0.7904761904761904,
+       0.8793650793650793
+      ]
+     },
+     "strict": {
+      "estimate": 0.7936507936507936,
+      "interval": [
+       0.746031746031746,
+       0.8380952380952381
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8761904761904762,
+      "interval": [
+       0.8317460317460318,
+       0.9174603174603174
+      ]
+     },
+     "flip": {
+      "estimate": 0.08253968253968254,
+      "interval": [
+       0.050793650793650794,
+       0.11428571428571428
+      ]
+     }
+    },
+    "internvl25-2b": {
+     "fields": 315,
+     "items": 105,
+     "A": {
+      "estimate": 0.8761904761904762,
+      "interval": [
+       0.8380952380952381,
+       0.9079365079365079
+      ]
+     },
+     "B": {
+      "estimate": 0.873015873015873,
+      "interval": [
+       0.834920634920635,
+       0.9079365079365079
+      ]
+     },
+     "strict": {
+      "estimate": 0.8380952380952381,
+      "interval": [
+       0.8,
+       0.8761904761904762
+      ]
+     },
+     "lenient": {
+      "estimate": 0.9111111111111111,
+      "interval": [
+       0.8761904761904762,
+       0.9396825396825397
+      ]
+     },
+     "flip": {
+      "estimate": 0.07301587301587302,
+      "interval": [
+       0.044444444444444446,
+       0.10476190476190476
+      ]
+     }
+    },
+    "smolvlm2-2b": {
+     "fields": 315,
+     "items": 105,
+     "A": {
+      "estimate": 0.546031746031746,
+      "interval": [
+       0.49523809523809526,
+       0.5968253968253968
+      ]
+     },
+     "B": {
+      "estimate": 0.5333333333333333,
+      "interval": [
+       0.4857142857142857,
+       0.580952380952381
+      ]
+     },
+     "strict": {
+      "estimate": 0.5142857142857142,
+      "interval": [
+       0.4634920634920635,
+       0.5650793650793651
+      ]
+     },
+     "lenient": {
+      "estimate": 0.5650793650793651,
+      "interval": [
+       0.5142857142857142,
+       0.6158730158730159
+      ]
+     },
+     "flip": {
+      "estimate": 0.050793650793650794,
+      "interval": [
+       0.02857142857142857,
+       0.07301587301587302
+      ]
+     }
+    },
+    "qwen3vl-8b": {
+     "fields": 315,
+     "items": 105,
+     "A": {
+      "estimate": 0.9079365079365079,
+      "interval": [
+       0.873015873015873,
+       0.9396825396825397
+      ]
+     },
+     "B": {
+      "estimate": 0.8857142857142857,
+      "interval": [
+       0.8539682539682539,
+       0.9174603174603174
+      ]
+     },
+     "strict": {
+      "estimate": 0.8476190476190476,
+      "interval": [
+       0.8095238095238095,
+       0.8825396825396825
+      ]
+     },
+     "lenient": {
+      "estimate": 0.946031746031746,
+      "interval": [
+       0.9174603174603174,
+       0.9714285714285714
+      ]
+     },
+     "flip": {
+      "estimate": 0.09841269841269841,
+      "interval": [
+       0.06666666666666667,
+       0.13333333333333333
+      ]
+     }
+    },
+    "llava-ov-7b": {
+     "fields": 315,
+     "items": 105,
+     "A": {
+      "estimate": 0.7587301587301587,
+      "interval": [
+       0.7111111111111111,
+       0.8063492063492064
+      ]
+     },
+     "B": {
+      "estimate": 0.7936507936507936,
+      "interval": [
+       0.7428571428571429,
+       0.8412698412698413
+      ]
+     },
+     "strict": {
+      "estimate": 0.7428571428571429,
+      "interval": [
+       0.692063492063492,
+       0.7904761904761904
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8095238095238095,
+      "interval": [
+       0.7619047619047619,
+       0.8539682539682539
+      ]
+     },
+     "flip": {
+      "estimate": 0.06666666666666667,
+      "interval": [
+       0.04126984126984127,
+       0.09523809523809523
+      ]
+     }
+    }
+   },
+   "wildreceipt": {
+    "qwen3vl-2b": {
+     "fields": 1511,
+     "items": 600,
+     "A": {
+      "estimate": 0.828590337524818,
+      "interval": [
+       0.8093666994643535,
+       0.8473075753068154
+      ]
+     },
+     "B": {
+      "estimate": 0.8623428193249504,
+      "interval": [
+       0.844534545405336,
+       0.8798404913922634
+      ]
+     },
+     "strict": {
+      "estimate": 0.7935142289874255,
+      "interval": [
+       0.773202614379085,
+       0.8134382036241984
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8974189278623428,
+      "interval": [
+       0.881000642792654,
+       0.9129311653552147
+      ]
+     },
+     "flip": {
+      "estimate": 0.10390469887491727,
+      "interval": [
+       0.08976042676105514,
+       0.11803289559507762
+      ]
+     }
+    },
+    "internvl25-2b": {
+     "fields": 1511,
+     "items": 600,
+     "A": {
+      "estimate": 0.8127068166776968,
+      "interval": [
+       0.7930096378192093,
+       0.831558274568299
+      ]
+     },
+     "B": {
+      "estimate": 0.8385175380542687,
+      "interval": [
+       0.8199205311430314,
+       0.8565711796408004
+      ]
+     },
+     "strict": {
+      "estimate": 0.7736598279285242,
+      "interval": [
+       0.7536713176378981,
+       0.7935145609650053
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8775645268034414,
+      "interval": [
+       0.8604025215745404,
+       0.8942115768463074
+      ]
+     },
+     "flip": {
+      "estimate": 0.10390469887491727,
+      "interval": [
+       0.08996088657105607,
+       0.11843044931080247
+      ]
+     }
+    },
+    "smolvlm2-2b": {
+     "fields": 1511,
+     "items": 600,
+     "A": {
+      "estimate": 0.6532097948378557,
+      "interval": [
+       0.6289782120561601,
+       0.6771664980708916
+      ]
+     },
+     "B": {
+      "estimate": 0.6644606221045665,
+      "interval": [
+       0.6407381097226472,
+       0.6875
+      ]
+     },
+     "strict": {
+      "estimate": 0.6194573130377233,
+      "interval": [
+       0.5955497382198953,
+       0.643324607329843
+      ]
+     },
+     "lenient": {
+      "estimate": 0.6982131039046989,
+      "interval": [
+       0.6751633986928105,
+       0.7210084231453384
+      ]
+     },
+     "flip": {
+      "estimate": 0.07875579086697551,
+      "interval": [
+       0.06626905235255136,
+       0.09121177352619937
+      ]
+     }
+    },
+    "qwen3vl-8b": {
+     "fields": 1511,
+     "items": 600,
+     "A": {
+      "estimate": 0.8451356717405691,
+      "interval": [
+       0.8279068251417483,
+       0.8621372364360961
+      ]
+     },
+     "B": {
+      "estimate": 0.8901389808074123,
+      "interval": [
+       0.8741676648894736,
+       0.905982905982906
+      ]
+     },
+     "strict": {
+      "estimate": 0.8127068166776968,
+      "interval": [
+       0.7945945945945946,
+       0.8310518981346545
+      ]
+     },
+     "lenient": {
+      "estimate": 0.9225678358702846,
+      "interval": [
+       0.9086030120298064,
+       0.9359313077939234
+      ]
+     },
+     "flip": {
+      "estimate": 0.10986101919258769,
+      "interval": [
+       0.09542743538767395,
+       0.12467191601049869
+      ]
+     }
+    },
+    "llava-ov-7b": {
+     "fields": 1511,
+     "items": 600,
+     "A": {
+      "estimate": 0.8021178027796162,
+      "interval": [
+       0.7819394379431109,
+       0.8219448094612353
+      ]
+     },
+     "B": {
+      "estimate": 0.8378557246856386,
+      "interval": [
+       0.8186045744615573,
+       0.8567691301504251
+      ]
+     },
+     "strict": {
+      "estimate": 0.771012574454004,
+      "interval": [
+       0.7503212131324395,
+       0.7916666666666666
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8689609530112509,
+      "interval": [
+       0.8511773610605387,
+       0.8864864864864865
+      ]
+     },
+     "flip": {
+      "estimate": 0.09794837855724686,
+      "interval": [
+       0.08416169648774023,
+       0.11222545675387113
+      ]
+     }
+    }
+   },
+   "pooled": {
+    "qwen3vl-2b": {
+     "fields": 2396,
+     "items": 1005,
+     "A": {
+      "estimate": 0.8347245409015025,
+      "interval": [
+       0.8195827887858348,
+       0.8497061293031066
+      ]
+     },
+     "B": {
+      "estimate": 0.8510016694490818,
+      "interval": [
+       0.8362351300428551,
+       0.8655989303626
+      ]
+     },
+     "strict": {
+      "estimate": 0.7942404006677797,
+      "interval": [
+       0.778059986162301,
+       0.8102868791637878
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8914858096828047,
+      "interval": [
+       0.878231665923153,
+       0.9044855734433519
+      ]
+     },
+     "flip": {
+      "estimate": 0.09724540901502504,
+      "interval": [
+       0.0861564199079883,
+       0.10863323220193552
+      ]
+     }
+    },
+    "internvl25-2b": {
+     "fields": 2396,
+     "items": 1005,
+     "A": {
+      "estimate": 0.7975792988313857,
+      "interval": [
+       0.7820832062473707,
+       0.8131191755930761
+      ]
+     },
+     "B": {
+      "estimate": 0.8126043405676127,
+      "interval": [
+       0.7977049351981703,
+       0.8278149113260892
+      ]
+     },
+     "strict": {
+      "estimate": 0.760016694490818,
+      "interval": [
+       0.7445469798657718,
+       0.7762501426940639
+      ]
+     },
+     "lenient": {
+      "estimate": 0.8501669449081803,
+      "interval": [
+       0.8360234481550082,
+       0.8646004455627445
+      ]
+     },
+     "flip": {
+      "estimate": 0.09015025041736227,
+      "interval": [
+       0.07945642520459588,
+       0.10103950103950105
+      ]
+     }
+    },
+    "smolvlm2-2b": {
+     "fields": 2396,
+     "items": 1005,
+     "A": {
+      "estimate": 0.6093489148580968,
+      "interval": [
+       0.5898915313512957,
+       0.6287047491164875
+      ]
+     },
+     "B": {
+      "estimate": 0.6089315525876461,
+      "interval": [
+       0.5894121182201623,
+       0.6281302170283807
+      ]
+     },
+     "strict": {
+      "estimate": 0.5751252086811353,
+      "interval": [
+       0.5553705071654663,
+       0.5945720250521921
+      ]
+     },
+     "lenient": {
+      "estimate": 0.6431552587646077,
+      "interval": [
+       0.6242117872378673,
+       0.66184403540698
+      ]
+     },
+     "flip": {
+      "estimate": 0.06803005008347246,
+      "interval": [
+       0.05857914416285833,
+       0.07789542036910457
+      ]
+     }
+    },
+    "qwen3vl-8b": {
+     "fields": 2396,
+     "items": 1005,
+     "A": {
+      "estimate": 0.8493322203672788,
+      "interval": [
+       0.8355993484318368,
+       0.8636368303154751
+      ]
+     },
+     "B": {
+      "estimate": 0.8747913188647746,
+      "interval": [
+       0.8618224985520976,
+       0.8882849068769008
+      ]
+     },
+     "strict": {
+      "estimate": 0.8101001669449082,
+      "interval": [
+       0.7949246081371811,
+       0.8253568429890848
+      ]
+     },
+     "lenient": {
+      "estimate": 0.9140233722871453,
+      "interval": [
+       0.9023977071760093,
+       0.9256792723432583
+      ]
+     },
+     "flip": {
+      "estimate": 0.10392320534223706,
+      "interval": [
+       0.0923141186299081,
+       0.1157270634269974
+      ]
+     }
+    },
+    "llava-ov-7b": {
+     "fields": 2396,
+     "items": 1005,
+     "A": {
+      "estimate": 0.7754590984974958,
+      "interval": [
+       0.758837585866958,
+       0.7921863320288699
+      ]
+     },
+     "B": {
+      "estimate": 0.8034223706176962,
+      "interval": [
+       0.7869194793129296,
+       0.8198236942295297
+      ]
+     },
+     "strict": {
+      "estimate": 0.746661101836394,
+      "interval": [
+       0.7296063089366637,
+       0.7638545520319987
+      ]
+     },
+     "lenient": {
+      "estimate": 0.832220367278798,
+      "interval": [
+       0.8167161646160374,
+       0.8476512907321202
+      ]
+     },
+     "flip": {
+      "estimate": 0.08555926544240401,
+      "interval": [
+       0.07486379220647656,
+       0.09676080159887977
+      ]
+     }
+    }
+   }
+  },
+  "2b robust pairs": {
+   "coru": {
+    "pairs": 10,
+    "robustly ranked": [
+     {
+      "above": "qwen3vl-2b",
+      "below": "internvl25-2b",
+      "strict": 0.7964912280701755,
+      "lenient": 0.743859649122807,
+      "bootstrap support": 0.9913,
+      "robust with 95% support": true
+     },
+     {
+      "above": "qwen3vl-2b",
+      "below": "smolvlm2-2b",
+      "strict": 0.7964912280701755,
+      "lenient": 0.5403508771929825,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "qwen3vl-2b",
+      "below": "llava-ov-7b",
+      "strict": 0.7964912280701755,
+      "lenient": 0.7473684210526316,
+      "bootstrap support": 0.989,
+      "robust with 95% support": true
+     },
+     {
+      "above": "internvl25-2b",
+      "below": "smolvlm2-2b",
+      "strict": 0.6807017543859649,
+      "lenient": 0.5403508771929825,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "qwen3vl-8b",
+      "below": "internvl25-2b",
+      "strict": 0.7824561403508772,
+      "lenient": 0.743859649122807,
+      "bootstrap support": 0.9681,
+      "robust with 95% support": false
+     },
+     {
+      "above": "qwen3vl-8b",
+      "below": "smolvlm2-2b",
+      "strict": 0.7824561403508772,
+      "lenient": 0.5403508771929825,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "llava-ov-7b",
+      "below": "smolvlm2-2b",
+      "strict": 0.6842105263157895,
+      "lenient": 0.5403508771929825,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "qwen3vl-8b",
+      "below": "llava-ov-7b",
+      "strict": 0.7824561403508772,
+      "lenient": 0.7473684210526316,
+      "bootstrap support": 0.948,
+      "robust with 95% support": false
+     }
+    ]
+   },
+   "sroie": {
+    "pairs": 10,
+    "robustly ranked": [
+     {
+      "above": "qwen3vl-2b",
+      "below": "smolvlm2-2b",
+      "strict": 0.7936507936507936,
+      "lenient": 0.5650793650793651,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "internvl25-2b",
+      "below": "smolvlm2-2b",
+      "strict": 0.8380952380952381,
+      "lenient": 0.5650793650793651,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "internvl25-2b",
+      "below": "llava-ov-7b",
+      "strict": 0.8380952380952381,
+      "lenient": 0.8095238095238095,
+      "bootstrap support": 0.8304,
+      "robust with 95% support": false
+     },
+     {
+      "above": "qwen3vl-8b",
+      "below": "smolvlm2-2b",
+      "strict": 0.8476190476190476,
+      "lenient": 0.5650793650793651,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "llava-ov-7b",
+      "below": "smolvlm2-2b",
+      "strict": 0.7428571428571429,
+      "lenient": 0.5650793650793651,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "qwen3vl-8b",
+      "below": "llava-ov-7b",
+      "strict": 0.8476190476190476,
+      "lenient": 0.8095238095238095,
+      "bootstrap support": 0.9133,
+      "robust with 95% support": false
+     }
+    ]
+   },
+   "wildreceipt": {
+    "pairs": 10,
+    "robustly ranked": [
+     {
+      "above": "qwen3vl-2b",
+      "below": "smolvlm2-2b",
+      "strict": 0.7935142289874255,
+      "lenient": 0.6982131039046989,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "internvl25-2b",
+      "below": "smolvlm2-2b",
+      "strict": 0.7736598279285242,
+      "lenient": 0.6982131039046989,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "qwen3vl-8b",
+      "below": "smolvlm2-2b",
+      "strict": 0.8127068166776968,
+      "lenient": 0.6982131039046989,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "llava-ov-7b",
+      "below": "smolvlm2-2b",
+      "strict": 0.771012574454004,
+      "lenient": 0.6982131039046989,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     }
+    ]
+   },
+   "pooled": {
+    "pairs": 10,
+    "robustly ranked": [
+     {
+      "above": "qwen3vl-2b",
+      "below": "smolvlm2-2b",
+      "strict": 0.7942404006677797,
+      "lenient": 0.6431552587646077,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "internvl25-2b",
+      "below": "smolvlm2-2b",
+      "strict": 0.760016694490818,
+      "lenient": 0.6431552587646077,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "qwen3vl-8b",
+      "below": "smolvlm2-2b",
+      "strict": 0.8101001669449082,
+      "lenient": 0.6431552587646077,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     },
+     {
+      "above": "llava-ov-7b",
+      "below": "smolvlm2-2b",
+      "strict": 0.746661101836394,
+      "lenient": 0.6431552587646077,
+      "bootstrap support": 1.0,
+      "robust with 95% support": true
+     }
+    ]
+   }
+  },
+  "2c consensus": {
+   "coru": {
+    "fields": 570,
+    "consensus fields": 511,
+    "contested fields": 59,
+    "consensus scores": {
+     "qwen3vl-2b": {
+      "fields": 511,
+      "items": 291,
+      "A": {
+       "estimate": 0.8884540117416829,
+       "interval": [
+        0.8603238866396761,
+        0.9153543307086615
+       ]
+      },
+      "B": {
+       "estimate": 0.8884540117416829,
+       "interval": [
+        0.8603238866396761,
+        0.9153543307086615
+       ]
+      },
+      "strict": {
+       "estimate": 0.8884540117416829,
+       "interval": [
+        0.8603238866396761,
+        0.9153543307086615
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8884540117416829,
+       "interval": [
+        0.8603238866396761,
+        0.9153543307086615
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "internvl25-2b": {
+      "fields": 511,
+      "items": 291,
+      "A": {
+       "estimate": 0.7592954990215264,
+       "interval": [
+        0.7239981595092024,
+        0.7944664031620553
+       ]
+      },
+      "B": {
+       "estimate": 0.7592954990215264,
+       "interval": [
+        0.7239981595092024,
+        0.7944664031620553
+       ]
+      },
+      "strict": {
+       "estimate": 0.7592954990215264,
+       "interval": [
+        0.7239981595092024,
+        0.7944664031620553
+       ]
+      },
+      "lenient": {
+       "estimate": 0.7592954990215264,
+       "interval": [
+        0.7239981595092024,
+        0.7944664031620553
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "smolvlm2-2b": {
+      "fields": 511,
+      "items": 291,
+      "A": {
+       "estimate": 0.547945205479452,
+       "interval": [
+        0.5029466664616165,
+        0.5925925925925926
+       ]
+      },
+      "B": {
+       "estimate": 0.547945205479452,
+       "interval": [
+        0.5029466664616165,
+        0.5925925925925926
+       ]
+      },
+      "strict": {
+       "estimate": 0.547945205479452,
+       "interval": [
+        0.5029466664616165,
+        0.5925925925925926
+       ]
+      },
+      "lenient": {
+       "estimate": 0.547945205479452,
+       "interval": [
+        0.5029466664616165,
+        0.5925925925925926
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "qwen3vl-8b": {
+      "fields": 511,
+      "items": 291,
+      "A": {
+       "estimate": 0.87279843444227,
+       "interval": [
+        0.8419023405972559,
+        0.9027791835357625
+       ]
+      },
+      "B": {
+       "estimate": 0.87279843444227,
+       "interval": [
+        0.8419023405972559,
+        0.9027791835357625
+       ]
+      },
+      "strict": {
+       "estimate": 0.87279843444227,
+       "interval": [
+        0.8419023405972559,
+        0.9027791835357625
+       ]
+      },
+      "lenient": {
+       "estimate": 0.87279843444227,
+       "interval": [
+        0.8419023405972559,
+        0.9027791835357625
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "llava-ov-7b": {
+      "fields": 511,
+      "items": 291,
+      "A": {
+       "estimate": 0.7632093933463796,
+       "interval": [
+        0.7251897236730503,
+        0.8004034332271339
+       ]
+      },
+      "B": {
+       "estimate": 0.7632093933463796,
+       "interval": [
+        0.7251897236730503,
+        0.8004034332271339
+       ]
+      },
+      "strict": {
+       "estimate": 0.7632093933463796,
+       "interval": [
+        0.7251897236730503,
+        0.8004034332271339
+       ]
+      },
+      "lenient": {
+       "estimate": 0.7632093933463796,
+       "interval": [
+        0.7251897236730503,
+        0.8004034332271339
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "contested scores": {
+     "qwen3vl-2b": {
+      "fields": 59,
+      "items": 58,
+      "A": {
+       "estimate": 0.5254237288135594,
+       "interval": [
+        0.4,
+        0.6442161016949131
+       ]
+      },
+      "B": {
+       "estimate": 0.3220338983050847,
+       "interval": [
+        0.20689655172413793,
+        0.4406779661016949
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.847457627118644,
+       "interval": [
+        0.75,
+        0.9322033898305084
+       ]
+      },
+      "flip": {
+       "estimate": 0.847457627118644,
+       "interval": [
+        0.75,
+        0.9322033898305084
+       ]
+      }
+     },
+     "internvl25-2b": {
+      "fields": 59,
+      "items": 58,
+      "A": {
+       "estimate": 0.3220338983050847,
+       "interval": [
+        0.20689655172413793,
+        0.4406779661016949
+       ]
+      },
+      "B": {
+       "estimate": 0.288135593220339,
+       "interval": [
+        0.1724137931034483,
+        0.4067796610169492
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.6101694915254238,
+       "interval": [
+        0.48333333333333334,
+        0.7288135593220338
+       ]
+      },
+      "flip": {
+       "estimate": 0.6101694915254238,
+       "interval": [
+        0.48333333333333334,
+        0.7288135593220338
+       ]
+      }
+     },
+     "smolvlm2-2b": {
+      "fields": 59,
+      "items": 58,
+      "A": {
+       "estimate": 0.3559322033898305,
+       "interval": [
+        0.23728813559322035,
+        0.4827586206896552
+       ]
+      },
+      "B": {
+       "estimate": 0.11864406779661017,
+       "interval": [
+        0.05,
+        0.20689655172413793
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.4745762711864407,
+       "interval": [
+        0.3448275862068966,
+        0.603448275862069
+       ]
+      },
+      "flip": {
+       "estimate": 0.4745762711864407,
+       "interval": [
+        0.3448275862068966,
+        0.603448275862069
+       ]
+      }
+     },
+     "qwen3vl-8b": {
+      "fields": 59,
+      "items": 58,
+      "A": {
+       "estimate": 0.4406779661016949,
+       "interval": [
+        0.3103448275862069,
+        0.5737704918032787
+       ]
+      },
+      "B": {
+       "estimate": 0.4406779661016949,
+       "interval": [
+        0.3103448275862069,
+        0.5689655172413793
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8813559322033898,
+       "interval": [
+        0.7931034482758621,
+        0.9508196721311475
+       ]
+      },
+      "flip": {
+       "estimate": 0.8813559322033898,
+       "interval": [
+        0.7931034482758621,
+        0.9508196721311475
+       ]
+      }
+     },
+     "llava-ov-7b": {
+      "fields": 59,
+      "items": 58,
+      "A": {
+       "estimate": 0.288135593220339,
+       "interval": [
+        0.1724137931034483,
+        0.4098360655737705
+       ]
+      },
+      "B": {
+       "estimate": 0.3220338983050847,
+       "interval": [
+        0.2033898305084746,
+        0.4482758620689655
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.6101694915254238,
+       "interval": [
+        0.4827586206896552,
+        0.7288135593220338
+       ]
+      },
+      "flip": {
+       "estimate": 0.6101694915254238,
+       "interval": [
+        0.4827586206896552,
+        0.7288135593220338
+       ]
+      }
+     }
+    },
+    "consensus ranking": [
+     "qwen3vl-2b",
+     "qwen3vl-8b",
+     "llava-ov-7b",
+     "internvl25-2b",
+     "smolvlm2-2b"
+    ],
+    "tau-b consensus vs A": 0.9486832980505138,
+    "tau-b consensus vs B": 1.0
+   },
+   "sroie": {
+    "fields": 315,
+    "consensus fields": 280,
+    "contested fields": 35,
+    "consensus scores": {
+     "qwen3vl-2b": {
+      "fields": 280,
+      "items": 105,
+      "A": {
+       "estimate": 0.8928571428571429,
+       "interval": [
+        0.8480565371024735,
+        0.9338235294117647
+       ]
+      },
+      "B": {
+       "estimate": 0.8928571428571429,
+       "interval": [
+        0.8480565371024735,
+        0.9338235294117647
+       ]
+      },
+      "strict": {
+       "estimate": 0.8928571428571429,
+       "interval": [
+        0.8480565371024735,
+        0.9338235294117647
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8928571428571429,
+       "interval": [
+        0.8480565371024735,
+        0.9338235294117647
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "internvl25-2b": {
+      "fields": 280,
+      "items": 105,
+      "A": {
+       "estimate": 0.9428571428571428,
+       "interval": [
+        0.9144981412639405,
+        0.9681978798586572
+       ]
+      },
+      "B": {
+       "estimate": 0.9428571428571428,
+       "interval": [
+        0.9144981412639405,
+        0.9681978798586572
+       ]
+      },
+      "strict": {
+       "estimate": 0.9428571428571428,
+       "interval": [
+        0.9144981412639405,
+        0.9681978798586572
+       ]
+      },
+      "lenient": {
+       "estimate": 0.9428571428571428,
+       "interval": [
+        0.9144981412639405,
+        0.9681978798586572
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "smolvlm2-2b": {
+      "fields": 280,
+      "items": 105,
+      "A": {
+       "estimate": 0.5785714285714286,
+       "interval": [
+        0.5246478873239436,
+        0.6319450898389095
+       ]
+      },
+      "B": {
+       "estimate": 0.5785714285714286,
+       "interval": [
+        0.5246478873239436,
+        0.6319450898389095
+       ]
+      },
+      "strict": {
+       "estimate": 0.5785714285714286,
+       "interval": [
+        0.5246478873239436,
+        0.6319450898389095
+       ]
+      },
+      "lenient": {
+       "estimate": 0.5785714285714286,
+       "interval": [
+        0.5246478873239436,
+        0.6319450898389095
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "qwen3vl-8b": {
+      "fields": 280,
+      "items": 105,
+      "A": {
+       "estimate": 0.9535714285714286,
+       "interval": [
+        0.9270833333333334,
+        0.9781021897810219
+       ]
+      },
+      "B": {
+       "estimate": 0.9535714285714286,
+       "interval": [
+        0.9270833333333334,
+        0.9781021897810219
+       ]
+      },
+      "strict": {
+       "estimate": 0.9535714285714286,
+       "interval": [
+        0.9270833333333334,
+        0.9781021897810219
+       ]
+      },
+      "lenient": {
+       "estimate": 0.9535714285714286,
+       "interval": [
+        0.9270833333333334,
+        0.9781021897810219
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "llava-ov-7b": {
+      "fields": 280,
+      "items": 105,
+      "A": {
+       "estimate": 0.8357142857142857,
+       "interval": [
+        0.7864768683274022,
+        0.8821428571428571
+       ]
+      },
+      "B": {
+       "estimate": 0.8357142857142857,
+       "interval": [
+        0.7864768683274022,
+        0.8821428571428571
+       ]
+      },
+      "strict": {
+       "estimate": 0.8357142857142857,
+       "interval": [
+        0.7864768683274022,
+        0.8821428571428571
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8357142857142857,
+       "interval": [
+        0.7864768683274022,
+        0.8821428571428571
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "contested scores": {
+     "qwen3vl-2b": {
+      "fields": 35,
+      "items": 32,
+      "A": {
+       "estimate": 0.37142857142857144,
+       "interval": [
+        0.21621621621621623,
+        0.53125
+       ]
+      },
+      "B": {
+       "estimate": 0.37142857142857144,
+       "interval": [
+        0.20588235294117646,
+        0.5384615384615384
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.7428571428571429,
+       "interval": [
+        0.5882352941176471,
+        0.8857142857142857
+       ]
+      },
+      "flip": {
+       "estimate": 0.7428571428571429,
+       "interval": [
+        0.5882352941176471,
+        0.8857142857142857
+       ]
+      }
+     },
+     "internvl25-2b": {
+      "fields": 35,
+      "items": 32,
+      "A": {
+       "estimate": 0.34285714285714286,
+       "interval": [
+        0.2,
+        0.5
+       ]
+      },
+      "B": {
+       "estimate": 0.3142857142857143,
+       "interval": [
+        0.15625,
+        0.47368421052631576
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.6571428571428571,
+       "interval": [
+        0.4857142857142857,
+        0.8055555555555556
+       ]
+      },
+      "flip": {
+       "estimate": 0.6571428571428571,
+       "interval": [
+        0.4857142857142857,
+        0.8055555555555556
+       ]
+      }
+     },
+     "smolvlm2-2b": {
+      "fields": 35,
+      "items": 32,
+      "A": {
+       "estimate": 0.2857142857142857,
+       "interval": [
+        0.14285714285714285,
+        0.4444444444444444
+       ]
+      },
+      "B": {
+       "estimate": 0.17142857142857143,
+       "interval": [
+        0.058823529411764705,
+        0.29411764705882354
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.45714285714285713,
+       "interval": [
+        0.3055555555555556,
+        0.6111111111111112
+       ]
+      },
+      "flip": {
+       "estimate": 0.45714285714285713,
+       "interval": [
+        0.3055555555555556,
+        0.6111111111111112
+       ]
+      }
+     },
+     "qwen3vl-8b": {
+      "fields": 35,
+      "items": 32,
+      "A": {
+       "estimate": 0.5428571428571428,
+       "interval": [
+        0.37142857142857144,
+        0.7142857142857143
+       ]
+      },
+      "B": {
+       "estimate": 0.34285714285714286,
+       "interval": [
+        0.18181818181818182,
+        0.5135135135135135
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8857142857142857,
+       "interval": [
+        0.7647058823529411,
+        0.972972972972973
+       ]
+      },
+      "flip": {
+       "estimate": 0.8857142857142857,
+       "interval": [
+        0.7647058823529411,
+        0.972972972972973
+       ]
+      }
+     },
+     "llava-ov-7b": {
+      "fields": 35,
+      "items": 32,
+      "A": {
+       "estimate": 0.14285714285714285,
+       "interval": [
+        0.030303030303030304,
+        0.2647058823529412
+       ]
+      },
+      "B": {
+       "estimate": 0.45714285714285713,
+       "interval": [
+        0.29411764705882354,
+        0.6217060810810798
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.6,
+       "interval": [
+        0.4411764705882353,
+        0.75
+       ]
+      },
+      "flip": {
+       "estimate": 0.6,
+       "interval": [
+        0.4411764705882353,
+        0.75
+       ]
+      }
+     }
+    },
+    "consensus ranking": [
+     "qwen3vl-8b",
+     "internvl25-2b",
+     "qwen3vl-2b",
+     "llava-ov-7b",
+     "smolvlm2-2b"
+    ],
+    "tau-b consensus vs A": 1.0,
+    "tau-b consensus vs B": 1.0
+   },
+   "wildreceipt": {
+    "fields": 1511,
+    "consensus fields": 1298,
+    "contested fields": 213,
+    "consensus scores": {
+     "qwen3vl-2b": {
+      "fields": 1298,
+      "items": 591,
+      "A": {
+       "estimate": 0.923728813559322,
+       "interval": [
+        0.9074920158021688,
+        0.9389674047335117
+       ]
+      },
+      "B": {
+       "estimate": 0.923728813559322,
+       "interval": [
+        0.9074920158021688,
+        0.9389674047335117
+       ]
+      },
+      "strict": {
+       "estimate": 0.923728813559322,
+       "interval": [
+        0.9074920158021688,
+        0.9389674047335117
+       ]
+      },
+      "lenient": {
+       "estimate": 0.923728813559322,
+       "interval": [
+        0.9074920158021688,
+        0.9389674047335117
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "internvl25-2b": {
+      "fields": 1298,
+      "items": 591,
+      "A": {
+       "estimate": 0.9006163328197226,
+       "interval": [
+        0.883307573415765,
+        0.91711851278079
+       ]
+      },
+      "B": {
+       "estimate": 0.9006163328197226,
+       "interval": [
+        0.883307573415765,
+        0.91711851278079
+       ]
+      },
+      "strict": {
+       "estimate": 0.9006163328197226,
+       "interval": [
+        0.883307573415765,
+        0.91711851278079
+       ]
+      },
+      "lenient": {
+       "estimate": 0.9006163328197226,
+       "interval": [
+        0.883307573415765,
+        0.91711851278079
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "smolvlm2-2b": {
+      "fields": 1298,
+      "items": 591,
+      "A": {
+       "estimate": 0.7211093990755008,
+       "interval": [
+        0.696250233751126,
+        0.745398773006135
+       ]
+      },
+      "B": {
+       "estimate": 0.7211093990755008,
+       "interval": [
+        0.696250233751126,
+        0.745398773006135
+       ]
+      },
+      "strict": {
+       "estimate": 0.7211093990755008,
+       "interval": [
+        0.696250233751126,
+        0.745398773006135
+       ]
+      },
+      "lenient": {
+       "estimate": 0.7211093990755008,
+       "interval": [
+        0.696250233751126,
+        0.745398773006135
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "qwen3vl-8b": {
+      "fields": 1298,
+      "items": 591,
+      "A": {
+       "estimate": 0.9460708782742681,
+       "interval": [
+        0.9331306990881459,
+        0.9582708673346952
+       ]
+      },
+      "B": {
+       "estimate": 0.9460708782742681,
+       "interval": [
+        0.9331306990881459,
+        0.9582708673346952
+       ]
+      },
+      "strict": {
+       "estimate": 0.9460708782742681,
+       "interval": [
+        0.9331306990881459,
+        0.9582708673346952
+       ]
+      },
+      "lenient": {
+       "estimate": 0.9460708782742681,
+       "interval": [
+        0.9331306990881459,
+        0.9582708673346952
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "llava-ov-7b": {
+      "fields": 1298,
+      "items": 591,
+      "A": {
+       "estimate": 0.8975346687211094,
+       "interval": [
+        0.8798751950078003,
+        0.9147172736580371
+       ]
+      },
+      "B": {
+       "estimate": 0.8975346687211094,
+       "interval": [
+        0.8798751950078003,
+        0.9147172736580371
+       ]
+      },
+      "strict": {
+       "estimate": 0.8975346687211094,
+       "interval": [
+        0.8798751950078003,
+        0.9147172736580371
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8975346687211094,
+       "interval": [
+        0.8798751950078003,
+        0.9147172736580371
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "contested scores": {
+     "qwen3vl-2b": {
+      "fields": 213,
+      "items": 203,
+      "A": {
+       "estimate": 0.24882629107981222,
+       "interval": [
+        0.19339622641509435,
+        0.3051741001564944
+       ]
+      },
+      "B": {
+       "estimate": 0.48826291079812206,
+       "interval": [
+        0.42105263157894735,
+        0.5555555555555556
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.7370892018779343,
+       "interval": [
+        0.6777251184834123,
+        0.7934272300469484
+       ]
+      },
+      "flip": {
+       "estimate": 0.7370892018779343,
+       "interval": [
+        0.6777251184834123,
+        0.7934272300469484
+       ]
+      }
+     },
+     "internvl25-2b": {
+      "fields": 213,
+      "items": 203,
+      "A": {
+       "estimate": 0.27699530516431925,
+       "interval": [
+        0.2175925925925926,
+        0.33649289099526064
+       ]
+      },
+      "B": {
+       "estimate": 0.460093896713615,
+       "interval": [
+        0.3936614923747277,
+        0.5280373831775701
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.7370892018779343,
+       "interval": [
+        0.6729857819905213,
+        0.7962962962962963
+       ]
+      },
+      "flip": {
+       "estimate": 0.7370892018779343,
+       "interval": [
+        0.6729857819905213,
+        0.7962962962962963
+       ]
+      }
+     },
+     "smolvlm2-2b": {
+      "fields": 213,
+      "items": 203,
+      "A": {
+       "estimate": 0.23943661971830985,
+       "interval": [
+        0.18309859154929578,
+        0.2985781990521327
+       ]
+      },
+      "B": {
+       "estimate": 0.3192488262910798,
+       "interval": [
+        0.2583732057416268,
+        0.3813953488372093
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.5586854460093896,
+       "interval": [
+        0.49295774647887325,
+        0.6226415094339622
+       ]
+      },
+      "flip": {
+       "estimate": 0.5586854460093896,
+       "interval": [
+        0.49295774647887325,
+        0.6226415094339622
+       ]
+      }
+     },
+     "qwen3vl-8b": {
+      "fields": 213,
+      "items": 203,
+      "A": {
+       "estimate": 0.2300469483568075,
+       "interval": [
+        0.17674418604651163,
+        0.28703703703703703
+       ]
+      },
+      "B": {
+       "estimate": 0.5492957746478874,
+       "interval": [
+        0.4835680751173709,
+        0.6161137440758294
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.7793427230046949,
+       "interval": [
+        0.7222222222222222,
+        0.8341232227488151
+       ]
+      },
+      "flip": {
+       "estimate": 0.7793427230046949,
+       "interval": [
+        0.7222222222222222,
+        0.8341232227488151
+       ]
+      }
+     },
+     "llava-ov-7b": {
+      "fields": 213,
+      "items": 203,
+      "A": {
+       "estimate": 0.22065727699530516,
+       "interval": [
+        0.16744186046511628,
+        0.27751196172248804
+       ]
+      },
+      "B": {
+       "estimate": 0.47417840375586856,
+       "interval": [
+        0.4056603773584906,
+        0.5424528301886793
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.6948356807511737,
+       "interval": [
+        0.6308411214953271,
+        0.7561171402998431
+       ]
+      },
+      "flip": {
+       "estimate": 0.6948356807511737,
+       "interval": [
+        0.6308411214953271,
+        0.7561171402998431
+       ]
+      }
+     }
+    },
+    "consensus ranking": [
+     "qwen3vl-8b",
+     "qwen3vl-2b",
+     "internvl25-2b",
+     "llava-ov-7b",
+     "smolvlm2-2b"
+    ],
+    "tau-b consensus vs A": 1.0,
+    "tau-b consensus vs B": 1.0
+   },
+   "pooled": {
+    "fields": 2396,
+    "consensus fields": 2089,
+    "contested fields": 307,
+    "consensus scores": {
+     "qwen3vl-2b": {
+      "fields": 2089,
+      "items": 987,
+      "A": {
+       "estimate": 0.9109621828626137,
+       "interval": [
+        0.8975092505117305,
+        0.9236716866615615
+       ]
+      },
+      "B": {
+       "estimate": 0.9109621828626137,
+       "interval": [
+        0.8975092505117305,
+        0.9236716866615615
+       ]
+      },
+      "strict": {
+       "estimate": 0.9109621828626137,
+       "interval": [
+        0.8975092505117305,
+        0.9236716866615615
+       ]
+      },
+      "lenient": {
+       "estimate": 0.9109621828626137,
+       "interval": [
+        0.8975092505117305,
+        0.9236716866615615
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "internvl25-2b": {
+      "fields": 2089,
+      "items": 987,
+      "A": {
+       "estimate": 0.8717089516515079,
+       "interval": [
+        0.8570061940954735,
+        0.8857412766779229
+       ]
+      },
+      "B": {
+       "estimate": 0.8717089516515079,
+       "interval": [
+        0.8570061940954735,
+        0.8857412766779229
+       ]
+      },
+      "strict": {
+       "estimate": 0.8717089516515079,
+       "interval": [
+        0.8570061940954735,
+        0.8857412766779229
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8717089516515079,
+       "interval": [
+        0.8570061940954735,
+        0.8857412766779229
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "smolvlm2-2b": {
+      "fields": 2089,
+      "items": 987,
+      "A": {
+       "estimate": 0.6596457635232168,
+       "interval": [
+        0.63916991425262,
+        0.6799828897844236
+       ]
+      },
+      "B": {
+       "estimate": 0.6596457635232168,
+       "interval": [
+        0.63916991425262,
+        0.6799828897844236
+       ]
+      },
+      "strict": {
+       "estimate": 0.6596457635232168,
+       "interval": [
+        0.63916991425262,
+        0.6799828897844236
+       ]
+      },
+      "lenient": {
+       "estimate": 0.6596457635232168,
+       "interval": [
+        0.63916991425262,
+        0.6799828897844236
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "qwen3vl-8b": {
+      "fields": 2089,
+      "items": 987,
+      "A": {
+       "estimate": 0.9291527046433701,
+       "interval": [
+        0.9172178615525232,
+        0.940277295340143
+       ]
+      },
+      "B": {
+       "estimate": 0.9291527046433701,
+       "interval": [
+        0.9172178615525232,
+        0.940277295340143
+       ]
+      },
+      "strict": {
+       "estimate": 0.9291527046433701,
+       "interval": [
+        0.9172178615525232,
+        0.940277295340143
+       ]
+      },
+      "lenient": {
+       "estimate": 0.9291527046433701,
+       "interval": [
+        0.9172178615525232,
+        0.940277295340143
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "llava-ov-7b": {
+      "fields": 2089,
+      "items": 987,
+      "A": {
+       "estimate": 0.8563906175203446,
+       "interval": [
+        0.8398862757423222,
+        0.8720273220630024
+       ]
+      },
+      "B": {
+       "estimate": 0.8563906175203446,
+       "interval": [
+        0.8398862757423222,
+        0.8720273220630024
+       ]
+      },
+      "strict": {
+       "estimate": 0.8563906175203446,
+       "interval": [
+        0.8398862757423222,
+        0.8720273220630024
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8563906175203446,
+       "interval": [
+        0.8398862757423222,
+        0.8720273220630024
+       ]
+      },
+      "flip": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "contested scores": {
+     "qwen3vl-2b": {
+      "fields": 307,
+      "items": 293,
+      "A": {
+       "estimate": 0.31596091205211724,
+       "interval": [
+        0.26537216828478966,
+        0.3675496688741722
+       ]
+      },
+      "B": {
+       "estimate": 0.44299674267100975,
+       "interval": [
+        0.38834472406745024,
+        0.49836065573770494
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.758957654723127,
+       "interval": [
+        0.7119205298013245,
+        0.8058252427184466
+       ]
+      },
+      "flip": {
+       "estimate": 0.758957654723127,
+       "interval": [
+        0.7119205298013245,
+        0.8058252427184466
+       ]
+      }
+     },
+     "internvl25-2b": {
+      "fields": 307,
+      "items": 293,
+      "A": {
+       "estimate": 0.2931596091205212,
+       "interval": [
+        0.24437299035369775,
+        0.3431372549019608
+       ]
+      },
+      "B": {
+       "estimate": 0.41042345276872966,
+       "interval": [
+        0.3562091503267974,
+        0.46534653465346537
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.7035830618892508,
+       "interval": [
+        0.6514657980456026,
+        0.7555573419078242
+       ]
+      },
+      "flip": {
+       "estimate": 0.7035830618892508,
+       "interval": [
+        0.6514657980456026,
+        0.7555573419078242
+       ]
+      }
+     },
+     "smolvlm2-2b": {
+      "fields": 307,
+      "items": 293,
+      "A": {
+       "estimate": 0.2671009771986971,
+       "interval": [
+        0.21895424836601307,
+        0.31732201986754943
+       ]
+      },
+      "B": {
+       "estimate": 0.26384364820846906,
+       "interval": [
+        0.21682177972914482,
+        0.3127035830618892
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.5309446254071661,
+       "interval": [
+        0.47854429130620707,
+        0.5846658635220193
+       ]
+      },
+      "flip": {
+       "estimate": 0.5309446254071661,
+       "interval": [
+        0.47854429130620707,
+        0.5846658635220193
+       ]
+      }
+     },
+     "qwen3vl-8b": {
+      "fields": 307,
+      "items": 293,
+      "A": {
+       "estimate": 0.30618892508143325,
+       "interval": [
+        0.2549019607843137,
+        0.35855263157894735
+       ]
+      },
+      "B": {
+       "estimate": 0.504885993485342,
+       "interval": [
+        0.4506578947368421,
+        0.5602668105147409
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.8110749185667753,
+       "interval": [
+        0.7656765676567657,
+        0.8548387096774194
+       ]
+      },
+      "flip": {
+       "estimate": 0.8110749185667753,
+       "interval": [
+        0.7656765676567657,
+        0.8548387096774194
+       ]
+      }
+     },
+     "llava-ov-7b": {
+      "fields": 307,
+      "items": 293,
+      "A": {
+       "estimate": 0.2247557003257329,
+       "interval": [
+        0.17880794701986755,
+        0.2721316663208134
+       ]
+      },
+      "B": {
+       "estimate": 0.44299674267100975,
+       "interval": [
+        0.38657602381643924,
+        0.5
+       ]
+      },
+      "strict": {
+       "estimate": 0.0,
+       "interval": [
+        0.0,
+        0.0
+       ]
+      },
+      "lenient": {
+       "estimate": 0.6677524429967426,
+       "interval": [
+        0.6156351791530945,
+        0.7203947368421053
+       ]
+      },
+      "flip": {
+       "estimate": 0.6677524429967426,
+       "interval": [
+        0.6156351791530945,
+        0.7203947368421053
+       ]
+      }
+     }
+    },
+    "consensus ranking": [
+     "qwen3vl-8b",
+     "qwen3vl-2b",
+     "internvl25-2b",
+     "llava-ov-7b",
+     "smolvlm2-2b"
+    ],
+    "tau-b consensus vs A": 1.0,
+    "tau-b consensus vs B": 1.0
+   }
+  },
+  "2a decision": {
+   "pairs with a different order or a tie in the unrounded point estimates (per source)": 1,
+   "abstract sentence": "replace by 'no model pair showed a significant reversal (T2)'"
+  }
+ },
+ "anomaly": {
+  "fields": 2396,
+  "score mode": "consensus only",
+  "classes": {
+   "wildreceipt": {
+    "clean": 1143,
+    "style conflict": 130,
+    "suspected label error": 12,
+    "hard or ambiguous": 226
+   },
+   "coru": {
+    "clean": 363,
+    "style conflict": 26,
+    "suspected label error": 10,
+    "hard or ambiguous": 171
+   },
+   "sroie": {
+    "clean": 241,
+    "style conflict": 20,
+    "suspected label error": 3,
+    "hard or ambiguous": 51
+   },
+   "all": {
+    "clean": 1747,
+    "style conflict": 176,
+    "suspected label error": 25,
+    "hard or ambiguous": 448
+   }
+  },
+  "classes by field": {
+   "company": {
+    "hard or ambiguous": 233,
+    "clean": 432,
+    "suspected label error": 17,
+    "style conflict": 141
+   },
+   "date": {
+    "clean": 640,
+    "hard or ambiguous": 92,
+    "style conflict": 22,
+    "suspected label error": 3
+   },
+   "total": {
+    "hard or ambiguous": 123,
+    "clean": 675,
+    "style conflict": 13,
+    "suspected label error": 5
+   }
+  },
+  "flag-eligible (k >= 4, consensus matches neither label)": 25,
+  "S4 kinds (labels differ)": {
+   "coru/company/different name": 22,
+   "coru/company/one name contains the other": 31,
+   "coru/date/different date": 1,
+   "coru/date/same date, written differently": 1,
+   "coru/total/amounts within 1%": 3,
+   "coru/total/different amount": 1,
+   "sroie/company/different name": 14,
+   "sroie/company/one name contains the other": 11,
+   "sroie/date/different date": 7,
+   "sroie/total/amounts within 1%": 1,
+   "sroie/total/different amount": 1,
+   "sroie/total/one label empty": 1,
+   "wildreceipt/company/different name": 66,
+   "wildreceipt/company/one label empty": 1,
+   "wildreceipt/company/one name contains the other": 105,
+   "wildreceipt/date/different date": 20,
+   "wildreceipt/date/same date, written differently": 2,
+   "wildreceipt/total/amounts within 1%": 9,
+   "wildreceipt/total/different amount": 10
+  },
+  "S5 rules fired": {
+   "unusual length": 6,
+   "date not parsable": 6,
+   "total negative": 5,
+   "year 2097 outside 1990-2026": 4,
+   "total is zero": 2
+  },
+  "fields with any plausibility rule": 18,
+  "IsolationForest": {
+   "fields scored": 2396,
+   "top 5% classes": {
+    "clean": 67,
+    "hard or ambiguous": 37,
+    "style conflict": 12,
+    "suspected label error": 3
+   },
+   "top 5% with a plausibility rule": 1
+  },
+  "without suspected label errors (unvalidated)": {
+   "fields removed": 25,
+   "T1": {
+    "estimate": 0.08966680725432306,
+    "interval": [
+     0.07724993058499365,
+     0.10284510738234624
+    ],
+    "level": 0.99,
+    "items": 1003
+   },
+   "T2 significant reversals": 0,
+   "T2 pairs": 30
+  }
+ },
+ "cluster check": {
+  "selected twins": 1005,
+  "distinct source images among selected": 1005,
+  "all twins": 3063,
+  "distinct source images among all twins": 2756,
+  "label agreement, all twins": {
+   "coru/company": {
+    "fields": 628,
+    "agree": 0.821656050955414,
+    "document bootstrap 95%": [
+     0.7914012738853503,
+     0.8503184713375797
+    ],
+    "document clusters": 628,
+    "source image bootstrap 95%": [
+     0.7880679941879665,
+     0.8533551573544423
+    ],
+    "source image clusters": 473
+   },
+   "coru/date": {
+    "fields": 352,
+    "agree": 0.9801136363636364,
+    "document bootstrap 95%": [
+     0.9658380681818188,
+     0.9943181818181818
+    ],
+    "document clusters": 352,
+    "source image bootstrap 95%": [
+     0.9634831460674157,
+     0.9941860465116279
+    ],
+    "source image clusters": 304
+   },
+   "coru/total": {
+    "fields": 361,
+    "agree": 0.9556786703601108,
+    "document bootstrap 95%": [
+     0.9335180055401662,
+     0.9750692520775623
+    ],
+    "document clusters": 361,
+    "source image bootstrap 95%": [
+     0.9331474298762713,
+     0.9756756756756757
+    ],
+    "source image clusters": 303
+   },
+   "sroie/company": {
+    "fields": 108,
+    "agree": 0.7685185185185185,
+    "document bootstrap 95%": [
+     0.6851851851851852,
+     0.8425925925925926
+    ],
+    "document clusters": 108,
+    "source image bootstrap 95%": [
+     0.6851851851851852,
+     0.8440366972477065
+    ],
+    "source image clusters": 105
+   },
+   "sroie/date": {
+    "fields": 108,
+    "agree": 0.9351851851851852,
+    "document bootstrap 95%": [
+     0.8888888888888888,
+     0.9814814814814815
+    ],
+    "document clusters": 108,
+    "source image bootstrap 95%": [
+     0.8867924528301887,
+     0.9811320754716981
+    ],
+    "source image clusters": 105
+   },
+   "sroie/total": {
+    "fields": 108,
+    "agree": 0.9722222222222222,
+    "document bootstrap 95%": [
+     0.9351851851851852,
+     1.0
+    ],
+    "document clusters": 108,
+    "source image bootstrap 95%": [
+     0.9363636363636364,
+     1.0
+    ],
+    "source image clusters": 105
+   },
+   "wildreceipt/company": {
+    "fields": 997,
+    "agree": 0.6138415245737212,
+    "document bootstrap 95%": [
+     0.5837512537612839,
+     0.6439317953861585
+    ],
+    "document clusters": 997,
+    "source image bootstrap 95%": [
+     0.5814180006040471,
+     0.6455202228854997
+    ],
+    "source image clusters": 928
+   },
+   "wildreceipt/date": {
+    "fields": 1088,
+    "agree": 0.9558823529411765,
+    "document bootstrap 95%": [
+     0.9430147058823529,
+     0.9678308823529411
+    ],
+    "document clusters": 1088,
+    "source image bootstrap 95%": [
+     0.9426987060998152,
+     0.9679193400549955
+    ],
+    "source image clusters": 1019
+   },
+   "wildreceipt/total": {
+    "fields": 1199,
+    "agree": 0.9733110925771477,
+    "document bootstrap 95%": [
+     0.9641367806505421,
+     0.981651376146789
+    ],
+    "document clusters": 1199,
+    "source image bootstrap 95%": [
+     0.9634240106887524,
+     0.9824267782426779
+    ],
+    "source image clusters": 1120
+   }
+  }
+ },
+ "B1": {
+  "available": false,
+  "models finished": []
+ },
+ "D3": {
+  "available": false,
+  "models finished": [],
+  "twins": 147
+ },
+ "B2": {
+  "available": false,
+  "failed candidates": []
+ },
+ "teacher-forced": {
+  "qwen3vl-2b": {
+   "documents scored": 0,
+   "argmax check": null
+  },
+  "internvl25-2b": {
+   "documents scored": 0,
+   "argmax check": null
+  },
+  "smolvlm2-2b": {
+   "documents scored": 0,
+   "argmax check": null
+  },
+  "qwen3vl-8b": {
+   "documents scored": 0,
+   "argmax check": null
+  },
+  "llava-ov-7b": {
+   "documents scored": 0,
+   "argmax check": null
+  }
+ }
+}

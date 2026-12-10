@@ -94,3 +94,48 @@ Source: [styles-study.md](styles-study.md)
 **Verdict: the choice of human labels changes measured accuracy but does not reverse rankings.**
 - **T1: passed.** share of model answers scored right under one human label set and wrong under the other, pooled over models and fields: 8.9 points, 99% interval [7.7, 10.2], 1005 twins.
 - **T2: not passed.** 0 significant reversals among 30 model pairs.
+
+## 9. Label sensitivity follow-ups (LSENS): rank stability, intervals, consensus
+
+Source: [lsens-analysis.md](lsens-analysis.md)
+
+Decision for the abstract: replace by 'no model pair showed a significant reversal (T2)' (1 of 30 source-pairs have a different order or a tie in the unrounded point estimates).
+| Source | Kendall tau-b | 95% interval | Draws with tau < 1 | Pairs with order change or tie | Largest flip probability |
+| coru | 0.95 | [0.60, 1.00] | 56.0% | 1 | 0.38 (qwen3vl-2b vs qwen3vl-8b) |
+| sroie | 1.00 | [0.80, 1.00] | 34.2% | 0 | 0.21 (internvl25-2b vs qwen3vl-8b) |
+| wildreceipt | 1.00 | [0.74, 1.00] | 43.5% | 0 | 0.36 (internvl25-2b vs llava-ov-7b) |
+| pooled | 1.00 | [0.80, 1.00] | 16.1% | 0 | 0.14 (internvl25-2b vs llava-ov-7b) |
+- coru: internvl25-2b minus llava-ov-7b: 0.00 points under A, -0.70 under B; flip probability 0.23
+2b Label-sensitivity interval [strict, lenient]: | pooled | qwen3vl-2b | 79.4 [77.8, 81.0] | 89.1 [87.8, 90.4] | 9.7 | 83.5 | 85.1 |
+2b Label-sensitivity interval [strict, lenient]: | pooled | internvl25-2b | 76.0 [74.5, 77.6] | 85.0 [83.6, 86.5] | 9.0 | 79.8 | 81.3 |
+2b Label-sensitivity interval [strict, lenient]: | pooled | smolvlm2-2b | 57.5 [55.5, 59.5] | 64.3 [62.4, 66.2] | 6.8 | 60.9 | 60.9 |
+2b Label-sensitivity interval [strict, lenient]: | pooled | qwen3vl-8b | 81.0 [79.5, 82.5] | 91.4 [90.2, 92.6] | 10.4 | 84.9 | 87.5 |
+2b Label-sensitivity interval [strict, lenient]: | pooled | llava-ov-7b | 74.7 [73.0, 76.4] | 83.2 [81.7, 84.8] | 8.6 | 77.5 | 80.3 |
+- Robustly ranked pairs, pooled: 4 of 10 by point estimate, 4 with 95% support.
+2c Consensus subset: | pooled | 2396 | 2089 | 307 | qwen3vl-8b > qwen3vl-2b > internvl25-2b > llava-ov-7b > smolvlm2-2b | 1.00 | 1.00 |
+
+## 10. Anomaly candidates (A1; no person has reviewed them)
+
+Source: [lsens-analysis.md](lsens-analysis.md)
+
+Score mode: consensus only. Fields: 2396. Flag-eligible fields (at least 4 of 5 models agree on a value that matches neither label): 25. Fields with any plausibility rule: 18.
+| Source | Clean | Style conflict | Suspected label error | Hard or ambiguous |
+| wildreceipt | 1143 | 130 | 12 | 226 |
+| coru | 363 | 26 | 10 | 171 |
+| sroie | 241 | 20 | 3 | 51 |
+| all | 1747 | 176 | 25 | 448 |
+Without the 25 model-only suspected label errors (unvalidated, secondary): T1 9.0 points, 99% [7.7, 10.3]; T2 0 significant reversals among 30 pairs.
+IsolationForest baseline: the top 5% of fields by label-string outlier score are {'clean': 67, 'hard or ambiguous': 37, 'style conflict': 12, 'suspected label error': 3}.
+- qwen3vl-2b: 0 documents scored; argmax check not run yet
+- internvl25-2b: 0 documents scored; argmax check not run yet
+- smolvlm2-2b: 0 documents scored; argmax check not run yet
+- qwen3vl-8b: 0 documents scored; argmax check not run yet
+- llava-ov-7b: 0 documents scored; argmax check not run yet
+
+## 11. Contamination (B1), steering (D3), stronger model (B2)
+
+Source: [lsens-analysis.md](lsens-analysis.md)
+
+Not available yet (models finished: none).
+Not available yet (models finished: none; 147 twins).
+Not available yet (failed candidates: none).

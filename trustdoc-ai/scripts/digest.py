@@ -36,7 +36,11 @@ def study(name, title, picks):
             # Rows of one section that match a pattern, labelled with the section's name.
             out += [f"{argument}: {l}" for l in section(text, argument, 60) if re.search(rest[0], l)]
         else:
-            out += section(text, argument) if kind == "section" else lines_with(text, argument)
+            limit = rest[0] if rest else None
+            if kind == "section":
+                out += section(text, argument, limit) if limit else section(text, argument)
+            else:
+                out += lines_with(text, argument)
     return out + [""]
 
 
@@ -64,6 +68,19 @@ def main():
                    [("section", "Overlap"), ("section", "Agreement of the two human label sets")])
     parts += study("styles-study.md", "8. Reading or labelling? Five models scored against two human label sets",
                    [("lines", r"^\*\*Verdict"), ("section", "Primary criteria")])
+    parts += study("lsens-analysis.md", "9. Label sensitivity follow-ups (LSENS): rank stability, intervals, consensus",
+                   [("section", "2a Rank stability", 8),
+                    ("rows", "2b Label-sensitivity interval [strict, lenient]", r"^\| pooled \|"),
+                    ("lines", r"^- Robustly ranked pairs, pooled"),
+                    ("rows", "2c Consensus subset", r"^\| pooled \| \d")])
+    parts += study("lsens-analysis.md", "10. Anomaly candidates (A1; no person has reviewed them)",
+                   [("section", "2d Anomaly classes", 10),
+                    ("section", "Teacher-forced scoring (S2, S3)", 6)])
+    parts += study("lsens-analysis.md", "11. Contamination (B1), steering (D3), stronger model (B2)",
+                   [("section", "B1 Contamination (weak detector)", 3), ("rows", "B1 Contamination (weak detector)", r"^\| (qwen|intern|smol|llava)"),
+                    ("section", "D3 Steering the shop-name style", 2),
+                    ("rows", "D3 Steering the shop-name style", r"\| shortest \|"),
+                    ("section", "B2 Stronger model (secondary)", 6)])
     (RESULTS / "DIGEST.md").write_text("\n".join(parts).rstrip() + "\n")
     print(f"written {RESULTS / 'DIGEST.md'} ({len(parts)} lines)")
 
