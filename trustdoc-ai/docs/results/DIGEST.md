@@ -94,6 +94,11 @@ Source: [styles-study.md](styles-study.md)
 **Verdict: the choice of human labels changes measured accuracy but does not reverse rankings.**
 - **T1: passed.** share of model answers scored right under one human label set and wrong under the other, pooled over models and fields: 8.9 points, 99% interval [7.7, 10.2], 1005 twins.
 - **T2: not passed.** 0 significant reversals among 30 model pairs.
+Which annotators' style each model follows: | qwen3vl-2b | 307 | 97 | 136 | 74 |
+Which annotators' style each model follows: | internvl25-2b | 307 | 90 | 126 | 91 |
+Which annotators' style each model follows: | smolvlm2-2b | 307 | 82 | 81 | 144 |
+Which annotators' style each model follows: | qwen3vl-8b | 307 | 94 | 155 | 58 |
+Which annotators' style each model follows: | llava-ov-7b | 307 | 69 | 136 | 102 |
 
 ## 9. Label sensitivity follow-ups (LSENS): rank stability, intervals, consensus
 
@@ -107,13 +112,37 @@ Decision for the abstract: replace by 'no model pair showed a significant revers
 | wildreceipt | 1.00 | [0.74, 1.00] | 43.5% | 0 | 0.36 (internvl25-2b vs llava-ov-7b) |
 | pooled | 1.00 | [0.80, 1.00] | 16.1% | 0 | 0.14 (internvl25-2b vs llava-ov-7b) |
 - coru: internvl25-2b minus llava-ov-7b: 0.00 points under A, -0.70 under B; flip probability 0.23
+2b Label-sensitivity interval [strict, lenient]: | coru | qwen3vl-2b | 79.6 [76.3, 82.9] | 88.4 [85.7, 90.9] | 8.8 | 85.1 | 83.0 |
+2b Label-sensitivity interval [strict, lenient]: | coru | internvl25-2b | 68.1 [64.5, 71.5] | 74.4 [70.8, 77.7] | 6.3 | 71.4 | 71.1 |
+2b Label-sensitivity interval [strict, lenient]: | coru | smolvlm2-2b | 49.1 [44.9, 53.4] | 54.0 [49.8, 58.2] | 4.9 | 52.8 | 50.4 |
+2b Label-sensitivity interval [strict, lenient]: | coru | qwen3vl-8b | 78.2 [75.0, 81.5] | 87.4 [84.5, 90.1] | 9.1 | 82.8 | 82.8 |
+2b Label-sensitivity interval [strict, lenient]: | coru | llava-ov-7b | 68.4 [64.7, 72.2] | 74.7 [71.1, 78.4] | 6.3 | 71.4 | 71.8 |
+2b Label-sensitivity interval [strict, lenient]: | sroie | qwen3vl-2b | 79.4 [74.6, 83.8] | 87.6 [83.2, 91.7] | 8.3 | 83.5 | 83.5 |
+2b Label-sensitivity interval [strict, lenient]: | sroie | internvl25-2b | 83.8 [80.0, 87.6] | 91.1 [87.6, 94.0] | 7.3 | 87.6 | 87.3 |
+2b Label-sensitivity interval [strict, lenient]: | sroie | smolvlm2-2b | 51.4 [46.3, 56.5] | 56.5 [51.4, 61.6] | 5.1 | 54.6 | 53.3 |
+2b Label-sensitivity interval [strict, lenient]: | sroie | qwen3vl-8b | 84.8 [81.0, 88.3] | 94.6 [91.7, 97.1] | 9.8 | 90.8 | 88.6 |
+2b Label-sensitivity interval [strict, lenient]: | sroie | llava-ov-7b | 74.3 [69.2, 79.0] | 81.0 [76.2, 85.4] | 6.7 | 75.9 | 79.4 |
+2b Label-sensitivity interval [strict, lenient]: | wildreceipt | qwen3vl-2b | 79.4 [77.3, 81.3] | 89.7 [88.1, 91.3] | 10.4 | 82.9 | 86.2 |
+2b Label-sensitivity interval [strict, lenient]: | wildreceipt | internvl25-2b | 77.4 [75.4, 79.4] | 87.8 [86.0, 89.4] | 10.4 | 81.3 | 83.9 |
+2b Label-sensitivity interval [strict, lenient]: | wildreceipt | smolvlm2-2b | 61.9 [59.6, 64.3] | 69.8 [67.5, 72.1] | 7.9 | 65.3 | 66.4 |
+2b Label-sensitivity interval [strict, lenient]: | wildreceipt | qwen3vl-8b | 81.3 [79.5, 83.1] | 92.3 [90.9, 93.6] | 11.0 | 84.5 | 89.0 |
+2b Label-sensitivity interval [strict, lenient]: | wildreceipt | llava-ov-7b | 77.1 [75.0, 79.2] | 86.9 [85.1, 88.6] | 9.8 | 80.2 | 83.8 |
 2b Label-sensitivity interval [strict, lenient]: | pooled | qwen3vl-2b | 79.4 [77.8, 81.0] | 89.1 [87.8, 90.4] | 9.7 | 83.5 | 85.1 |
 2b Label-sensitivity interval [strict, lenient]: | pooled | internvl25-2b | 76.0 [74.5, 77.6] | 85.0 [83.6, 86.5] | 9.0 | 79.8 | 81.3 |
 2b Label-sensitivity interval [strict, lenient]: | pooled | smolvlm2-2b | 57.5 [55.5, 59.5] | 64.3 [62.4, 66.2] | 6.8 | 60.9 | 60.9 |
 2b Label-sensitivity interval [strict, lenient]: | pooled | qwen3vl-8b | 81.0 [79.5, 82.5] | 91.4 [90.2, 92.6] | 10.4 | 84.9 | 87.5 |
 2b Label-sensitivity interval [strict, lenient]: | pooled | llava-ov-7b | 74.7 [73.0, 76.4] | 83.2 [81.7, 84.8] | 8.6 | 77.5 | 80.3 |
 - Robustly ranked pairs, pooled: 4 of 10 by point estimate, 4 with 95% support.
+2c Consensus subset: | coru | 570 | 511 | 59 | qwen3vl-2b > qwen3vl-8b > llava-ov-7b > internvl25-2b > smolvlm2-2b | 0.95 | 1.00 |
+2c Consensus subset: | sroie | 315 | 280 | 35 | qwen3vl-8b > internvl25-2b > qwen3vl-2b > llava-ov-7b > smolvlm2-2b | 1.00 | 1.00 |
+2c Consensus subset: | wildreceipt | 1511 | 1298 | 213 | qwen3vl-8b > qwen3vl-2b > internvl25-2b > llava-ov-7b > smolvlm2-2b | 1.00 | 1.00 |
 2c Consensus subset: | pooled | 2396 | 2089 | 307 | qwen3vl-8b > qwen3vl-2b > internvl25-2b > llava-ov-7b > smolvlm2-2b | 1.00 | 1.00 |
+2c Consensus subset: | qwen3vl-2b | 91.1 [89.8, 92.4] | 31.6 | 44.3 | 0.0 | 75.9 |
+2c Consensus subset: | internvl25-2b | 87.2 [85.7, 88.6] | 29.3 | 41.0 | 0.0 | 70.4 |
+2c Consensus subset: | smolvlm2-2b | 66.0 [63.9, 68.0] | 26.7 | 26.4 | 0.0 | 53.1 |
+2c Consensus subset: | qwen3vl-8b | 92.9 [91.7, 94.0] | 30.6 | 50.5 | 0.0 | 81.1 |
+2c Consensus subset: | llava-ov-7b | 85.6 [84.0, 87.2] | 22.5 | 44.3 | 0.0 | 66.8 |
+The 1005 selected twins come from 1005 distinct source images, so for them the cluster bootstrap equals the document bootstrap. All twins: 3063 from 2756 source images.
 
 ## 10. Anomaly candidates (A1; no person has reviewed them)
 

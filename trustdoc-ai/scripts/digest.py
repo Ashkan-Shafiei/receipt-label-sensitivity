@@ -67,13 +67,16 @@ def main():
     parts += study("styles-twins.md", "7. ReceiptBench overlap and two human label sets (no model)",
                    [("section", "Overlap"), ("section", "Agreement of the two human label sets")])
     parts += study("styles-study.md", "8. Reading or labelling? Five models scored against two human label sets",
-                   [("lines", r"^\*\*Verdict"), ("section", "Primary criteria")])
+                   [("lines", r"^\*\*Verdict"), ("section", "Primary criteria"),
+                    ("rows", "Which annotators' style each model follows", r"^\| (qwen|intern|smol|llava)")])
     parts += study("lsens-analysis.md", "9. Label sensitivity follow-ups (LSENS): rank stability, intervals, consensus",
                    [("section", "STYLES criteria recomputed with the LabelLens core", 2),
                     ("section", "2a Rank stability", 8),
-                    ("rows", "2b Label-sensitivity interval [strict, lenient]", r"^\| pooled \|"),
+                    ("rows", "2b Label-sensitivity interval [strict, lenient]", r"^\| (pooled|coru|sroie|wildreceipt) \|"),
                     ("lines", r"^- Robustly ranked pairs, pooled"),
-                    ("rows", "2c Consensus subset", r"^\| pooled \| \d")])
+                    ("rows", "2c Consensus subset", r"^\| (pooled|coru|sroie|wildreceipt) \| \d"),
+                    ("rows", "2c Consensus subset", r"^\| (qwen|intern|smol|llava)"),
+                    ("section", "Cluster bootstrap by source image", 1)])
     parts += study("lsens-analysis.md", "10. Anomaly candidates (A1; no person has reviewed them)",
                    [("section", "2d Anomaly classes", 10),
                     ("section", "Teacher-forced scoring (S2, S3)", 6)])
