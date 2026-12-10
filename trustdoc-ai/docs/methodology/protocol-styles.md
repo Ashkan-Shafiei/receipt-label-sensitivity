@@ -132,3 +132,24 @@ depends on them.
 
 Detail for amendment 2: the package was installed after the amendment was first committed, with
 `uv pip install num2words` (num2words 0.5.14, which pulled in docopt 0.6.2); the SmolVLM2 processor then loaded.
+
+## Amendment 3 (2026-12-10, written before any person judged a case): human check of the twin matches
+
+The twin matches were found by an automatic rule (amendment 1). No person has looked at them beyond an automatic
+check of 120 flagged receipts. This amendment adds a check by a person. It changes no criterion, no score and no
+twin: all 1005 selected twins stay in the analysis whatever the check shows, and the result is reported as the
+precision of the matching rule.
+
+- **Sample:** `scripts/report/twin_check.py make`, seed 20261210. 100 twins drawn at random from the 1005 selected
+  twins in proportion to source (60 WildReceipt, 30 CORU, 10 SROIE), plus the 15 selected twins with the lowest image
+  correlation (0.9514 to 0.9871), which are the least certain matches. 115 cases in a shuffled order that hides the
+  stratum and the source.
+- **Question:** are image A (ReceiptBench) and image B (the source set) the same receipt, that is the same print of the
+  same transaction? A darker, cropped, resized or partly redacted copy counts as the same. Answers: same, different,
+  unsure. The person sees the two images only, not the labels, the correlation or the stratum.
+- **Reported:** the share "same" among decided cases (same plus different) with a Wilson 95% interval, for the random
+  sample, the borderline cases and both together, and the number of "unsure" cases. Unsure cases are not counted as
+  same.
+- **Who judges:** a person. An AI check is not recorded in this file and is never described as a human check.
+- **Not covered:** accuracy on the 1531 non-matched receipts compared with the twins needs a new GPU run and falls
+  under the novelty gate of 2026-12-09; it is not part of this amendment.
