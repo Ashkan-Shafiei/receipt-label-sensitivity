@@ -1,0 +1,471 @@
+% !TEX program = pdflatex
+% IEEE conference format. Figures are in figures/ (PDF and PNG; the two schemas also as editable .drawio files).
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\newcommand{\rb}{ReceiptBench}
+
+\begin{document}
+
+\title{Label Sensitivity in Receipt Field Extraction with Small Vision--Language Models}
+
+\author{\IEEEauthorblockN{Ashkan Shafiei}
+\IEEEauthorblockA{10 December 2026}}
+
+\maketitle
+
+\begin{abstract}
+\normalfont\textbf{Goal.} This paper asks how far small open vision--language models can be made reliable at reading receipts, and how much of their reported accuracy belongs to the human label set rather than to the model.
+\textbf{Approach.} The author designed and ran six studies on the shop name, date and total, each under a protocol and decision criteria fixed before any result was seen.
+Five studies tested remedies for a frozen model: examples, written rules, higher resolution, rule training and calibration.
+The sixth audited the measurement: of 4\,611 \rb{} shop receipts, 3\,063 are copies of images in WildReceipt, CORU or SROIE, so each has two independent human label sets, and five models were scored against both.
+\textbf{Results.} Most remedies gave null or narrow gains: no copying of a conflicting example when the value was legible, +3.0 points for rules with higher resolution (mostly resolution), and +4.0 points for rules calibrated on 100 labelled receipts.
+The label sets agree on the shop name in only 61.4\% to 82.2\% of cases, and 8.9 points of answers [7.7, 10.2] flip between right and wrong with the choice of set, yet none of 30 model pairs changed order.
+\textbf{Conclusion.} The label set moves the score but not the ranking; the contribution is a dataset audit and a reproducible measurement, not a new method.
+\end{abstract}
+
+\begin{IEEEkeywords}
+receipt extraction, vision--language models, label noise, benchmark audit, pre-registered protocols
+\end{IEEEkeywords}
+
+%% =====================================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Context}
+\label{sec:context}
+
+Receipts are among the most common business documents, and extracting a few fields from them, namely the shop name, the address, the date and the total, is a basic step in expense reporting and accounting~\cite{receiptbench2026}.
+This paper addresses field extraction from a single receipt image: the input is a photograph or scan, and the output is the text of each field.
+The public benchmarks SROIE, CORD and WildReceipt~\cite{sroie2019,cord2019,wildreceipt2021} are scored by \emph{exact match}: an answer counts as correct only if it equals the annotator's label after a fixed normalisation.
+
+Small open vision--language models (VLMs), whose weights are published and which run on a single GPU, are an attractive way to do this without task-specific annotation.
+Used \emph{frozen}, that is without training, they read the image and answer a written request.
+Two levers can then be applied to improve them: giving the model labelled examples taken from other receipts (\emph{in-context examples}), and giving it written rules for the field conventions, or training it to follow them.
+The question taken up here is how far these levers carry on real receipts, and how much of a measured accuracy belongs to the model and how much to the label set it is scored against.
+Figure~\ref{fig:overview} shows the six studies that answer it, which were run in sequence and each of which was judged against criteria written beforehand.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig-overview.png}
+\caption{The six studies of the project. Each arrow marks the study whose result motivated the next one; the verdict in each box is the one the pre-set criteria give. The editable schema is \texttt{fig-overview.drawio}.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Limitations of Existing Work}
+\label{sec:limitations}
+
+Three limitations stand between these levers and their reliable use.
+
+The first concerns the reliability of examples.
+A model that receives a labelled example may copy its value instead of reading the receipt.
+TraceICL names verbatim copying of noisy demonstration answers as a failure~\cite{traceicl2026}, and weak visual grounding is argued to make models imitate their demonstrations~\cite{vgfirst2026}.
+Whether small VLMs copy a conflicting value from an example receipt, and under which conditions, has not been measured on receipts.
+
+The second concerns the remedies themselves.
+Written rules, higher image resolution, rule training and calibration each have a plausible mechanism, yet a gain on a development set or on synthetic pages does not carry over automatically to fresh real receipts.
+Any such remedy therefore has to be tested on documents that were not used to design it, which is the regime in which this paper reports its results.
+
+The third concerns the measurement.
+Exact match presupposes one correct label per field, but the same image can be labelled in more than one legitimate way, for example with the shop name on one line or on all name lines.
+Exact match is known to penalise right keys with wrong spans~\cite{pixels2026}, and answer scores depend on the evaluator more generally~\cite{evalvqa2026}.
+Label errors in test sets are widespread, although in the benchmarks studied by Northcutt et al.\ model rankings survived their correction~\cite{northcutt2021}.
+For receipts, no report was found of how two independent human label sets of the same image differ, or whether the choice between them changes how models rank.
+
+\subsection{Motivation and Research Questions}
+\label{sec:motivation}
+
+The three limitations are not independent.
+A copying failure matters only if examples are used, a remedy matters only if its effect is measured correctly, and a measurement is only as informative as the label set behind it.
+The studies are therefore ordered from the model towards the measurement.
+The \textbf{aim of this work} is to find out how far written rules, training and examples make small vision--language models reliable on receipts, and how much of a measured accuracy is owed to the label set rather than to the model.
+Three research questions follow, one for each limitation:
+\begin{itemize}
+\item[\textbf{RQ1}] \textbf{Copying:} do labelled examples make a frozen model copy a wrong value, and when?
+\item[\textbf{RQ2}] \textbf{Remedies:} do written rules, higher resolution, rule training or calibration on a few labelled receipts improve field accuracy on fresh real receipts?
+\item[\textbf{RQ3}] \textbf{Measurement:} how much of a measured accuracy depends on which human label set is used, and does that choice change how models rank?
+\end{itemize}
+
+\subsection{Contributions}
+\label{sec:contributions}
+
+The author's work consists of four contributions:
+\begin{itemize}
+\item \textbf{Pre-registered studies.} Five studies were designed and run under protocols written before the results; most outcomes are null or narrow, and each is given with an interval and with the verdict that the pre-set rule returns.
+\item \textbf{A dataset audit without a model.} 3\,063 of the 4\,611 \rb{} shop receipts are copies of images in three public sets, and the two human label sets of these \emph{twins} disagree often on shop names.
+\item \textbf{A measurement of label sensitivity.} For five models of four families, it measures how far the choice between the two label sets moves the score and whether it reverses a ranking.
+\item \textbf{A reproducible workflow.} GPU jobs ran only through a scheduler under a fixed budget, and all numbers are copied from a digest generated by script.
+\end{itemize}
+The paper does \emph{not} claim a new method, a state-of-the-art result or a human-verified label set.
+
+\subsection{Outline}
+\label{sec:outline}
+
+Section~\ref{sec:related} places the work in the literature, and Section~\ref{sec:method} describes the data, the models, the five earlier studies and the design of the sixth.
+Section~\ref{sec:results} gives the results in the order of the research questions, and Section~\ref{sec:discussion} discusses what they show, including an honest assessment of novelty.
+Section~\ref{sec:limits} lists the limitations, and Section~\ref{sec:conclusion} concludes.
+
+%% =====================================================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+\subsection{Examples and Copying in Document Extraction}
+
+In-context learning with retrieved examples is an established way to adapt a frozen model to document information extraction; SAIL, for instance, selects examples centred on the sample at hand~\cite{zhang2025sail}.
+The failure examined in Study~S1 is the reverse side of this strength: a model that relies on its demonstrations may repeat a value that does not belong to the current page~\cite{traceicl2026,vgfirst2026}.
+Section~\ref{sec:r-copy} therefore asks when this happens on receipts, before any remedy is discussed.
+
+\subsection{Exact Match and Label Quality}
+
+Northcutt et al.\ estimate an average of 3.4\% label errors across ten test sets and show that rankings were unaffected when the errors were corrected, although results became unstable as the share of label noise grew~\cite{northcutt2021}.
+A re-annotation of CORD and SROIE under a shared schema found that 3.5\% of CORD and 4.5\% of SROIE documents violate at least one constraint~\cite{neurosym2025}, but that is a rule-violation rate and not a measure of disagreement between two annotators.
+The present study differs in two respects: it uses two real human label sets for the same image instead of corrected errors, and it asks about receipts.
+
+\subsection{Receipt Datasets and \rb{}}
+
+SROIE, CORD and WildReceipt are the common receipt benchmarks~\cite{sroie2019,cord2019,wildreceipt2021}.
+\rb{} collects 10\,656 images from web crawling and crowdsourcing and describes the older sets as too small, with fewer than 2\,000 images each~\cite{receiptbench2026}.
+In the parts of the \rb{} paper that were read for this study, its overlap with those older sets is not discussed.
+
+\subsection{Gap}
+\label{sec:gap}
+
+Web searches on 2026-12-09 and 2026-12-10, which were not systematic, found no prior report of the overlap between \rb{} and WildReceipt, CORU or SROIE, and none of a measurement of how two independent human label sets of the same image change model scores and rankings.
+That rankings survive a change of labels is consistent with~\cite{northcutt2021}; what is new here is the domain and the use of two real label sets.
+The next section describes how this is measured.
+
+%% =====================================================================================
+\section{Method}
+\label{sec:method}
+
+\subsection{Data, Models and Inference}
+\label{sec:data}
+
+The task is to extract the shop name (company), the address, the date and the total of a receipt.
+The data are WildReceipt, CORU, SROIE and CORD, and \rb{} with 4\,611 shop and restaurant receipts (revision \texttt{2e20fb6c}, kept outside version control).
+Fresh CORU receipts were used up in the earlier studies, so the calibration study (S5) is tested on WildReceipt only.
+
+The earlier studies used Qwen vision--language models.
+The sixth study used five models of four families, without any training (Table~\ref{tab:models}).
+Every image is resized to at most 524\,288 pixels, decoding is greedy with at most 256 new tokens, and the instruction is identical for all models and given in the user turn.
+
+\begin{table}[!t]
+\caption{Models of the sixth study (no training).}
+\label{tab:models}
+\centering
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Model & Family & Precision \\
+\midrule
+Qwen3-VL-2B-Instruct & Qwen3-VL & BF16 \\
+Qwen3-VL-8B-Instruct & Qwen3-VL & 4-bit \\
+InternVL2.5-2B-MPO & InternVL 2.5 & BF16 \\
+SmolVLM2-2.2B-Instruct & SmolVLM2 & BF16 \\
+LLaVA-OneVision-Qwen2-7B & LLaVA-OneVision & 4-bit NF4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Studies S1 to S5}
+\label{sec:studies}
+
+Table~\ref{tab:studies} summarises the five earlier studies.
+Each has a protocol written before any model of the study answered a request; later changes are dated amendments.
+The order is not arbitrary: S2 explains why the problem gate of S1 found nothing, S3 and S4 try the remedies that S1 and S2 suggest, and S5 repairs the rule card whose single wrong line caused the loss found in S4.
+
+\begin{table*}[!t]
+\caption{The five earlier studies. A criterion is never relaxed after results.}
+\label{tab:studies}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.11\textwidth}p{0.25\textwidth}p{0.55\textwidth}@{}}
+\toprule
+Study & Question & Design \\
+\midrule
+S1 Copying & Does a frozen model copy a wrong value from a retrieved example? & Problem gate: a conflict copy rate of at least 3\% and 15 events. Counterfactual training data (E6) compared with the frozen model on development data, independent real documents and CORD. \\
+S2 Legibility & When does copying appear? & The value in the image is shown clear, blurred or hidden, and the model is warned about the conflict (400 trials per condition). \\
+S3 Rules, resolution & Do written field rules and higher resolution help? & A setting is chosen on a choosing set and then compared on an inspected set. \\
+S4 Rule training & Can a model be trained to follow written conventions? & Three tests: novel rules on synthetic pages; 520 fresh real receipts, used once; no harm on CORD and SROIE (424 documents). \\
+S5 Calibration & Does checking the rule cards against 100 labelled receipts repair them? & H1: calibrated rule-trained model against its base. H2: against a standard model whose configuration was chosen on the calibration set. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Design of the Sixth Study}
+\label{sec:styles}
+
+The sixth study, called STYLES, separates reading from labelling style.
+A \rb{} receipt that is the same image as a receipt of WildReceipt, CORU or SROIE is called a \emph{twin}, and a twin carries two independent human labels of one image.
+The same model answer is scored against both label sets, so any difference in the score comes from labelling and not from reading.
+Figure~\ref{fig:twins} shows how twins are found and selected.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig-twins.png}
+\caption{Finding and selecting twins. A \rb{} image is a twin if its difference hash is within 6 bits of a public image and the grey-thumbnail correlation is at least 0.95. An automatic check of 120 flagged receipts gave a correlation of 1.0 for 118; no person looked at the matches. The editable schema is \texttt{fig-twins.drawio}.}
+\label{fig:twins}
+\end{figure*}
+
+From the twins, one \rb{} copy per source image was selected, with at least one field labelled in both sets (company, date or total), in a fixed hash order: 600 WildReceipt, 300 CORU and all 105 SROIE twins, that is 1\,005 images and 2\,396 fields, on 307 of which the two labels differ.
+Only the standard request is run.
+
+Figure~\ref{fig:worked} follows one receipt through the procedure.
+The receipt, the answer and both label sets in that figure are \emph{constructed} to show the mechanism; the real numbers are in Section~\ref{sec:results}.
+The model reads the image once and answers; the answer is then compared with the label of each set.
+In the example, the model writes the shop name on its first line only, which matches one label set and not the other, so a single field flips from right to wrong.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig-worked-example.pdf}
+\caption{One receipt through the STYLES procedure: the image enters a frozen model, the answer is scored against two human label sets of the same image, and a field is counted as a flip if one set scores it right and the other wrong. Constructed example, not measured data.}
+\label{fig:worked}
+\end{figure*}
+
+Two criteria were fixed in advance, together with the verdict they lead to.
+\textbf{T1:} the share of model answers scored right under one label set and wrong under the other, pooled over models and fields, has a 99\% lower bound above 2.0 points.
+\textbf{T2:} for some pair of models and some source, the score difference has an interval entirely below 0 under one label set and entirely above 0 under the other (10 pairs on 3 sources, 99.833\% intervals).
+Intervals come from a bootstrap over documents with 10\,000 draws.
+If T1 and T2 both hold, the verdict is that the choice of human labels changes model rankings; if only T1 holds, that it changes measured accuracy but does not reverse rankings; if T1 fails, that there is no evidence that it matters; and if fewer than four families answered, the verdict is incomplete.
+
+\subsection{Integrity Rules}
+\label{sec:integrity}
+
+Protocols are fixed before results, no criterion is relaxed afterwards, and no prompt is tuned on held-out labels.
+Two amendments were made to the protocol of the sixth study: Amendment~1, before any model answered, made twins the primary test; Amendment~2 allowed one retry of SmolVLM2 after a missing Python package stopped it, and although interim scores of two models had been seen by then, no criterion depends on them.
+GPU work runs only through a scheduler, one job at a time, under a cumulative cap of 72 hours.
+A novelty gate set by the author on 2026-12-09 forbids any new GPU study until its honest novelty estimate exceeds 7 out of 10.
+The label audit of S1 and the rule cards were not reviewed by a person, and they are never presented as human review.
+
+%% =====================================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Overview}
+
+Table~\ref{tab:summary} gives one line per study.
+The sections that follow take the three research questions in turn.
+
+\begin{table*}[!t]
+\caption{One line per study. Intervals are those of the result files; the wording of the verdict is theirs.}
+\label{tab:summary}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.10\textwidth}p{0.25\textwidth}p{0.30\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Study & Test & Result & Verdict \\
+\midrule
+S1 Copying & Conflict copy rate of at least 3\% and 15 events & 0.00\%, 0 events (0 of 851) & Problem gate not passed \\
+S2 Legibility & Copying when the value is hard to read & Clear 0.0\%; blurred 20.0\% (80 of 400); hidden 27.5\% (110 of 400) & Copying only when the value is blurred or hidden \\
+S3 Rules, resolution & Rules and high resolution, choosing set & $+3.0$ points [1.3, 4.8] & Adopted; mostly resolution \\
+S4 Rule training & Novel rules / fresh real / CORD and SROIE & $+17.0$ [10.4, 23.7] / $-3.8$ [$-5.8$, $-1.8$] / $+0.5$ [$-0.8$, 1.8] & Rule following on synthetic pages only \\
+S5 Calibration & H1 / H2 & $+4.0$ [2.7, 5.4] / $+1.3$ [$-0.4$, 3.0] & Calibration helps, rule training adds nothing \\
+S6 STYLES & T1 / T2 & 8.9 points [7.7, 10.2] / 0 reversals in 30 pairs & Labels change accuracy, not rankings \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ1: Copying and Legibility (S1, S2)}
+\label{sec:r-copy}
+
+The problem gate of S1 was not passed: the conflict copy rate was 0.00\% with 0 events (0 copies of 851), against a rule of at least 3\% and 15 events.
+Training on counterfactual data gave no gain on new sources: on independent real documents exact match went from 75.3 (frozen) to 75.7 (three seeds, range 74.9 to 76.5).
+On development data it went from 92.4 to 96.5 and on the previously examined CORD from 88.7 to 92.3, but these sets are not independent evidence.
+
+S2 explains the empty gate (Fig.~\ref{fig:legibility}).
+With the value clear, the model copied 0.0\% of 400 times; blurred, 20.0\% (80 of 400); hidden, 27.5\% (110 of 400).
+Copying is thus a property of values the model cannot read, which a legible benchmark rarely contains.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig-legibility.pdf}
+\caption{Share of conflicting answers copied from the example, by legibility of the value (rendered, warned condition, 400 trials each).}
+\label{fig:legibility}
+\end{figure}
+
+\subsection{RQ2: Rules, Training and Calibration (S3 to S5)}
+\label{sec:r-remedies}
+
+\textbf{Rules and resolution (S3).}
+Rules with high resolution beat the main study's setting on the choosing set by 3.0 points, 95\% interval [1.3, 4.8], and this setting was adopted.
+On the inspected set exact match moved from 75.1 to 77.8 ($+2.6$, [1.4, 3.9]); that set had been inspected before, so the figure is an indication and not a confirmation.
+Most of the gain came from resolution.
+
+\textbf{Rule training (S4).}
+The verdict is rule following on synthetic pages only.
+On synthetic pages with novel rules, the rule-trained model R-s1 reached 48.4 against 31.4 for the frozen model ($+17.0$, 98.33\% interval [10.4, 23.7], 300 documents, 440 fields) and against 5.7 for its comparison model S-s1 ($+42.7$ [36.7, 48.8]); seed~2 gave 51.8 against 1.8 ($+50.0$ [43.8, 56.3]).
+On 520 fresh real documents (1\,495 fields), R-s1 with rule cards reached 70.0 against 73.8 for S-s1 ($-3.8$ [$-5.8$, $-1.8$]), so this test was not passed.
+On CORD and SROIE there was no harm (91.6 against 91.1, $+0.5$ [$-0.8$, 1.8], 424 documents).
+\emph{Post hoc:} the loss came from one wrong card line, the WildReceipt address with its phone number, which motivated S5.
+
+\textbf{Calibration (S5).}
+The verdict is that calibration helps and rule training adds nothing.
+H1 passed: calibrated R-s1 reached 74.8 against 70.7 for its base ($+4.0$, 97.5\% interval [2.7, 5.4], 487 documents).
+H2 was not passed: against S-s1 with its configuration chosen on the calibration set (standard), the difference was 74.8 against 73.4 ($+1.3$ [$-0.4$, 3.0]), and seed~2 gave $+1.1$ [$-0.3$, 2.5].
+Two secondary results are reported as such: calibrated rules against no rules gained $+0.6$ for the frozen model (not significant), and an untrained 8B model with calibrated rules beat R-s1 by 2.3 [0.5, 4.1].
+A hint that rule training makes models more sensitive to wrong rules was not confirmed.
+
+\subsection{RQ3: Two Label Sets of the Same Image (S6)}
+\label{sec:r-labels}
+
+\textbf{Overlap and agreement, without a model.}
+Of 4\,611 \rb{} shop and restaurant receipts, 1\,470 are images of WildReceipt, 1\,484 of CORU and 109 of SROIE; 1\,531 matched none of them and 17 could not be read.
+The matched receipts come from 2\,756 distinct source images, so \rb{} also repeats some images.
+Table~\ref{tab:agreement} gives the agreement of the two label sets on all matched twins.
+Dates and totals agree in 93.5\% to 98.0\% of cases; shop names are the weak point, above all in WildReceipt, where one name contains the other in 240 of 997 twins and the names differ in 145.
+These disagreements include labelling choices and annotation mistakes in either set, and their kinds were assigned by rule, not judged by a person or a model.
+
+\begin{table*}[!t]
+\caption{Agreement of the two human label sets on all twins, after case, spacing and punctuation are ignored, amounts are compared as numbers and dates by their printed number groups. Shop names are the weak point, above all in WildReceipt.}
+\label{tab:agreement}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Source & Field & Twins & Agree (\%) & Kinds of disagreement (number of twins) \\
+\midrule
+WildReceipt & company & 997 & 61.4 & one name contains the other 240; different name 145 \\
+WildReceipt & date & 1\,088 & 95.6 & different date 46; same date written differently 2 \\
+WildReceipt & total & 1\,199 & 97.3 & amounts within 1\% 17; different amount 15 \\
+\addlinespace
+CORU & company & 628 & 82.2 & one name contains the other 69; different name 43 \\
+CORU & date & 352 & 98.0 & different date 4; same date written differently 3 \\
+CORU & total & 361 & 95.6 & different amount 10; amounts within 1\% 6 \\
+\addlinespace
+SROIE & company & 108 & 76.9 & different name 14; one name contains the other 11 \\
+SROIE & date & 108 & 93.5 & different date 7 \\
+SROIE & total & 108 & 97.2 & different amount 1; within 1\% 1; not comparable 1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Five models, two label sets.}
+Five models answered the 1\,005 selected twins.
+T1 passed: 8.9 points of answers were scored right under one label set and wrong under the other, 99\% interval [7.7, 10.2].
+T2 was not passed: 0 significant reversals among 30 model pairs.
+The verdict is therefore that the choice of human labels changes measured accuracy but does not reverse rankings.
+Table~\ref{tab:scores} shows the scores, and the ranking of the five models is identical under both label sets on all three sources (Kendall's $\tau = 1.00$).
+On WildReceipt, all five models score higher under the \rb{} labels than under the source labels, by 1.1 to 4.5 points (differences of the tabulated values); on CORU and SROIE the direction varies by model.
+
+\begin{table*}[!t]
+\caption{Exact-match accuracy (\%) of the same answers under the source label set and the \rb{} label set, by source and model (fields per model: WildReceipt 1\,511, CORU 570, SROIE 315). The study file gives the same ranking of the five models under both label sets on every source; rounded values can tie.}
+\label{tab:scores}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{WildReceipt} & \multicolumn{2}{c}{CORU} & \multicolumn{2}{c}{SROIE} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & Source & \rb{} & Source & \rb{} & Source & \rb{} \\
+\midrule
+Qwen3-VL-8B & 84.5 & 89.0 & 82.8 & 82.8 & 90.8 & 88.6 \\
+Qwen3-VL-2B & 82.9 & 86.2 & 85.1 & 83.0 & 83.5 & 83.5 \\
+InternVL2.5-2B & 81.3 & 83.9 & 71.4 & 71.1 & 87.6 & 87.3 \\
+LLaVA-OV-7B & 80.2 & 83.8 & 71.4 & 71.8 & 75.9 & 79.4 \\
+SmolVLM2-2.2B & 65.3 & 66.4 & 52.8 & 50.4 & 54.6 & 53.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Which style do the models follow?
+Of the 307 fields on which the two labels differ, Table~\ref{tab:style} counts the answers that match only the source label, only the \rb{} label, or neither.
+Four of the five models match the \rb{} style more often than the source style; SmolVLM2 is level (82 against 81) and most often matches neither.
+This is an observation, and the reason was not tested; it may lie in the training data of the models or in a more regular style of the \rb{} labels.
+
+\begin{table}[!t]
+\caption{Fields (of 307) on which the two human labels differ: which label the answer matches.}
+\label{tab:style}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Source only & \rb{} only & Neither \\
+\midrule
+Qwen3-VL-8B & 94 & 155 & 58 \\
+Qwen3-VL-2B & 97 & 136 & 74 \\
+InternVL2.5-2B & 90 & 126 & 91 \\
+LLaVA-OV-7B & 69 & 136 & 102 \\
+SmolVLM2-2.2B & 82 & 81 & 144 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% =====================================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Answers to the Research Questions}
+
+The evidence answers the three research questions as follows.
+
+\textbf{RQ1 (Studies S1 and S2).} A wrong example was not copied when the value was legible (0 events). Copying appeared only when the value was blurred or hidden, in 20.0\% to 27.5\% of conflicting answers.
+
+\textbf{RQ2 (Studies S3, S4 and S5).} Written rules with higher resolution helped by 3.0 points, mostly through resolution. Rule training worked on synthetic pages only. Calibration on 100 labelled receipts helped by 4.0 points, while rule training added nothing over a standard model (+1.3, not significant).
+
+\textbf{RQ3 (Study S6).} The choice of label set moves 8.9 points of answers between right and wrong, about one in eleven, yet the ranking of the five small models was the same under both label sets on all three sources.
+
+Taken together, the results say that the levers of Section~\ref{sec:introduction} gave small and local gains, whereas the measurement itself moved the score by as much.
+
+\subsection{What the Results Mean for Benchmarks}
+
+The first implication concerns comparisons.
+On WildReceipt the same answers of one model differ by up to 4.5 points between the two label sets (Qwen3-VL-8B: 84.5 against 89.0), a size that equals the gains of S3 and S5.
+A comparison between papers or benchmarks that use different label sets can thus differ by several points for reasons that have nothing to do with reading.
+The second implication concerns rankings: with five small models, the order was stable, which is consistent with~\cite{northcutt2021}, so rankings among models of this kind need not be doubted on these grounds alone.
+The third concerns the overlap itself, since 3\,063 of 4\,611 \rb{} shop receipts are copies of public images that models may have seen in training; the audit shows the overlap but does not test its effect.
+
+\subsection{Positioning and Novelty}
+
+The author set a threshold: a new GPU study should be submitted only if an honest novelty estimate exceeds 7 out of 10.
+The scores were estimated from the project's literature notes and three web searches; they are judgements, not measurements.
+S1 to S3 score about 3, because copying is a known failure and the gate was not passed; S4 and S5 score about 4, because they are useful but narrow; the overlap audit scores about 6, because no prior report was found and no model is needed; and the five-model test scores about 5, because it repeats in a new domain a pattern known from~\cite{northcutt2021}.
+The overall estimate is about 5.5 out of 10, which is below the threshold.
+The paper therefore claims a careful measurement and a useful audit, and nothing stronger.
+
+%% =====================================================================================
+\section{Limitations}
+\label{sec:limits}
+
+Twins exist only where \rb{} reused public images, and the variant sets built inside one dataset were dropped to save GPU time and are not reported.
+The twin matches were found by an automatic rule that no person checked, and the origin of the \rb{} labels is not known to us.
+Disagreements mix labelling choices with annotation mistakes, and were sorted by rule only.
+The results cover five small models, two of them in 4-bit, on 1\,005 receipts, and stronger models may behave differently.
+Calibration (S5) was tested on WildReceipt only, because fresh CORU receipts were used up, and the 520 fresh receipts of S4 were used once and cannot be reused for tuning.
+The inspected set of S3 and the development and CORD results of S1 are not independent evidence.
+The rule cards and the label audit of S1 have not been reviewed by a human; a human label check is still open.
+
+%% =====================================================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+Six studies under pre-set protocols gave mostly null or narrow results on how to make small vision--language models more reliable on receipts.
+The most useful outcome concerns the measurement itself: two thirds of a recent receipt benchmark repeat public images, the human label sets of these twins disagree on the shop name in up to 38.6\% of cases, the choice of labels moves 8.9 points of answers, and the rankings of five small models stayed stable throughout.
+
+Four next steps are possible, none of them done yet.
+A person could check a sample of the twin matches, which closes the largest gap in credibility.
+Accuracy on twins could be compared with accuracy on the 1\,531 non-matched receipts, with a control for difficulty, as a test for contamination.
+The observation that models follow the \rb{} style more often could be turned into a pre-set test through a dated amendment.
+Finally, the measurement could be repeated with stronger models, which needs GPU time and falls under the novelty gate.
+The author also plans to package the audit and the scoring workflow as a Docker-based application; this is not ready yet, and no result in this paper depends on it.
+
+\section*{Data Statement}
+
+All numbers were copied from the results digest of 2026-12-10 and the result files it cites; none was recomputed except the simple differences marked as such.
+The receipt in Fig.~\ref{fig:worked} is constructed, and no image of a third-party dataset is reproduced in this paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
