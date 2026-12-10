@@ -1,0 +1,49 @@
+name: LabelLens
+
+on:
+  push:
+    paths: ["trustdoc-ai/labellens/**", "trustdoc-ai/docs/results/**", "trustdoc-ai/scripts/digest.py",
+            ".github/workflows/labellens.yml"]
+  pull_request:
+    paths: ["trustdoc-ai/labellens/**", "trustdoc-ai/docs/results/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trustdoc-ai/labellens
+    env:
+      PYTHONPATH: .
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-audit.txt
+      # Core, drift (saved results vs digest) and app tests; tests that need the local per-field data skip in CI.
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q labellens app service
+      # The digest must be what the script generates from the committed result files.
+      - run: python ../scripts/digest.py && git diff -I '^# Results digest' --exit-code -- ../docs/results/DIGEST.md
+        working-directory: trustdoc-ai/labellens
+  docker-audit:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f trustdoc-ai/labellens/docker/Dockerfile.audit -t labellens-audit trustdoc-ai
+      - run: |
+          docker run -d --name ll -p 7860:7860 labellens-audit
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:7860/ >/dev/null && exit 0; sleep 2; done
+          docker logs ll; exit 1
+  docker-extract-build:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f trustdoc-ai/labellens/docker/Dockerfile.extract -t labellens-extract trustdoc-ai

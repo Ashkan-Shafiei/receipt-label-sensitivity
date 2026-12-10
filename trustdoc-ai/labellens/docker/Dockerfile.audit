@@ -1,0 +1,16 @@
+# LabelLens audit mode: CPU only, no model, no dataset. Build context: the trustdoc-ai folder.
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 GRADIO_ANALYTICS_ENABLED=False \
+    HOST=0.0.0.0 PORT=7860 LABELLENS_RESULTS=/app/results GRADIO_TEMP_DIR=/tmp/gradio
+WORKDIR /app
+COPY labellens/requirements-audit.txt /app/
+RUN pip install --no-cache-dir -r requirements-audit.txt
+COPY labellens/labellens /app/labellens
+COPY labellens/app /app/app
+COPY labellens/examples /app/examples
+COPY docs/results/lsens-analysis.json docs/results/DIGEST.md /app/results/
+RUN useradd --create-home labellens
+USER labellens
+EXPOSE 7860
+HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/', timeout=5)"
+CMD ["python", "-m", "app.main"]

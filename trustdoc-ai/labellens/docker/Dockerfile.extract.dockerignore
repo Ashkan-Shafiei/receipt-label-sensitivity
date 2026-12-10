@@ -1,0 +1,5 @@
+*
+!labellens/requirements-extract.txt
+!labellens/labellens/**
+!labellens/service/**
+**/__pycache__

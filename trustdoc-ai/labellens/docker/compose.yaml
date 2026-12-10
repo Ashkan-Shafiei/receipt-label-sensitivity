@@ -1,0 +1,25 @@
+# docker compose -f labellens/docker/compose.yaml --profile audit up --build     (CPU, http://localhost:7860)
+# docker compose -f labellens/docker/compose.yaml --profile extract up --build   (adds the GPU service)
+name: labellens
+services:
+  audit:
+    profiles: ["audit", "extract"]
+    build: {context: ../.., dockerfile: labellens/docker/Dockerfile.audit}
+    ports: ["7860:7860"]
+    environment:
+      LABELLENS_EXTRACT_URL: ${LABELLENS_EXTRACT_URL:-http://extract:8000}
+    restart: unless-stopped
+  extract:
+    profiles: ["extract"]
+    build: {context: ../.., dockerfile: labellens/docker/Dockerfile.extract}
+    ports: ["8000:8000"]
+    environment:
+      LABELLENS_MODELS: ${LABELLENS_MODELS:-2b,8b}
+      LABELLENS_STEERING: ${LABELLENS_STEERING:-}
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+    volumes: ["${HF_HOME:-~/.cache/huggingface}:/root/.cache/huggingface"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    ipc: host

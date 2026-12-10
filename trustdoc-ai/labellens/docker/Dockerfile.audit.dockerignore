@@ -1,0 +1,9 @@
+# Allow-list: only the audit app, its synthetic examples and the aggregate result file enter the image.
+*
+!labellens/requirements-audit.txt
+!labellens/labellens/**
+!labellens/app/**
+!labellens/examples/**
+!docs/results/lsens-analysis.json
+!docs/results/DIGEST.md
+**/__pycache__

@@ -45,11 +45,11 @@ def receipt(rng):
 def labels(r, field, group, rng):
     """(set A, set B, true value): set A writes full names in source-1 more often; set B prefers brand names."""
     if field == "company":
-        a = r["full"] if (group == "source-1" or rng.random() < 0.5) else r["brand"]
-        b = r["brand"] if rng.random() < 0.6 else r["full"]
+        a = r["full"] if rng.random() < (0.85 if group == "source-1" else 0.7) else r["brand"]
+        b = r["full"] if rng.random() < 0.75 else r["brand"]
         return a, b, r["full"]
     if field == "date":
-        return r["dmy"], (r["iso"] if rng.random() < 0.3 else r["dmy"]), r["dmy"]
+        return r["dmy"], (r["iso"] if rng.random() < 0.1 else r["dmy"]), r["dmy"]
     value = f"{r['total']:.2f}"
     return value, (f"{r['total']:.2f}" if rng.random() < 0.97 else f"{r['total'] + 0.01:.2f}"), value
 
@@ -58,7 +58,7 @@ def answer(r, field, truth, a, b, skill, rng):
     if rng.random() > skill:
         return None if rng.random() < 0.3 else corrupt(truth, rng)
     if field == "company":
-        return rng.choice([a, b, r["brand"], r["full"]])
+        return r["full"] if rng.random() < 0.7 else r["brand"]
     return truth
 
 

@@ -34,7 +34,7 @@ def plan_minutes_requested():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["b1", "tf", "d3", "b2"])
+    parser.add_argument("stage", choices=["b1", "tf", "d3", "b2", "bench"])
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     script = PROJECT / f"scripts/slurm/lsens/{args.stage}.sbatch"
