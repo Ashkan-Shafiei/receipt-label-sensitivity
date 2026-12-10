@@ -69,7 +69,8 @@ def main():
     parts += study("styles-study.md", "8. Reading or labelling? Five models scored against two human label sets",
                    [("lines", r"^\*\*Verdict"), ("section", "Primary criteria")])
     parts += study("lsens-analysis.md", "9. Label sensitivity follow-ups (LSENS): rank stability, intervals, consensus",
-                   [("section", "2a Rank stability", 8),
+                   [("section", "STYLES criteria recomputed with the LabelLens core", 2),
+                    ("section", "2a Rank stability", 8),
                     ("rows", "2b Label-sensitivity interval [strict, lenient]", r"^\| pooled \|"),
                     ("lines", r"^- Robustly ranked pairs, pooled"),
                     ("rows", "2c Consensus subset", r"^\| pooled \| \d")])

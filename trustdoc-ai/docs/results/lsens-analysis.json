@@ -3178,6 +3178,29 @@
    "abstract sentence": "replace by 'no model pair showed a significant reversal (T2)'"
   }
  },
+ "styles recomputed": {
+  "T1": {
+   "estimate": 0.08898163606010016,
+   "interval": [
+    0.07650710535666658,
+    0.10185826737857132
+   ],
+   "level": 0.99,
+   "items": 1005
+  },
+  "T2": {
+   "pairs": 30,
+   "significant reversals": 0
+  },
+  "models": [
+   "qwen3vl-2b",
+   "internvl25-2b",
+   "smolvlm2-2b",
+   "qwen3vl-8b",
+   "llava-ov-7b"
+  ],
+  "fields": 2396
+ },
  "anomaly": {
   "fields": 2396,
   "score mode": "consensus only",

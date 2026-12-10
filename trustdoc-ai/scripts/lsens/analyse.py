@@ -381,6 +381,11 @@ def markdown(r):
          "labels; the two sets were produced separately (whether ReceiptBench's annotators saw the source labels is "
          "not stated). No person has reviewed any anomaly flag.\n"]
     p1 = r["part1"]
+    st = r["styles recomputed"]
+    L += ["## STYLES criteria recomputed with the LabelLens core\n",
+          f"T1: {pct(st['T1']['estimate'])} points, 99% interval {iv(st['T1']['interval'])}, {st['T1']['items']} twins, "
+          f"{st['fields']} fields. T2: {st['T2']['significant reversals']} significant reversals among {st['T2']['pairs']} "
+          "model pairs.\n"]
     L.append("## 2a Rank stability\n")
     L.append(f"Decision for the abstract: {p1['2a decision']['abstract sentence']} "
              f"({p1['2a decision']['pairs with a different order or a tie in the unrounded point estimates (per source)']}"
@@ -505,6 +510,13 @@ def main():
     parser.parse_args()
     t = table.read(TABLE.read_text())
     result = {"date": date.today().isoformat(), "table warnings": t.warnings, "part1": part1(t)}
+    reversals = {g: scoring.reversals([i for i in t.items if i.group == g], t.models, draws=DRAWS, seed=11)
+                 for g in t.groups}
+    result["styles recomputed"] = {
+        "T1": scoring.pooled_flip(t.items, t.models, draws=DRAWS, seed=11),
+        "T2": {"pairs": sum(len(v) for v in reversals.values()),
+               "significant reversals": sum(p["significant reversal"] for v in reversals.values() for p in v)},
+        "models": t.models, "fields": len(t.items)}
     result["anomaly"], _ = part2d(t)
     result["cluster check"] = cluster_check()
     result["B1"] = b1()

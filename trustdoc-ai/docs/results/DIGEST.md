@@ -99,6 +99,7 @@ Source: [styles-study.md](styles-study.md)
 
 Source: [lsens-analysis.md](lsens-analysis.md)
 
+T1: 8.9 points, 99% interval [7.7, 10.2], 1005 twins, 2396 fields. T2: 0 significant reversals among 30 model pairs.
 Decision for the abstract: replace by 'no model pair showed a significant reversal (T2)' (1 of 30 source-pairs have a different order or a tie in the unrounded point estimates).
 | Source | Kendall tau-b | 95% interval | Draws with tau < 1 | Pairs with order change or tie | Largest flip probability |
 | coru | 0.95 | [0.60, 1.00] | 56.0% | 1 | 0.38 (qwen3vl-2b vs qwen3vl-8b) |
