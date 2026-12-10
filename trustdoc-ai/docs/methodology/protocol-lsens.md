@@ -105,3 +105,9 @@ then Qwen3-VL-8B-Instruct in BF16 (`Qwen/Qwen3-VL-8B-Instruct`, revision `0c351d
 
 One job at a time through Slurm; the four jobs together request at most 615 minutes (plan cap: under 11 h of new GPU
 time). Order: B1, teacher-forced scoring (protocol-anomaly.md), D3, B2.
+
+## Amendment 1 (2026-12-10, before any D3 request was run): D3 set
+
+"One name contains the other" is a kind of *disagreement*: the D3 set contains only twins whose two company labels
+differ after normalisation and where one compacted name contains the other (identical names are excluded; the
+helper `kind` alone would also accept them). No answer had been produced when this was written.

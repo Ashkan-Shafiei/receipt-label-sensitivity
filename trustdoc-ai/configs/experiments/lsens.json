@@ -1,0 +1,22 @@
+{
+  "version": "lsens-v1",
+  "protocols": ["docs/methodology/protocol-lsens.md", "docs/methodology/protocol-anomaly.md"],
+  "seed": 20261210,
+  "bootstrap_draws": 10000,
+  "max_pixels": 524288,
+  "max_new_tokens": 256,
+  "smoke_documents": 4,
+  "report_reserve_seconds": 300,
+  "b1_nontwins": 600,
+  "d3_prompts": {
+    "shortest": "the name of the business that issued the document, in its shortest common form: the brand or trading name only, without legal suffixes (such as Ltd, Inc, Sdn Bhd), branch names, addresses or other lines",
+    "full": "the name of the business that issued the document, in its full form exactly as printed: every line of the name, including legal suffixes (such as Ltd, Inc, Sdn Bhd) and the branch name if printed"
+  },
+  "tf_argmax_check": 0.95,
+  "b2_candidates": [
+    {"name": "internvl35-14b", "family": "InternVL3.5", "repo": "OpenGVLab/InternVL3_5-14B-HF",
+     "revision": "226b96d5912e69159abc0384cefcbd51487fdce0", "quantize": "nf4", "batch": 2},
+    {"name": "qwen3vl-8b-bf16", "family": "Qwen3-VL", "repo": "Qwen/Qwen3-VL-8B-Instruct",
+     "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b", "quantize": null, "batch": 2}
+  ]
+}
