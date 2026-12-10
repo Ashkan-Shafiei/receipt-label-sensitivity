@@ -1,8 +1,8 @@
 # Reading or labelling style? Results
 
-Pre-set rules: [protocol-styles.md](../methodology/protocol-styles.md). Every label is a human annotation from the datasets; no label was judged by an AI. Models: qwen3vl-2b, internvl25-2b, qwen3vl-8b, llava-ov-7b.
+Pre-set rules: [protocol-styles.md](../methodology/protocol-styles.md). Every label is a human annotation from the datasets; no label was judged by an AI. Models: qwen3vl-2b, internvl25-2b, smolvlm2-2b, qwen3vl-8b, llava-ov-7b.
 
-**Verdict: incomplete: 3 model families answered (minimum 4).**
+**Verdict: the choice of human labels changes measured accuracy but does not reverse rankings.**
 
 ## Human labels of the same image (twins)
 
@@ -20,8 +20,8 @@ Pre-set rules: [protocol-styles.md](../methodology/protocol-styles.md). Every la
 
 ## Primary criteria
 
-- **T1: passed.** share of model answers scored right under one human label set and wrong under the other, pooled over models and fields: 9.4 points, 99% interval [8.1, 10.8], 1005 twins.
-- **T2: not passed.** 0 significant reversals among 18 model pairs.
+- **T1: passed.** share of model answers scored right under one human label set and wrong under the other, pooled over models and fields: 8.9 points, 99% interval [7.7, 10.2], 1005 twins.
+- **T2: not passed.** 0 significant reversals among 30 model pairs.
 
 ## Twin accuracy by model (same answers, two human label sets)
 
@@ -31,20 +31,23 @@ Pre-set rules: [protocol-styles.md](../methodology/protocol-styles.md). Every la
 | coru/llava-ov-7b | 570 | 71.4 | 71.8 | 74.7 | 100.0 |
 | coru/qwen3vl-2b | 570 | 85.1 | 83.0 | 88.4 | 100.0 |
 | coru/qwen3vl-8b | 570 | 82.8 | 82.8 | 87.4 | 100.0 |
+| coru/smolvlm2-2b | 570 | 52.8 | 50.4 | 54.0 | 91.6 |
 | sroie/internvl25-2b | 315 | 87.6 | 87.3 | 91.1 | 100.0 |
 | sroie/llava-ov-7b | 315 | 75.9 | 79.4 | 81.0 | 100.0 |
 | sroie/qwen3vl-2b | 315 | 83.5 | 83.5 | 87.6 | 100.0 |
 | sroie/qwen3vl-8b | 315 | 90.8 | 88.6 | 94.6 | 100.0 |
+| sroie/smolvlm2-2b | 315 | 54.6 | 53.3 | 56.5 | 100.0 |
 | wildreceipt/internvl25-2b | 1511 | 81.3 | 83.9 | 87.8 | 98.2 |
 | wildreceipt/llava-ov-7b | 1511 | 80.2 | 83.8 | 86.9 | 100.0 |
 | wildreceipt/qwen3vl-2b | 1511 | 82.9 | 86.2 | 89.7 | 100.0 |
 | wildreceipt/qwen3vl-8b | 1511 | 84.5 | 89.0 | 92.3 | 100.0 |
+| wildreceipt/smolvlm2-2b | 1511 | 65.3 | 66.4 | 69.8 | 98.7 |
 
-**rankings on coru twins:** source labels qwen3vl-2b > qwen3vl-8b > llava-ov-7b > internvl25-2b; ReceiptBench labels qwen3vl-2b > qwen3vl-8b > llava-ov-7b > internvl25-2b; Kendall tau 1.00.
+**rankings on coru twins:** source labels qwen3vl-2b > qwen3vl-8b > llava-ov-7b > internvl25-2b > smolvlm2-2b; ReceiptBench labels qwen3vl-2b > qwen3vl-8b > llava-ov-7b > internvl25-2b > smolvlm2-2b; Kendall tau 1.00.
 
-**rankings on sroie twins:** source labels qwen3vl-8b > internvl25-2b > qwen3vl-2b > llava-ov-7b; ReceiptBench labels qwen3vl-8b > internvl25-2b > qwen3vl-2b > llava-ov-7b; Kendall tau 1.00.
+**rankings on sroie twins:** source labels qwen3vl-8b > internvl25-2b > qwen3vl-2b > llava-ov-7b > smolvlm2-2b; ReceiptBench labels qwen3vl-8b > internvl25-2b > qwen3vl-2b > llava-ov-7b > smolvlm2-2b; Kendall tau 1.00.
 
-**rankings on wildreceipt twins:** source labels qwen3vl-8b > qwen3vl-2b > internvl25-2b > llava-ov-7b; ReceiptBench labels qwen3vl-8b > qwen3vl-2b > internvl25-2b > llava-ov-7b; Kendall tau 1.00.
+**rankings on wildreceipt twins:** source labels qwen3vl-8b > qwen3vl-2b > internvl25-2b > llava-ov-7b > smolvlm2-2b; ReceiptBench labels qwen3vl-8b > qwen3vl-2b > internvl25-2b > llava-ov-7b > smolvlm2-2b; Kendall tau 1.00.
 
 ## Which annotators' style each model follows (fields where the two labels differ)
 
@@ -52,6 +55,7 @@ Pre-set rules: [protocol-styles.md](../methodology/protocol-styles.md). Every la
 |---|---|---|---|---|
 | qwen3vl-2b | 307 | 97 | 136 | 74 |
 | internvl25-2b | 307 | 90 | 126 | 91 |
+| smolvlm2-2b | 307 | 82 | 81 | 144 |
 | qwen3vl-8b | 307 | 94 | 155 | 58 |
 | llava-ov-7b | 307 | 69 | 136 | 102 |
 
