@@ -187,8 +187,8 @@ def terciles(values):
     return lambda v: int(np.searchsorted(cuts, v, side="right"))
 
 
-def b1():
-    raw_root = PROJECT / "runs/lsens/b1/raw"
+def b1(raw_root=None):
+    raw_root = Path(raw_root or PROJECT / "runs/lsens/b1/raw")
     nontwins = jsonl(PROJECT / "runs/lsens/data/nontwins.jsonl")
     present = [m for m in MODELS if (raw_root / f"{m}.jsonl").is_file()
                and len(jsonl(raw_root / f"{m}.jsonl")) >= len(nontwins)]
@@ -282,10 +282,10 @@ def b1():
 
 # ---------------------------------------------------------------- D3
 
-def d3():
+def d3(root=None):
     from trustdoc.lsens.data import d3_twins, selected_twins
 
-    root = PROJECT / "runs/lsens/d3/raw"
+    root = Path(root or PROJECT / "runs/lsens/d3/raw")
     twins = d3_twins(selected_twins(PROJECT))
     present = [m for m in MODELS if (root / f"{m}.jsonl").is_file() and len(jsonl(root / f"{m}.jsonl")) >= 2 * len(twins)]
     if len(present) < len(MODELS):
@@ -325,8 +325,8 @@ def d3():
 
 # ---------------------------------------------------------------- B2 and teacher-forced status
 
-def b2(t):
-    root = PROJECT / "runs/lsens/b2"
+def b2(t, root=None):
+    root = Path(root or PROJECT / "runs/lsens/b2")
     chosen = root / "chosen.json"
     if not chosen.is_file():
         failed = sorted(p.stem for p in (root / "failed").glob("*.json")) if (root / "failed").is_dir() else []
@@ -358,7 +358,7 @@ def tf_status():
     for m in MODELS:
         check = root / f"{m}.check.json"
         done = len(jsonl(root / f"{m}.jsonl")) if (root / f"{m}.jsonl").is_file() else 0
-        out[m] = {"documents scored": done,
+        out[m] = {"documents scored": done, "complete": done >= 1005,
                   "argmax check": json.loads(check.read_text()) if check.is_file() else None}
     return out
 
@@ -499,7 +499,8 @@ def markdown(r):
     L.append("\n## Teacher-forced scoring (S2, S3)\n")
     for m, s in r["teacher-forced"].items():
         chk = s["argmax check"]
-        L.append(f"- {m}: {s['documents scored']} documents scored; argmax check "
+        L.append(f"- {m}: {s['documents scored']} of 1005 documents scored"
+                 f"{'' if s['complete'] or not s['documents scored'] else ' (incomplete: not used)'}; argmax check "
                  f"{'not run yet' if chk is None else ('%.3f' % chk['argmax share']) + (' passed' if chk['passed'] else ' FAILED')}")
     L.append("")
     return "\n".join(L)

@@ -1,9 +1,16 @@
 """Plotly figures for the Audit tabs. Titles are one-line takeaways; series are labelled directly; colours come
 only from theme.py."""
 
+import html
+
 import plotly.graph_objects as go
 
 from app import theme
+
+
+def safe(text):
+    """User text (model, group, field names) for Plotly labels: HTML-escaped and with '%' doubled-safe for templates."""
+    return html.escape(str(text)).replace("%", "&#37;")
 
 
 def _layout(fig, title, mode, height=380, **extra):
@@ -37,21 +44,21 @@ def forest(s, title, mode):
     for m in order:
         v = s["scores"][m]
         lo, hi = 100 * v["strict"]["estimate"], 100 * v["lenient"]["estimate"]
-        fig.add_trace(go.Scatter(x=[lo, hi], y=[m, m], mode="lines", line={"color": c["accent"], "width": 8},
-                                 hovertemplate=f"<b>{m}</b><br>strict {lo:.1f}% · lenient {hi:.1f}%<br>"
+        fig.add_trace(go.Scatter(x=[lo, hi], y=[safe(m)] * 2, mode="lines", line={"color": c["accent"], "width": 8},
+                                 hovertemplate=f"<b>{safe(m)}</b><br>strict {lo:.1f}% · lenient {hi:.1f}%<br>"
                                                f"width {hi - lo:.1f} points<extra></extra>"))
         for key, symbol in (("strict", "circle"), ("lenient", "circle-open")):
             e = v[key]
             fig.add_trace(go.Scatter(
-                x=[100 * e["estimate"]], y=[m], mode="markers",
+                x=[100 * e["estimate"]], y=[safe(m)], mode="markers",
                 marker={"symbol": symbol, "size": 11, "color": c["accent"], "line": {"width": 2, "color": c["accent"]}},
                 error_x={"type": "data", "symmetric": False, "color": c["text_2"], "thickness": 1.2, "width": 4,
                          "array": [100 * (e["interval"][1] - e["estimate"])],
                          "arrayminus": [100 * (e["estimate"] - e["interval"][0])]},
-                hovertemplate=f"<b>{m}</b> {key}: %{{x:.1f}}% "
+                hovertemplate=f"<b>{safe(m)}</b> {key}: %{{x:.1f}}% "
                               f"[{100 * e['interval'][0]:.1f}, {100 * e['interval'][1]:.1f}]<extra></extra>"))
         right = 100 * v["lenient"]["interval"][1]
-        fig.add_annotation(x=right, y=m, text=f"{lo:.1f}–{hi:.1f}", showarrow=False, xanchor="left", xshift=8,
+        fig.add_annotation(x=right, y=safe(m), text=f"{lo:.1f}–{hi:.1f}", showarrow=False, xanchor="left", xshift=8,
                            font={"color": c["text_2"], "size": 12})
     top = max(100 * s["scores"][m]["lenient"]["interval"][1] for m in order)
     bottom = min(100 * s["scores"][m]["strict"]["interval"][0] for m in order)
@@ -74,8 +81,8 @@ def slope(s, title, mode):
         fig.add_trace(go.Scatter(
             x=["Label set A", "Label set B"], y=[100 * a[m], 100 * b[m]], mode="lines+markers",
             line={"color": colour, "width": 2}, marker={"size": 9, "color": colour, "line": {"width": 2, "color": c["surface"]}},
-            hovertemplate=f"<b>{m}</b><br>%{{x}}: %{{y:.2f}}%<extra></extra>"))
-        fig.add_annotation(x="Label set B", y=right[m], text=f"{m}  {100 * b[m]:.1f}", showarrow=False,
+            hovertemplate=f"<b>{safe(m)}</b><br>%{{x}}: %{{y:.2f}}%<extra></extra>"))
+        fig.add_annotation(x="Label set B", y=right[m], text=f"{safe(m)}  {100 * b[m]:.1f}", showarrow=False,
                            xanchor="left", xshift=10, font={"color": c["text"], "size": 12})
         fig.add_annotation(x="Label set A", y=left[m], text=f"{100 * a[m]:.1f}", showarrow=False,
                            xanchor="right", xshift=-10, font={"color": c["text_2"], "size": 12})
@@ -109,12 +116,12 @@ def heatmap(s, title, mode):
             v = s["agreement"].get(f"{g}|{f}")
             row.append(None if v is None else 100 * v["agree"])
             trow.append("" if v is None else f"{100 * v['agree']:.1f}%")
-            hrow.append("" if v is None else f"{g} · {f}: {100 * v['agree']:.1f}% of {v['fields']} fields agree")
+            hrow.append("" if v is None else f"{safe(g)} · {safe(f)}: {100 * v['agree']:.1f}% of {v['fields']} fields agree")
         z.append(row)
         text.append(trow)
         hover.append(hrow)
     scale = [[k / (len(c["sequential"]) - 1), col] for k, col in enumerate(c["sequential"])]
-    fig = go.Figure(go.Heatmap(z=z, x=fields, y=groups, text=text, texttemplate="%{text}", colorscale=scale,
+    fig = go.Figure(go.Heatmap(z=z, x=[safe(f) for f in fields], y=[safe(g) for g in groups], text=text, texttemplate="%{text}", colorscale=scale,
                                zmin=0, zmax=100, xgap=2, ygap=2, customdata=hover,
                                hovertemplate="%{customdata}<extra></extra>",
                                colorbar={"title": {"text": "agree %"}, "thickness": 10,
@@ -127,7 +134,7 @@ def breakdown(s, title, mode):
     rows = sorted(s["kinds"], key=lambda r: r["fields"])
     if not rows:
         return empty("The two label sets never disagree.", mode)
-    labels = [f"{r['field']}: {r['kind']}" for r in rows]
+    labels = [f"{safe(r['field'])}: {r['kind']}" for r in rows]
     fig = go.Figure(go.Bar(x=[r["fields"] for r in rows], y=labels, orientation="h", marker={"color": c["accent"]},
                            text=[r["fields"] for r in rows], textposition="outside",
                            textfont={"color": c["text_2"]},
@@ -143,7 +150,7 @@ def classes(counts, title, mode):
     fig = go.Figure()
     for name in theme.CLASS_ORDER:
         values = [counts[g][name] for g in groups]
-        fig.add_trace(go.Bar(name=name, y=groups, x=values, orientation="h",
+        fig.add_trace(go.Bar(name=name, y=[safe(g) for g in groups], x=values, orientation="h",
                              marker={"color": theme.class_colour(name, mode), "line": {"width": 2, "color": c["surface"]}},
                              hovertemplate=f"%{{y}} · {name}: %{{x}} fields<extra></extra>"))
     fig.update_layout(barmode="stack", showlegend=True,

@@ -60,8 +60,8 @@ def paper_results_md():
         return "The saved result file is not available in this deployment."
     r = load_results(RESULTS)
     st = r["styles recomputed"]
-    lines = [f"Five models on 1,005 ReceiptBench receipts that are copies of WildReceipt, CORU or SROIE images, scored "
-             f"against both label sets ({st['fields']} fields). Answers that flip: "
+    lines = [f"{len(st['models'])} models on {st['T1']['items']:,} ReceiptBench receipts that are copies of WildReceipt, "
+             f"CORU or SROIE images, scored against both label sets ({st['fields']:,} fields). Answers that flip: "
              f"**{100 * st['T1']['estimate']:.1f} points**, 99% [{100 * st['T1']['interval'][0]:.1f}, "
              f"{100 * st['T1']['interval'][1]:.1f}]; {st['T2']['significant reversals']} significant reversals among "
              f"{st['T2']['pairs']} model pairs.\n",
@@ -113,8 +113,9 @@ QUEUE_WIDTHS = ["70px", "130px", "110px", "80px", "100px", "70px", "80px", "85px
 def anomalies(t, k_min, threshold, mode):
     if t is None:
         return ('<div class="ll-empty">No data loaded.</div>', "", charts.empty("No data loaded.", mode), [], None)
-    tr = anomaly.triage(t, k_min=int(k_min), threshold=threshold)
     n_models = len(t.models)
+    k_min = max(1, min(int(k_min), n_models))
+    tr = anomaly.triage(t, k_min=k_min, threshold=threshold)
     suspects = tr["counts"]["all"]["suspected label error"]
     flagged = tr["flagged"]
     mode_note = ("Score: consensus + confidence + label likelihood (S1, S2, S3)." if t.has_logprobs else
@@ -158,6 +159,9 @@ def steering_models():
     return [m for m, e in d3.get("models", {}).items() if e.get("T3", {}).get("passed")] if d3.get("available") else []
 
 
+STUDY_NAMES = {"Qwen3-VL-2B (BF16)": "qwen3vl-2b", "Qwen3-VL-8B (4-bit)": "qwen3vl-8b"}
+
+
 def extract(image, model, style):
     import time
 
@@ -167,6 +171,9 @@ def extract(image, model, style):
         return [], "Extract mode is not connected. Start the GPU profile (see README) and set LABELLENS_EXTRACT_URL."
     if image is None:
         return [], "Upload a receipt image first."
+    note = ""
+    if style and style != "standard" and STUDY_NAMES.get(model) not in steering_models():
+        style, note = "standard", " · style switch not available for this model (steering not shown in D3)"
     began = time.monotonic()
     try:
         with open(image, "rb") as stream:
@@ -178,7 +185,7 @@ def extract(image, model, style):
         return [], f"The extraction service did not answer ({html.escape(type(error).__name__)})."
     fields = [[k, v] for k, v in out["fields"].items()]
     meta = (f"Model **{out['model']}** · service latency **{out['latency_ms']:.0f} ms** · round trip "
-            f"{1000 * (time.monotonic() - began):.0f} ms · GPU memory in use {out.get('vram_mib', '–')} MiB")
+            f"{1000 * (time.monotonic() - began):.0f} ms · GPU memory in use {out.get('vram_mib') or '–'} MiB{note}")
     return fields, meta
 
 
@@ -225,7 +232,7 @@ def build():
                     pdf_out = gr.DownloadButton("Download one-page PDF")
             with gr.Tab("Anomalies"):
                 with gr.Row():
-                    k_min = gr.Slider(2, 5, value=4, step=1, label="Models that must agree (k)")
+                    k_min = gr.Slider(1, 5, value=4, step=1, label="Models that must agree (k); default 80% of the models")
                     threshold = gr.Slider(0, 1, value=0.9, step=0.01, label="Score threshold for the review queue")
                 anomaly_status = gr.HTML()
                 class_head = gr.Markdown()
@@ -247,8 +254,8 @@ def build():
                         model = gr.Radio(["Qwen3-VL-2B (BF16)", "Qwen3-VL-8B (4-bit)"], value="Qwen3-VL-2B (BF16)",
                                          label="Model")
                         style = gr.Radio(["standard", "shortest", "full"], value="standard",
-                                         label="Shop-name style (shown only for models where steering was shown)",
-                                         visible=bool(steer))
+                                         label="Shop-name style (only for: " + ", ".join(steer) + ")" if steer
+                                         else "Shop-name style", visible=bool(steer))
                         run = gr.Button("Extract", variant="primary")
                 fields = gr.Dataframe(headers=["field", "value"], interactive=True, label="Fields")
                 meta = gr.Markdown("Extract mode is not connected." if not EXTRACT_URL else "")
@@ -260,10 +267,13 @@ def build():
 
         def on_load(file, ex, cons, m, k, th):
             t, message = load_table(file, ex)
-            return (t, message, *audit(t, cons, m), *anomalies(t, k, th, m))
+            if t is not None:
+                k = report.default_k(t.models)
+            slider = gr.update(minimum=1, maximum=max(len(t.models), 1) if t else 5, value=k)
+            return (t, message, slider, *audit(t, cons, m), *anomalies(t, k, th, m))
 
         load_inputs = [upload, example, consensus, mode, k_min, threshold]
-        load_outputs = [table_state, status, *audit_outputs, *anomaly_outputs]
+        load_outputs = [table_state, status, k_min, *audit_outputs, *anomaly_outputs]
         for trigger in (upload.change, example.change, demo.load):
             trigger(on_load, load_inputs, load_outputs)
         for trigger in (consensus.change, mode.change):
@@ -286,7 +296,7 @@ def main():
     build().launch(server_name=os.environ.get("HOST", "127.0.0.1"), server_port=int(os.environ.get("PORT", "7860")),
                    theme=gr.themes.Base(primary_hue="blue", neutral_hue="slate",
                                         font=["Inter", "Segoe UI", "system-ui", "sans-serif"]),
-                   css=theme.CSS)
+                   css=theme.CSS, max_file_size="50mb")
 
 
 if __name__ == "__main__":

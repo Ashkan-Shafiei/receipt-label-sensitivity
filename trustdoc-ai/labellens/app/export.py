@@ -7,12 +7,46 @@ import tempfile
 from pathlib import Path
 
 
+EXPORTS = Path(tempfile.gettempdir()) / "labellens-exports"
+KEEP_SECONDS = 3600
+
+
+def _prune():
+    """Exports are one-off downloads: files older than an hour are removed so a long-running server does not fill
+    its disk."""
+    import time
+
+    now = time.time()
+    for path in EXPORTS.glob("labellens-*"):
+        try:
+            if now - path.stat().st_mtime > KEEP_SECONDS:
+                path.unlink()
+        except OSError:
+            continue
+
+
 def _file(suffix, data, mode="w"):
-    handle = tempfile.NamedTemporaryFile("wb" if "b" in mode else "w", suffix=suffix, delete=False,
+    EXPORTS.mkdir(parents=True, exist_ok=True)
+    _prune()
+    handle = tempfile.NamedTemporaryFile("wb" if "b" in mode else "w", suffix=suffix, delete=False, dir=EXPORTS,
                                          prefix="labellens-", **({} if "b" in mode else {"encoding": "utf-8"}))
     handle.write(data)
     handle.close()
     return handle.name
+
+
+def cell(value):
+    """A CSV cell that a spreadsheet will not run as a formula (OWASP CSV injection guidance)."""
+    text = "" if value is None else str(value)
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") and not _number(text) else text
+
+
+def _number(text):
+    try:
+        float(text)
+        return True
+    except ValueError:
+        return False
 
 
 def json_file(summary, disagreements):
@@ -28,7 +62,7 @@ def queue_csv(records):
               "S5", "label_A", "label_B", "reason"]
     writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore")
     writer.writeheader()
-    writer.writerows(records)
+    writer.writerows({k: cell(r.get(k)) for k in fields} for r in records)
     return _file(".csv", buffer.getvalue())
 
 

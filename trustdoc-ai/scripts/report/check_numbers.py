@@ -27,6 +27,8 @@ NUMBER = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?![\w])")
 def numbers(text):
     text = re.sub(r"(?<!\\)%.*", "", text)              # LaTeX comments (not \%)
     text = re.sub(r"\d{4}-\d{2}-\d{2}", "", text)         # dates
+    # software versions ("vLLM 0.11.0", "torch 2.8.0", "CUDA 12.8") are not results
+    text = re.sub(r"(?i)\b(vllm|torch|cuda|transformers|bitsandbytes|python|gradio|numpy)\s+v?\d+(?:\.\d+)+", "", text)
     text = re.sub(r"[\d.]+\\(?:textwidth|columnwidth)", "", text)
     text = re.sub(r"\\(cite|ref|label|includegraphics)\{[^}]*\}", "", text)
     text = re.sub(r"\\begin\{tabular\}\{[^}]*\}", "", text)

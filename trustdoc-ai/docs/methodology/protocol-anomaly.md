@@ -100,3 +100,10 @@ the fields in class "suspected label error" and is labelled as unvalidated.
 ## Integrity
 
 No flag is called an error until the author has reviewed it. AI checks are never presented as human review.
+
+## Amendment 1 (2026-12-10, after the consensus-only classes were computed; clarification, no rule changed)
+
+"c matches label L" is read with label set B as defined in protocol-lsens.md: ReceiptBench's main label or one of its
+alternatives (other seller names, normalised total), the same set the scoring uses. Checked on the 2,396 fields: using
+the main labels only changes the class of 0 fields (suspected label errors 25 either way), so no reported number
+depends on this reading.

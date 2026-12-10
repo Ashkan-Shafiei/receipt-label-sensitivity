@@ -156,11 +156,11 @@ Score mode: consensus only. Fields: 2396. Flag-eligible fields (at least 4 of 5 
 | all | 1747 | 176 | 25 | 448 |
 Without the 25 model-only suspected label errors (unvalidated, secondary): T1 9.0 points, 99% [7.7, 10.3]; T2 0 significant reversals among 30 pairs.
 IsolationForest baseline: the top 5% of fields by label-string outlier score are {'clean': 67, 'hard or ambiguous': 37, 'style conflict': 12, 'suspected label error': 3}.
-- qwen3vl-2b: 0 documents scored; argmax check not run yet
-- internvl25-2b: 0 documents scored; argmax check not run yet
-- smolvlm2-2b: 0 documents scored; argmax check not run yet
-- qwen3vl-8b: 0 documents scored; argmax check not run yet
-- llava-ov-7b: 0 documents scored; argmax check not run yet
+- qwen3vl-2b: 0 of 1005 documents scored; argmax check not run yet
+- internvl25-2b: 0 of 1005 documents scored; argmax check not run yet
+- smolvlm2-2b: 0 of 1005 documents scored; argmax check not run yet
+- qwen3vl-8b: 0 of 1005 documents scored; argmax check not run yet
+- llava-ov-7b: 0 of 1005 documents scored; argmax check not run yet
 
 ## 11. Contamination (B1), steering (D3), stronger model (B2)
 

@@ -109,8 +109,8 @@ Not available yet (failed candidates: none).
 
 ## Teacher-forced scoring (S2, S3)
 
-- qwen3vl-2b: 0 documents scored; argmax check not run yet
-- internvl25-2b: 0 documents scored; argmax check not run yet
-- smolvlm2-2b: 0 documents scored; argmax check not run yet
-- qwen3vl-8b: 0 documents scored; argmax check not run yet
-- llava-ov-7b: 0 documents scored; argmax check not run yet
+- qwen3vl-2b: 0 of 1005 documents scored; argmax check not run yet
+- internvl25-2b: 0 of 1005 documents scored; argmax check not run yet
+- smolvlm2-2b: 0 of 1005 documents scored; argmax check not run yet
+- qwen3vl-8b: 0 of 1005 documents scored; argmax check not run yet
+- llava-ov-7b: 0 of 1005 documents scored; argmax check not run yet

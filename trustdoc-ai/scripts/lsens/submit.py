@@ -27,9 +27,20 @@ LEDGER = PROJECT / "runs/lsens/jobs.jsonl"
 
 
 def plan_minutes_requested():
+    """New GPU minutes of this plan: elapsed time of finished jobs, the full limit of queued or running ones.
+    A job cancelled before it started counts 0, so a resubmission is not charged twice."""
     if not LEDGER.is_file():
         return 0
-    return sum(json.loads(line)["minutes"] for line in LEDGER.read_text().splitlines() if line.strip())
+    jobs = [json.loads(line) for line in LEDGER.read_text().splitlines() if line.strip()]
+    lines = output("sacct", "-X", "-nP", "-j", ",".join(j["job"] for j in jobs),
+                   "--format=JobID,State,ElapsedRaw").splitlines()
+    state = {l.split("|")[0]: (l.split("|")[1], int(l.split("|")[2] or 0)) for l in lines if l.count("|") == 2}
+    total = 0
+    for job in jobs:
+        status, elapsed = state.get(job["job"], ("PENDING", 0))
+        total += job["minutes"] if status.split()[0] in ("PENDING", "RUNNING", "REQUEUED", "SUSPENDED") \
+            else -(-elapsed // 60)
+    return total
 
 
 def main():

@@ -6,6 +6,13 @@ from itertools import combinations
 from labellens.core import anomaly, scoring
 
 
+def default_k(models):
+    """Models that must agree for a consensus: 4 of 5 in the paper, i.e. 80%, at least 2 (1 with one model)."""
+    import math
+
+    return min(len(models), max(2, math.ceil(0.8 * len(models))))
+
+
 def summary(table, *, consensus_only=False, draws=2000, seed=20261210):
     items = [i for i in table.items if i.labels_agree()] if consensus_only else table.items
     models = table.models
@@ -59,8 +66,10 @@ def takeaways(s):
     total_kinds = sum(k["fields"] for k in s["kinds"])
     return {
         "forest": (f"Changing the label set moves each model's score by {100 * min(widths):.1f}\u2013"
-                   f"{100 * max(widths):.1f} points; {robust} of {s['robust']['pairs']} pairs stay ordered"),
-        "slope": ("Every model keeps its place under both label sets" if not changed else
+                   f"{100 * max(widths):.1f} points"
+                   + (f"; {robust} of {s['robust']['pairs']} pairs stay ordered" if s["robust"]["pairs"] else "")),
+        "slope": ("One model: there is no ranking to compare" if len(s["models"]) < 2 else
+                  "Every model keeps its place under both label sets" if not changed else
                   f"{len(changed)} model pair(s) change order or tie between the label sets")
                  + (f" (Kendall tau-b {s['stability']['Kendall tau-b']:.2f})"
                     if s["stability"]["Kendall tau-b"] is not None else ""),

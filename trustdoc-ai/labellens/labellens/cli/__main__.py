@@ -21,14 +21,15 @@ def main(argv=None):
     audit.add_argument("csv")
     audit.add_argument("--out", help="write the full summary as JSON")
     audit.add_argument("--queue", help="write the anomaly review queue as CSV")
-    audit.add_argument("--k", type=int, default=4, help="models that must agree for a consensus (default 4)")
+    audit.add_argument("--k", type=int, help="models that must agree for a consensus (default 80%% of the models)")
     audit.add_argument("--consensus", action="store_true", help="score only fields whose two labels agree")
     audit.add_argument("--draws", type=int, default=2000, help="bootstrap draws (default 2000)")
     args = parser.parse_args(argv)
     try:
         t = table.read(open(args.csv, encoding="utf-8-sig").read())
-    except (OSError, table.TableError) as error:
-        print(f"error: {error}", file=sys.stderr)
+    except (OSError, UnicodeDecodeError, table.TableError) as error:
+        print(f"error: {error if not isinstance(error, UnicodeDecodeError) else 'the file is not UTF-8 text'}",
+              file=sys.stderr)
         return 2
     for warning in t.warnings:
         print(f"note: {warning}")
@@ -36,7 +37,7 @@ def main(argv=None):
     if s.get("empty"):
         print(s["reason"])
         return 1
-    tr = anomaly.triage(t, k_min=args.k)
+    tr = anomaly.triage(t, k_min=args.k or report.default_k(t.models))
     f = s["flip"]
     print(f"{s['items']} items, {s['fields']} fields, {len(s['models'])} models; "
           f"{s['contested fields']} fields have two different labels")

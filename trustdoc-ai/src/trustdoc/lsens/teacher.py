@@ -32,13 +32,16 @@ class Scorer:
         self.processor, self.tokenizer = model.processor, model.processor.tokenizer
         parameters = inspect.signature(model.model.forward).parameters
         self.keep = {"logits_to_keep": 1} if "logits_to_keep" in parameters else {}
+        self.device = next(model.model.parameters()).device
+        # Same as the STYLES runner on the GPU (BF16 inputs); the model's own dtype elsewhere (CPU tests).
+        self.dtype = self.torch.bfloat16 if self.device.type == "cuda" else model.model.dtype
 
     def prefix(self, image, text):
         torch = self.torch
         conversation = [[{"role": "user", "content": [{"type": "image", "image": image}, {"type": "text", "text": text}]}]]
         batch = self.processor.apply_chat_template(conversation, add_generation_prompt=True, tokenize=True,
                                                    return_dict=True, return_tensors="pt")
-        batch = {k: (v.to("cuda", dtype=torch.bfloat16) if torch.is_floating_point(v) else v.to("cuda"))
+        batch = {k: (v.to(self.device, dtype=self.dtype) if torch.is_floating_point(v) else v.to(self.device))
                  for k, v in batch.items()}
         with torch.inference_mode():
             out = self.model.model(**batch, use_cache=True, **self.keep)
@@ -51,11 +54,12 @@ class Scorer:
         encoded = self.tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
         ids = encoded["input_ids"]
         length = state["length"]
-        tensor = torch.tensor([ids], device="cuda")
+        tensor = torch.tensor([ids], device=self.device)
         with torch.inference_mode():
             out = self.model.model(input_ids=tensor, past_key_values=state["cache"],
-                                   attention_mask=torch.ones((1, length + len(ids)), dtype=torch.long, device="cuda"),
-                                   cache_position=torch.arange(length, length + len(ids), device="cuda"), use_cache=True)
+                                   attention_mask=torch.ones((1, length + len(ids)), dtype=torch.long, device=self.device),
+                                   cache_position=torch.arange(length, length + len(ids), device=self.device),
+                                   use_cache=True)
             logits = torch.log_softmax(out.logits[0].float(), dim=-1)
         state["cache"].crop(length)
         values, argmax = [], []

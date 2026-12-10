@@ -96,13 +96,15 @@ def tau_b(x, y):
         else:
             discordant += 1
     denominator = np.sqrt((concordant + discordant + ties_x) * (concordant + discordant + ties_y))
-    return float((concordant - discordant) / denominator) if denominator else None
+    return float((concordant - discordant) / denominator) if denominator else None  # None: undefined (one model)
 
 
 def _tau_draws(a, b):
     """Vectorised tau-b for draws x models arrays."""
     m = a.shape[1]
     pairs = list(combinations(range(m), 2))
+    if not pairs:                                   # one model: no ranking to compare
+        return np.full(a.shape[0], np.nan)
     dx = np.stack([np.sign(a[:, i] - a[:, j]) for i, j in pairs], axis=1)
     dy = np.stack([np.sign(b[:, i] - b[:, j]) for i, j in pairs], axis=1)
     both = (dx != 0) & (dy != 0)

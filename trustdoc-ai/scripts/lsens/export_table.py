@@ -19,15 +19,21 @@ from trustdoc.styles import config as styles_config  # noqa: E402
 from trustdoc.styles.score import value_of  # noqa: E402
 
 
-def logprobs(project, model):
-    """{(rb_id, field, value): mean log-probability} from the teacher-forced job, if present and checked."""
+def logprobs(project, model, documents):
+    """{(rb_id, field, value): mean log-probability} from the teacher-forced job, only if its argmax check passed
+    and it scored every document (a partial file would mix scored and unscored fields, so it is not used)."""
     root = Path(project) / "runs/lsens/tf"
     check = root / f"{model}.check.json"
     if not check.is_file() or not json.loads(check.read_text()).get("passed"):
         return {}
+    rows = [json.loads(line) for line in (root / f"{model}.jsonl").read_text().splitlines() if line.strip()]
+    scored = {row["id"] for row in rows}
+    if not documents <= scored:
+        print(f"{model}: teacher-forced scores cover {len(scored & documents)} of {len(documents)} documents; "
+              "not used (resubmit td-l-tf to finish)")
+        return {}
     out = {}
-    for line in (root / f"{model}.jsonl").read_text().splitlines():
-        row = json.loads(line)
+    for row in rows:
         for field, candidates in row["fields"].items():
             for c in candidates:
                 out[(row["id"], field, c["value"])] = c["logprob"]
@@ -38,7 +44,7 @@ def build(project):
     twins = [json.loads(line) for line in (Path(project) / "runs/styles/data/twins.jsonl").read_text().splitlines()]
     models = [m["name"] for m in styles_config()["models"]]
     raws = {m: load_raw(Path(project) / "runs/styles/raw" / f"{m}.jsonl") for m in models}
-    lps = {m: logprobs(project, m) for m in models}
+    lps = {m: logprobs(project, m, {t["rb_id"] for t in twins}) for m in models}
     items = []
     for t in twins:
         answers = {}

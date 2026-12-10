@@ -37,7 +37,8 @@ other's lenient score.
 **Audit mode (CPU, no model, no dataset).** Takes a CSV with one row per answer:
 `item_id, field, model, answer, label_set_A, label_set_B` and optionally `group`, `answer_logprob`,
 `label_a_logprob`, `label_b_logprob`, `label_set_A_alternatives`, `label_set_B_alternatives` (separated by ` || `).
-Without the log-probability columns the anomaly score falls back to model consensus and says so.
+Without the log-probability columns the anomaly score falls back to model consensus and says so. Any number of
+models works; a consensus needs 80% of them by default (4 of 5, as in the paper), adjustable in the app.
 
 ```bash
 docker compose -f labellens/docker/compose.yaml --profile audit up --build      # http://localhost:7860
@@ -45,8 +46,10 @@ docker compose -f labellens/docker/compose.yaml --profile audit up --build      
 cd labellens && pip install -r requirements-audit.txt && python -m app.main
 ```
 
-**Extract mode (one NVIDIA GPU, local).** FastAPI + vLLM return company, date, address and total for an uploaded
-receipt, with a switch between Qwen3-VL-2B (BF16) and Qwen3-VL-8B (4-bit) and the measured latency.
+**Extract mode (one NVIDIA GPU, local).** FastAPI + vLLM 0.11.0 (torch 2.8.0, CUDA 12.8; exact versions in
+`requirements-extract.lock`) return company, date, address and total for an uploaded receipt, with a switch between
+Qwen3-VL-2B (BF16) and Qwen3-VL-8B (4-bit) and the measured latency. Uploads are limited to 20 MB; requests to one
+model are served one at a time.
 
 ```bash
 docker compose -f labellens/docker/compose.yaml --profile extract up --build    # app :7860, API :8000
@@ -54,7 +57,8 @@ curl -F image=@receipt.jpg -F model=2b http://localhost:8000/extract
 ```
 
 The shop-name style switch ("shortest" / "full") is offered only for models where the pre-registered steering test
-(D3) passed; set `LABELLENS_STEERING` to those models.
+(D3) passed; set `LABELLENS_STEERING` to those models (for example `qwen3vl-2b`; an unknown name stops the service
+at start-up).
 
 **Command line.** `python -m labellens.cli audit answers.csv --out report.json` prints the headline numbers and
 writes the full summary and review queue.

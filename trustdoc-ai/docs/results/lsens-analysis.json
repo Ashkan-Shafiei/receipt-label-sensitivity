@@ -3455,22 +3455,27 @@
  "teacher-forced": {
   "qwen3vl-2b": {
    "documents scored": 0,
+   "complete": false,
    "argmax check": null
   },
   "internvl25-2b": {
    "documents scored": 0,
+   "complete": false,
    "argmax check": null
   },
   "smolvlm2-2b": {
    "documents scored": 0,
+   "complete": false,
    "argmax check": null
   },
   "qwen3vl-8b": {
    "documents scored": 0,
+   "complete": false,
    "argmax check": null
   },
   "llava-ov-7b": {
    "documents scored": 0,
+   "complete": false,
    "argmax check": null
   }
  }
