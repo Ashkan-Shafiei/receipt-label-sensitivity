@@ -33,3 +33,6 @@ __pycache__/
 # Human-check sheets embed third-party receipt images: never commit them
 docs/report/twin-check/
 docs/report/anomaly-review/
+
+# The paper compiles from these constructed figures (no dataset content)
+!docs/report/paper/figures/*.pdf
