@@ -37,7 +37,8 @@
 Five small open vision--language models were scored against both on 1\,005 selected copies (2\,396 fields), under criteria fixed in advance.
 \textbf{Results.} The label sets agree on the shop name in only 61.4\% to 82.2\% of cases, and 8.9 points of answers, 99\% interval [7.7, 10.2], flip between right and wrong with the choice of set; no model pair showed a significant reversal (T2), although on CORU two models tie under one set and not under the other.
 Reporting a [strict, lenient] interval per model separates 4 of 10 pairs robustly, and the ranking on the 2\,089 fields where both labels agree equals the ranking under either set.
-Model consensus flags 25 fields as candidate label errors; a person has not yet reviewed them \todo{RESULT: calibrated precision (T4) after the author's review}.
+The author reviewed 200 fields sampled across the score of a model-based triage: the share with a confirmed label problem rises from 13.6\% [4.7, 33.3] in the lowest score quartile to 92.0\% [81.2, 96.8] in the highest (T4 passed), and a threshold calibrated on one half has a precision of 78.4\% [62.8, 88.6] on the other, flagging 36.0\% of all fields.
+Only the models' likelihood of each label carries the signal; model consensus alone is no better than chance.
 An instruction steers the shop-name style (T3 passed: matching the shorter label rises by 27.2 points [19.2, 35.0]), and the reused images are not easier than the others (no evidence of contamination: $-2.0$ points [$-4.8$, 0.9]).
 \textbf{Conclusion.} The label set moves scores but not, here, rankings; the contribution is an audit, a measurement and a reporting protocol, not a new method.
 \end{abstract}
@@ -174,22 +175,22 @@ A flag is a candidate for human review, never a verified error.
 Table~\ref{tab:baselines} lists the baselines evaluated on the same reviewed fields.
 
 \begin{table}[!t]
-\caption{Rankings compared on the human-reviewed fields.}
+\caption{Rankings compared on the human-reviewed fields: weighted AUROC with 95\% bootstrap interval (Section~\ref{sec:r-anomaly}).}
 \label{tab:baselines}
 \centering
 \footnotesize
-\begin{tabular}{@{}p{0.36\columnwidth}p{0.54\columnwidth}@{}}
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.28\columnwidth}r@{}}
 \toprule
-Ranking & Signal \\
+Ranking & Signal & AUROC \\
 \midrule
-Combined (primary) & rank mean of S1, S2, S3 \\
-Random & fixed seed \\
-Any model disagrees & number of models matching neither label \\
-Majority only & S1 \\
-Label likelihood only & S3 \\
-Consensus + confidence & rank mean of S1, S2 \\
-Plausibility rules & S5 \\
-IsolationForest & label string features \\
+Combined (primary) & rank mean of S1, S2, S3 & 0.82 [0.76, 0.89] \\
+Label likelihood only & S3 & 0.83 [0.77, 0.89] \\
+IsolationForest & label string features & 0.82 [0.75, 0.88] \\
+Consensus + confidence & rank mean of S1, S2 & 0.51 [0.47, 0.54] \\
+Majority only & S1 & 0.50 [0.47, 0.54] \\
+Plausibility rules & S5 & 0.52 [0.50, 0.54] \\
+Any model disagrees & models matching neither label & 0.40 [0.31, 0.48] \\
+Random & fixed seed & 0.49 [0.40, 0.58] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -326,12 +327,28 @@ SmolVLM2-2.2B & 57.5 [55.5, 59.5] & 64.3 [62.4, 66.2] & 6.8 & 66.0 \\
 \end{table}
 
 \subsection{RQ4: Anomaly Triage}
+\label{sec:r-anomaly}
 
 With model consensus alone, the 2\,396 fields fall into 1\,747 clean, 176 style conflicts, 25 suspected label errors and 448 hard or ambiguous fields; 18 fields fire a plausibility rule.
 Removing the 25 suspected label errors (unvalidated, secondary) leaves T1 at 9.0 points [7.7, 10.3] and T2 at 0 reversals among 30 pairs.
 S2 and S3 come from teacher-forced scoring of four models; each passed the pre-set check that its own answers are the most likely tokens (argmax shares 1.000, 1.000, 0.974 and 1.000; bar 0.95).
 The classes depend only on the answers and are unchanged.
-\todo{RESULT: human review: precision per quartile, T4, calibrated threshold, test-half precision and coverage, AUROC/AUPRC of the score and the baselines in Table~\ref{tab:baselines}; re-scored T1 and T2 without the flagged fields}.
+The author then reviewed 200 fields, 50 from each quartile of the combined score, blind to score, source and the order of the two labels; 44 were marked unsure and are left out of the rates.
+The share of confirmed problems rises with the score: 13.6\% [4.7, 33.3] in the lowest quartile, 28.6\% [16.3, 45.1], 57.1\% [43.3, 70.0] and 92.0\% [81.2, 96.8] in the highest, so T4 passed.
+On the calibration half the smallest threshold with a one-sided 95\% lower bound of at least 70\% was 0.531 (33 of 39 confirmed, bound 71.9\%).
+Applied once to the test half it gave a precision of 78.4\% [62.8, 88.6] on 37 flagged fields, and it flags 36.0\% of all fields, so it is a triage cut that sends a third of the fields to a person, not a sparse alarm.
+
+Table~\ref{tab:baselines} compares the rankings.
+The useful signal is the models' likelihood of the labels (S3, AUROC 0.83 [0.77, 0.89] alone); model consensus (S1, 0.50), consensus with confidence (0.51) and plausibility rules (0.52) are no better than random (0.49), and the number of models that contradict both labels ranks below chance (0.40).
+The combined score (0.82 [0.76, 0.89]) stays primary because it was fixed in advance, but it gains nothing over S3 alone, and an unsupervised IsolationForest on the label strings reaches the same AUROC (0.82 [0.75, 0.88]).
+Post hoc, and not pre-registered: the score is not only a re-discovery that the two label sets differ.
+Among the reviewed fields whose two labels agree, the score still reaches AUROC 0.81, and 67 of 136 decided such fields (49.3\%, Wilson [41.0, 57.6]) were judged to have a label problem; the sample is stratified towards high scores, so this is not a prevalence.
+Among the decided fields, the labels differ in only 20, against 136 where they agree, and ``the two labels differ'' alone ranks at 0.61.
+When the two labels are identical, ``label error in set A'' and ``label error in set B'' mean the same thing, so no per-set error rate is reported.
+
+Removing the 863 fields at or above the threshold leaves T1 at 2.5 points [1.5, 3.4] and T2 at 0 reversals, with Kendall's $\tau_b$ of 1.00, 0.95 and 1.00 on CORU, SROIE and WildReceipt.
+T1 falls because 261 of the 307 fields whose labels differ lie above the threshold: the label-set effect sits in the fields the triage flags.
+The primary results above are unchanged.
 
 \subsection{RQ5: Controllability}
 
@@ -380,7 +397,8 @@ Dropped before it ran (Section~\ref{sec:method}): neither candidate fits in 11\,
 The same answers of one model differ by up to 4.5 points between the two label sets on WildReceipt (Qwen3-VL-8B: 84.5 against 89.0), so comparisons between papers that use different label sets can differ by several points for reasons unrelated to reading.
 Rankings of the five models were stable in the point estimates, consistent with~\cite{northcutt2021}, but the bootstrap shows that the order of close pairs is uncertain, and one pair on CORU is tied under one label set only.
 Reporting [strict, lenient] makes this visible: a pair whose intervals overlap should not be called ordered on these data.
-The anomaly triage is meant to direct scarce human review to likely label problems; its value depends on the human-validated precision, which is still open.
+The anomaly triage directs scarce human review to likely label problems, with a measured precision of 78.4\% [62.8, 88.6] on a held-out half, at the price of reviewing 36.0\% of the fields.
+Its signal is simple: the models find a label unlikely, which an unsupervised model on the label strings also does; the extra information from model consensus did not help.
 
 \textbf{Positioning.} The audit and the measurement are, as far as the searches found, new for receipts; the detection signals and the validation protocol are established and are applied, not invented, here.
 
@@ -392,7 +410,8 @@ Twins exist only where \rb{} reused public images.
 The twin matches were found by an automatic rule; a person has not yet checked them.
 Whether \rb{}'s annotators saw the source labels is not stated, so the two label sets may not be independent.
 Disagreements mix labelling choices with annotation mistakes, and their kinds were sorted by rule.
-Anomaly flags are candidates until the author's review is done, and 100 reviewed fields per half give wide intervals.
+Anomaly flags are candidates for human review.
+The review was done by one person, the author, who also designed the study, with no second reviewer, so ``confirmed problem'' is his judgement; 100 reviewed fields per half give wide intervals, and 44 of 200 fields were unsure and are excluded from the rates.
 The results cover five small models, two in 4-bit, on 1\,005 receipts.
 The contamination test is weak: twins and non-twins may come from different sources even after stratification, and its null result does not show that the models never saw these images.
 LLaVA-OV-7B is missing from B1, D3 and the log-probability signals (it did not fit on the 11\,GB GPU), and the log-probabilities mix two GPUs and precisions across models (not within a model).

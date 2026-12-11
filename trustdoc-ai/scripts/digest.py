@@ -85,6 +85,10 @@ def main():
                     ("section", "D3 Steering the shop-name style", 2),
                     ("rows", "D3 Steering the shop-name style", r"\| (standard|shortest|full) \|"),
                     ("section", "B2 Stronger model (secondary)", 6)])
+    parts += study("lsens-anomaly-review.md", "13. Human review of anomaly candidates (the author's review of 200 fields)",
+                   [("lines", r"^Reviewer:"), ("section", "Precision per score quartile", 12), ("section", "Calibrated threshold", 3),
+                    ("section", "Discrimination", 14), ("section", "Consequences", 3),
+                    ("section", "Post hoc: where the confirmed problems are", 24)])
     parts += study("labellens-benchmark.md", "12. LabelLens extract benchmark (GPU, one request at a time)",
                    [("section", "Results", 8)])
     (RESULTS / "DIGEST.md").write_text("\n".join(parts).rstrip() + "\n")

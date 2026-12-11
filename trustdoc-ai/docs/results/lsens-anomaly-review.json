@@ -1,0 +1,268 @@
+{
+ "reviewed": 200,
+ "unsure": 44,
+ "decided": 156,
+ "quartiles": {
+  "1": {
+   "decided": 22,
+   "confirmed": 3,
+   "share": 0.13636363636363635,
+   "wilson95": [
+    0.04749003714055253,
+    0.33334987166571717
+   ]
+  },
+  "2": {
+   "decided": 35,
+   "confirmed": 10,
+   "share": 0.2857142857142857,
+   "wilson95": [
+    0.16326536236434688,
+    0.45054934863182616
+   ]
+  },
+  "3": {
+   "decided": 49,
+   "confirmed": 28,
+   "share": 0.5714285714285714,
+   "wilson95": [
+    0.4327049309001736,
+    0.699766809211184
+   ]
+  },
+  "4": {
+   "decided": 50,
+   "confirmed": 46,
+   "share": 0.92,
+   "wilson95": [
+    0.8116175308165717,
+    0.968450485911407
+   ]
+  }
+ },
+ "T4": {
+  "passed": true,
+  "rule": "top quartile Wilson 95% lower bound > 50% and above the bottom quartile's interval"
+ },
+ "threshold": {
+  "threshold": 0.5308977035490606,
+  "calibration flagged": 39,
+  "calibration confirmed": 33,
+  "calibration lower bound": 0.7187639201009937,
+  "test flagged": 37,
+  "test precision": 0.7837837837837838,
+  "test wilson95": [
+   0.6280485160803084,
+   0.8861348800661442
+  ],
+  "coverage": 0.36018363939899833
+ },
+ "discrimination": {
+  "score": {
+   "AUROC": 0.8215892053973012,
+   "AUPRC": 0.8121676991017323,
+   "AUROC 95%": [
+    0.7554550700355236,
+    0.8853834510665906
+   ],
+   "AUPRC 95%": [
+    0.7225910737450526,
+    0.9042467124660168
+   ]
+  },
+  "IsolationForest": {
+   "AUROC": 0.8211727469598528,
+   "AUPRC": 0.8622186760104563,
+   "AUROC 95%": [
+    0.7514763289036545,
+    0.8802303610099707
+   ],
+   "AUPRC 95%": [
+    0.8011849757805487,
+    0.911850470035845
+   ]
+  },
+  "any model disagrees": {
+   "AUROC": 0.39988339163751446,
+   "AUPRC": 0.546142116029954,
+   "AUROC 95%": [
+    0.3149299895793794,
+    0.48322570511991303
+   ],
+   "AUPRC 95%": [
+    0.4673371637061023,
+    0.6312137681881363
+   ]
+  },
+  "combined (S1+S2+S3)": {
+   "AUROC": 0.8215892053973012,
+   "AUPRC": 0.8121676991017323,
+   "AUROC 95%": [
+    0.7554550700355236,
+    0.8853834510665906
+   ],
+   "AUPRC 95%": [
+    0.7225910737450526,
+    0.9042467124660168
+   ]
+  },
+  "consensus + confidence (S1+S2)": {
+   "AUROC": 0.5054972513743127,
+   "AUPRC": 0.5670277040966701,
+   "AUROC 95%": [
+    0.46838290096203145,
+    0.5436861051512015
+   ],
+   "AUPRC 95%": [
+    0.5015237077737082,
+    0.6348798642124747
+   ]
+  },
+  "label likelihood only (S3)": {
+   "AUROC": 0.8342495418957185,
+   "AUPRC": 0.8626595717986233,
+   "AUROC 95%": [
+    0.7735957519687939,
+    0.890543334634822
+   ],
+   "AUPRC 95%": [
+    0.7920088786722175,
+    0.9211431821206789
+   ]
+  },
+  "majority only (S1)": {
+   "AUROC": 0.5048309178743959,
+   "AUPRC": 0.556012378426172,
+   "AUROC 95%": [
+    0.46782700420603823,
+    0.5431595377302898
+   ],
+   "AUPRC 95%": [
+    0.4908233714483719,
+    0.6280124637267501
+   ]
+  },
+  "plausibility rules (S5)": {
+   "AUROC": 0.517241379310345,
+   "AUPRC": 0.5729442970822286,
+   "AUROC 95%": [
+    0.4999999999999999,
+    0.5394736842105257
+   ],
+   "AUPRC 95%": [
+    0.5084355600539815,
+    0.6334919376156495
+   ]
+  },
+  "random": {
+   "AUROC": 0.49308678993836363,
+   "AUPRC": 0.5551838013687932,
+   "AUROC 95%": [
+    0.3993076570646775,
+    0.5813756983977001
+   ],
+   "AUPRC 95%": [
+    0.4681324121572495,
+    0.6576729459994177
+   ]
+  }
+ },
+ "unanswered": 0,
+ "consequences": {
+  "fields removed": 863,
+  "T1": {
+   "estimate": 0.024527071102413568,
+   "interval": [
+    0.015485462826321022,
+    0.03434876268753945
+   ],
+   "level": 0.99,
+   "items": 913
+  },
+  "T2 significant reversals": 0,
+  "rankings": {
+   "coru": 1.0,
+   "sroie": 0.9486832980505138,
+   "wildreceipt": 1.0
+  }
+ },
+ "posthoc": {
+  "note": "post hoc, not pre-registered; unweighted shares of the reviewed sample",
+  "by whether the two labels agree": {
+   "labels agree": {
+    "decided": 136,
+    "confirmed": 67,
+    "share": 0.49264705882352944,
+    "wilson95": [
+     0.4099872289140106,
+     0.5757108607879539
+    ]
+   },
+   "labels differ": {
+    "decided": 20,
+    "confirmed": 20,
+    "share": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   }
+  },
+  "by class": {
+   "clean": {
+    "decided": 106,
+    "confirmed": 54,
+    "share": 0.5094339622641509,
+    "wilson95": [
+     0.41561506901064604,
+     0.6025929921483449
+    ]
+   },
+   "hard or ambiguous": {
+    "decided": 38,
+    "confirmed": 22,
+    "share": 0.5789473684210527,
+    "wilson95": [
+     0.42192345343670545,
+     0.7214749884224129
+    ]
+   },
+   "style conflict": {
+    "decided": 10,
+    "confirmed": 10,
+    "share": 1.0,
+    "wilson95": [
+     0.7224672001371107,
+     0.9999999999999999
+    ]
+   },
+   "suspected label error": {
+    "decided": 2,
+    "confirmed": 1,
+    "share": 0.5,
+    "wilson95": [
+     0.09453120573423074,
+     0.9054687942657693
+    ]
+   }
+  },
+  "answers when labels agree": {
+   "genuinely ambiguous": 5,
+   "label error in set A": 31,
+   "label error in set B": 31,
+   "labels fine, model answers wrong": 69,
+   "unsure": 44
+  },
+  "answers when labels differ": {
+   "both wrong": 3,
+   "label error in set A": 13,
+   "label error in set B": 4
+  },
+  "AUROC of 'the two labels differ' alone": 0.6149425287356325,
+  "AUROC of the score among fields whose labels agree": 0.8098637248539906,
+  "fields whose labels differ and are flagged": [
+   261,
+   307
+  ]
+ }
+}

@@ -172,3 +172,16 @@ def coverage(records, threshold):
     if threshold is None or not records:
         return None
     return sum(1 for r in records if r["score"] >= threshold) / len(records)
+
+
+def split_by(rows, group_of, level=0.95):
+    """Post hoc: unweighted confirmed share and Wilson interval of the decided reviews, by any grouping.
+
+    The review sample is stratified by score, so these shares describe the reviewed sample, not all fields.
+    """
+    groups = {}
+    for r in rows:
+        if r.get("answer") and r["answer"] != "unsure":
+            groups.setdefault(group_of(r), []).append(int(r["answer"] in CONFIRMED))
+    return {str(k): {"decided": len(v), "confirmed": sum(v), "share": sum(v) / len(v),
+                     "wilson95": wilson(sum(v), len(v), level)} for k, v in sorted(groups.items(), key=lambda kv: str(kv[0]))}

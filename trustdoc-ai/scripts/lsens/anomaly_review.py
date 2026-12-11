@@ -113,6 +113,32 @@ def score(path):
                 [i for i in kept if i.group == g], t.models)) for g in t.groups),
             "rankings": {g: scoring.rank_stability([i for i in kept if i.group == g], t.models)["Kendall tau-b"]
                          for g in t.groups}}
+    # Post hoc (not pre-registered): do the confirmed problems sit mostly where the two label sets differ anyway?
+    by_key = {(r["item_id"], r["field"]): r for r in records}
+    for r in rows:
+        info = by_key[(r["item_id"], r["field"])]
+        r["labels agree"], r["class_now"] = info["labels agree"], info["class"]
+    decided = [r for r in rows if r["answer"] and r["answer"] != "unsure"]
+    weights = [1 / r["probability"] for r in decided]
+    positives = [int(r["answer"] in validation.CONFIRMED) for r in decided]
+    result["posthoc"] = {
+        "note": "post hoc, not pre-registered; unweighted shares of the reviewed sample",
+        "by whether the two labels agree": validation.split_by(rows, lambda r: "labels agree" if r["labels agree"]
+                                                               else "labels differ"),
+        "by class": validation.split_by(rows, lambda r: r["class_now"]),
+        "answers when labels agree": dict(sorted(__import__("collections").Counter(
+            r["answer"] for r in rows if r["labels agree"] and r["answer"]).items())),
+        "answers when labels differ": dict(sorted(__import__("collections").Counter(
+            r["answer"] for r in rows if not r["labels agree"] and r["answer"]).items())),
+        "AUROC of 'the two labels differ' alone": validation.weighted_auc(
+            [0 if r["labels agree"] else 1 for r in decided], positives, weights)}
+    agree_rows = [(r, p, w) for r, p, w in zip(decided, positives, weights) if r["labels agree"]]
+    result["posthoc"]["AUROC of the score among fields whose labels agree"] = validation.weighted_auc(
+        [r["score"] for r, _, _ in agree_rows], [p for _, p, _ in agree_rows], [w for _, _, w in agree_rows])
+    if chosen is not None:
+        flagged_differ = sum(1 for x in records if x["score"] >= chosen and not x["labels agree"])
+        result["posthoc"]["fields whose labels differ and are flagged"] = [flagged_differ, sum(
+            1 for x in records if not x["labels agree"])]
     out = PROJECT / "docs/results/lsens-anomaly-review.json"
     out.write_text(json.dumps(result, indent=1, default=float))
     (PROJECT / "docs/results/lsens-anomaly-review.md").write_text(markdown(result, keyed["score mode"]))
@@ -148,11 +174,32 @@ def markdown(r, mode):
 
     for name, d in r["discrimination"].items():
         L.append(f"| {name} | {cell(d['AUROC'], d['AUROC 95%'])} | {cell(d['AUPRC'], d['AUPRC 95%'])} |")
+    ph = r.get("posthoc")
+    if ph:
+        L.append("\n## Post hoc: where the confirmed problems are (not pre-registered)\n")
+        L.append(ph["note"] + ".\n")
+        L += ["| Group | Decided | Confirmed | Share % | Wilson 95% |", "|---|---|---|---|---|"]
+        for title in ("by whether the two labels agree", "by class"):
+            for name, e in ph[title].items():
+                L.append(f"| {name} | {e['decided']} | {e['confirmed']} | {pct(e['share'])} | "
+                         f"[{pct(e['wilson95'][0])}, {pct(e['wilson95'][1])}] |")
+        L.append(f"\nAnswers when the labels agree: {ph['answers when labels agree']}.")
+        L.append(f"Answers when the labels differ: {ph['answers when labels differ']}.")
+        L.append(f"AUROC of 'the two labels differ' alone: {ph[chr(65)+'UROC of '+chr(39)+'the two labels differ'+chr(39)+' alone']:.2f}.")
+        L.append(f"AUROC of the score among fields whose labels agree: "
+                 f"{ph['AUROC of the score among fields whose labels agree']:.2f}.")
+        if "fields whose labels differ and are flagged" in ph:
+            a, b = ph["fields whose labels differ and are flagged"]
+            L.append(f"Of the {b} fields whose two labels differ, {a} are at or above the threshold.")
+        L.append("When the two labels are identical, \"label error in set A\" and \"label error in set B\" mean the same "
+                 "thing (the shared label is wrong); \"both wrong\" is the matching answer. Both count as confirmed "
+                 "problems in T4, but no per-set error rate is reported.")
     if "consequences" in r:
         c = r["consequences"]
         L.append(f"\n## Consequences\n\nWithout the {c['fields removed']} flagged fields: T1 {pct(c['T1']['estimate'])} "
                  f"points [{pct(c['T1']['interval'][0])}, {pct(c['T1']['interval'][1])}]; T2 {c['T2 significant reversals']} "
-                 f"significant reversals; Kendall tau-b per source {c['rankings']}. Primary STYLES results unchanged.")
+                 f"significant reversals; Kendall tau-b per source "
+                 + ", ".join(f"{k} {v:.2f}" for k, v in c["rankings"].items()) + ". Primary STYLES results unchanged.")
     return "\n".join(L) + "\n"
 
 

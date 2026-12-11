@@ -132,6 +132,13 @@ class ValidationTest(unittest.TestCase):
         self.assertEqual(validation.weighted_auc([1, 1], [1, 0], [1, 1]), 0.5)
         self.assertAlmostEqual(validation.weighted_ap([3, 2, 1], [1, 0, 1], [1, 1, 1]), (1 + 2 / 3) / 2)
 
+    def test_split_by_is_unweighted_and_skips_unsure(self):
+        rows = [{"answer": "both wrong", "g": "a"}, {"answer": "labels fine, model answers wrong", "g": "a"},
+                {"answer": "unsure", "g": "a"}, {"answer": "label error in set A", "g": "b"}]
+        out = validation.split_by(rows, lambda r: r["g"])
+        self.assertEqual((out["a"]["decided"], out["a"]["confirmed"]), (2, 1))
+        self.assertEqual((out["b"]["decided"], out["b"]["confirmed"]), (1, 1))
+
     def test_threshold_and_t4(self):
         rows = []
         for q in (1, 2, 3, 4):

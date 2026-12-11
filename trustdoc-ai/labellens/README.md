@@ -85,8 +85,11 @@ All tabs at desktop and phone width, light and dark: `docs/screenshots/`. The ap
 ## Limits
 
 - It measures label sensitivity; it does **not** decide which label set is correct.
-- Anomaly flags are **candidates for human review**, not verified label errors. The calibrated threshold and its
-  precision exist only after a person has reviewed the sample (`scripts/lsens/anomaly_review.py` in the parent repo).
+- Anomaly flags are **candidates for human review**, not verified label errors. On the paper's receipts, one person
+  (the author) reviewed 200 fields: a threshold calibrated on one half had a precision of 78.4% [62.8, 88.6] on the
+  other half and flagged 36.0% of all fields. That is one reviewer and 100 fields per half; the signal is the models'
+  likelihood of each label, and model consensus alone was no better than chance. Load `lsens-anomaly-review.json` in
+  the Anomalies tab to see it (`scripts/lsens/anomaly_review.py` in the parent repo).
 - Contamination was tested only as pre-registered (B1: twins against non-matched receipts with difficulty strata);
   that test is weak, and a difference cannot separate contamination from a difference in sources.
 - The receipt results cover five small models, two in 4-bit, on 1,005 receipts; the twin matches were found by an
