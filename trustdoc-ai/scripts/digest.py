@@ -81,9 +81,9 @@ def main():
                    [("section", "2d Anomaly classes", 10),
                     ("section", "Teacher-forced scoring (S2, S3)", 6)])
     parts += study("lsens-analysis.md", "11. Contamination (B1), steering (D3), stronger model (B2)",
-                   [("section", "B1 Contamination (weak detector)", 3), ("rows", "B1 Contamination (weak detector)", r"^\| (qwen|intern|smol|llava)"),
+                   [("section", "B1 Contamination (weak detector)", 1), ("rows", "B1 Contamination (weak detector)", r"^\| (qwen|intern|smol|llava)"),
                     ("section", "D3 Steering the shop-name style", 2),
-                    ("rows", "D3 Steering the shop-name style", r"\| shortest \|"),
+                    ("rows", "D3 Steering the shop-name style", r"\| (standard|shortest|full) \|"),
                     ("section", "B2 Stronger model (secondary)", 6)])
     parts += study("labellens-benchmark.md", "12. LabelLens extract benchmark (GPU, one request at a time)",
                    [("section", "Results", 8)])

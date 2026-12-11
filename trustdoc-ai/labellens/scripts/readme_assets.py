@@ -108,10 +108,12 @@ def bench_md(bench):
             lines.append(f"| {v.get('label', '?')} | failed: {v.get('error', 'did not run')[:80]} | | | | |")
             continue
         em = v["exact_match"]
-        lines.append(f"| {v['label']}, run in {v.get('dtype', 'bfloat16')} | {v['p50_ms']:.0f} | {v['p95_ms']:.0f} | {v['receipts_per_minute']:.1f} | "
+        precision = {"float16": "FP16", "bfloat16": "BF16"}.get(v.get("dtype", "bfloat16"), v.get("dtype"))
+        lines.append(f"| {v['label'].replace(' (BF16)', '')} in {precision} | {v['p50_ms']:.0f} | {v['p95_ms']:.0f} | {v['receipts_per_minute']:.1f} | "
                      f"{v['peak_vram_mib']:.0f} | {100 * v['exact_match_all_fields']:.1f} ({100 * em['company']:.1f}, "
                      f"{100 * em['date']:.1f}, {100 * em['total']:.1f}) |")
-    lines.append(f"\n{bench['sample']} fixed receipts (seed {bench['seed']}), GPU: {bench.get('gpu') or 'not recorded'}. "
+    gpu = (bench.get("gpu") or "not recorded").split(" (UUID")[0].replace("GPU 0: ", "")
+    lines.append(f"\n{bench['sample']} fixed receipts (seed {bench['seed']}), GPU: {gpu}. "
                  "Peak memory includes the share vLLM reserves.")
     return "\n".join(lines)
 

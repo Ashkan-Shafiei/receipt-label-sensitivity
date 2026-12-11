@@ -37,7 +37,8 @@
 Five small open vision--language models were scored against both on 1\,005 selected copies (2\,396 fields), under criteria fixed in advance.
 \textbf{Results.} The label sets agree on the shop name in only 61.4\% to 82.2\% of cases, and 8.9 points of answers, 99\% interval [7.7, 10.2], flip between right and wrong with the choice of set; no model pair showed a significant reversal (T2), although on CORU two models tie under one set and not under the other.
 Reporting a [strict, lenient] interval per model separates 4 of 10 pairs robustly, and the ranking on the 2\,089 fields where both labels agree equals the ranking under either set.
-Model consensus flags 25 fields as candidate label errors; a person has not yet reviewed them. \todo{RESULT: calibrated precision (T4), steering (T3) and contamination (B1)}.
+Model consensus flags 25 fields as candidate label errors; a person has not yet reviewed them \todo{RESULT: calibrated precision (T4) after the author's review}.
+An instruction steers the shop-name style (T3 passed: matching the shorter label rises by 27.2 points [19.2, 35.0]), and the reused images are not easier than the others (no evidence of contamination: $-2.0$ points [$-4.8$, 0.9]).
 \textbf{Conclusion.} The label set moves scores but not, here, rankings; the contribution is an audit, a measurement and a reporting protocol, not a new method.
 \end{abstract}
 
@@ -207,7 +208,9 @@ On a calibration half of 100 fields, the threshold is the smallest score whose o
 Evidence requires a pooled 99\% lower bound above 2.0 points and a positive difference for at least four of five models.
 Twins and non-twins may come from different sources, so this is a weak detector.
 
-\textbf{B2.} One stronger open model (InternVL3.5-14B in 4-bit, or Qwen3-VL-8B in BF16 if the first does not fit) answers the 1\,005 twins as a secondary analysis.
+\textbf{B2} (one stronger model) was planned as optional and dropped: neither candidate fits on the GPU used.
+
+\textbf{Hardware.} STYLES and the log-probabilities of Qwen3-VL-2B, InternVL2.5-2B and SmolVLM2 were computed on an A100 slice in BF16; B1, D3 and the log-probabilities of Qwen3-VL-8B on an RTX 2080 Ti (11\,GB) in FP16, which has no BF16 units. Each model's log-probabilities come from one GPU. In B1 the twins were answered again on the same GPU as the non-twins. LLaVA-OV-7B did not fit in 11\,GB and is absent from B1, D3 and the log-probability signals. These changes were fixed in dated amendments before the affected requests ran.
 
 \subsection{Integrity}
 
@@ -326,15 +329,22 @@ SmolVLM2-2.2B & 57.5 [55.5, 59.5] & 64.3 [62.4, 66.2] & 6.8 & 66.0 \\
 
 With model consensus alone, the 2\,396 fields fall into 1\,747 clean, 176 style conflicts, 25 suspected label errors and 448 hard or ambiguous fields; 18 fields fire a plausibility rule.
 Removing the 25 suspected label errors (unvalidated, secondary) leaves T1 at 9.0 points [7.7, 10.3] and T2 at 0 reversals among 30 pairs.
-\todo{RESULT: S2 and S3 from the teacher-forced job; classes and score with all signals; human review: precision per quartile, T4, calibrated threshold, test-half precision and coverage, AUROC/AUPRC of the score and the baselines in Table~\ref{tab:baselines}; re-scored T1 and T2 without the flagged fields}.
+S2 and S3 come from teacher-forced scoring of four models; each passed the pre-set check that its own answers are the most likely tokens (argmax shares 1.000, 1.000, 0.974 and 1.000; bar 0.95).
+The classes depend only on the answers and are unchanged.
+\todo{RESULT: human review: precision per quartile, T4, calibrated threshold, test-half precision and coverage, AUROC/AUPRC of the score and the baselines in Table~\ref{tab:baselines}; re-scored T1 and T2 without the flagged fields}.
 
 \subsection{RQ5: Controllability}
 
-\todo{RESULT: T3 pooled and per model; match-short, accuracy under A and B, strict and lenient for the standard, shortest and full instructions}.
+T3 passed: on the 147 twins, asking for the shortest form instead of the full form raises the share of answers equal to the shorter label by 27.2 points, 99\% interval [19.2, 35.0], pooled over four models.
+Per model the effect is 48.3 [36.1, 60.5] for Qwen3-VL-2B, 40.8 [26.5, 54.4] for Qwen3-VL-8B and 14.3 [5.4, 23.1] for SmolVLM2, all passed, and 5.4 [$-2.7$, 13.6] for InternVL2.5-2B, not passed.
+Steering has a cost: the answers match the labels less often overall; Qwen3-VL-2B matches either label in 86.4\% of these twins with the standard instruction, 80.3\% with the shortest and 66.7\% with the full one.
+The labelling style of shop names is therefore partly a matter of instruction, which supports reporting the instruction with every score.
 
 \subsection{RQ6: Contamination}
 
-\todo{RESULT: B1 verdict; pooled standardised difference with 99\% interval; per-model raw and standardised differences; strata coverage}.
+The verdict is no evidence of contamination by this detector: twins minus non-twins, standardised over difficulty strata, is $-2.0$ points, 99\% interval [$-4.8$, 0.9], and 1 of 4 models is positive (53 of 54 strata hold both groups).
+If anything the reused images are harder: Qwen3-VL-2B scores 85.3\% on twins and 89.0\% on non-twins ($-3.7$ [$-7.1$, $-0.1$]).
+This null result is weak by design: the two groups may come from different sources, and a model that saw the images in training need not score higher on them.
 
 \subsection{Earlier Studies (Context)}
 
@@ -361,7 +371,7 @@ S5 Calibration & H1 / H2 & $+4.0$ [2.7, 5.4] / $+1.3$ [$-0.4$, 3.0] & Calibratio
 
 \subsection{Stronger Model (Secondary)}
 
-\todo{RESULT: B2 model, T1 and T2 with six models, rank stability}.
+Dropped before it ran (Section~\ref{sec:method}): neither candidate fits in 11\,GB.
 
 %% =====================================================================================
 \section{Discussion}
@@ -384,7 +394,8 @@ Whether \rb{}'s annotators saw the source labels is not stated, so the two label
 Disagreements mix labelling choices with annotation mistakes, and their kinds were sorted by rule.
 Anomaly flags are candidates until the author's review is done, and 100 reviewed fields per half give wide intervals.
 The results cover five small models, two in 4-bit, on 1\,005 receipts.
-The contamination test is weak: twins and non-twins may come from different sources even after stratification.
+The contamination test is weak: twins and non-twins may come from different sources even after stratification, and its null result does not show that the models never saw these images.
+LLaVA-OV-7B is missing from B1, D3 and the log-probability signals (it did not fit on the 11\,GB GPU), and the log-probabilities mix two GPUs and precisions across models (not within a model).
 For the earlier studies: calibration (S5) was tested on WildReceipt only, because fresh CORU receipts were used up; the 520 fresh receipts of S4 were used once; the inspected set of S3 and the development and CORD results of S1 are not independent evidence; and the rule cards and the label audit of S1 were checked by an AI only, never by a person.
 
 %% =====================================================================================

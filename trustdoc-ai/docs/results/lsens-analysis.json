@@ -1,8 +1,7 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "table warnings": [
-  "2 field(s) have an empty label in one set; no answer can match the empty label",
-  "no log-probability columns: the anomaly score uses model consensus only"
+  "2 field(s) have an empty label in one set; no answer can match the empty label"
  ],
  "part1": {
   "2a rank stability": {
@@ -3203,7 +3202,7 @@
  },
  "anomaly": {
   "fields": 2396,
-  "score mode": "consensus only",
+  "score mode": "consensus + confidence + label likelihood",
   "classes": {
    "wildreceipt": {
     "clean": 1143,
@@ -3440,38 +3439,289 @@
   }
  },
  "B1": {
-  "available": false,
-  "models finished": []
+  "available": true,
+  "verdict": "no evidence of contamination by this detector",
+  "pooled standardised difference": {
+   "estimate": -0.01978064932031088,
+   "interval": [
+    -0.04821031766482413,
+    0.009037368443363853
+   ]
+  },
+  "models with a positive difference": 1,
+  "models": [
+   "qwen3vl-2b",
+   "internvl25-2b",
+   "smolvlm2-2b",
+   "qwen3vl-8b"
+  ],
+  "models failed": [
+   "llava-ov-7b"
+  ],
+  "twin answers": "re-answered in the B1 job (amendment 2)",
+  "per model": {
+   "qwen3vl-2b": {
+    "standardised difference": -0.03678776576520007,
+    "interval99": [
+     -0.07105051862737044,
+     -0.0009346811747642656
+    ],
+    "raw difference": -0.03681789540012603,
+    "twin accuracy": 0.853182104599874,
+    "non-twin accuracy": 0.89
+   },
+   "internvl25-2b": {
+    "standardised difference": 0.004383335946924675,
+    "interval99": [
+     -0.03252597656856513,
+     0.041105915784894836
+    ],
+    "raw difference": 0.013066582650703595,
+    "twin accuracy": 0.847511027095148,
+    "non-twin accuracy": 0.8344444444444444
+   },
+   "smolvlm2-2b": {
+    "standardised difference": -0.039788284152916374,
+    "interval99": [
+     -0.08956373576323282,
+     0.00881175337899101
+    ],
+    "raw difference": -0.03658685150178542,
+    "twin accuracy": 0.5311909262759924,
+    "non-twin accuracy": 0.5677777777777778
+   },
+   "qwen3vl-8b": {
+    "standardised difference": -0.006929883310051749,
+    "interval99": [
+     -0.03767619034310636,
+     0.024627391930684524
+    ],
+    "raw difference": -0.0034215500945179445,
+    "twin accuracy": 0.8865784499054821,
+    "non-twin accuracy": 0.89
+   }
+  },
+  "strata": 54,
+  "strata with both groups": 53,
+  "twin share in dropped strata": 0.003780718336483932,
+  "groups": {
+   "twin": {
+    "documents": 529,
+    "median pixels": 750000.0,
+    "median text lines": 1.0
+   },
+   "non-twin": {
+    "documents": 600,
+    "median pixels": 714031.0,
+    "median text lines": 1.0
+   }
+  },
+  "unreadable non-twins skipped": 3
  },
  "D3": {
-  "available": false,
-  "models finished": [],
-  "twins": 147
+  "available": true,
+  "twins": 147,
+  "models": {
+   "qwen3vl-2b": {
+    "shortest": {
+     "short": 0.7142857142857143,
+     "A": 0.3333333333333333,
+     "B": 0.46938775510204084,
+     "strict": 0.0,
+     "lenient": 0.8027210884353742
+    },
+    "full": {
+     "short": 0.23129251700680273,
+     "A": 0.2789115646258503,
+     "B": 0.3877551020408163,
+     "strict": 0.0,
+     "lenient": 0.6666666666666666
+    },
+    "standard": {
+     "short": 0.5374149659863946,
+     "A": 0.3401360544217687,
+     "B": 0.5238095238095238,
+     "strict": 0.0,
+     "lenient": 0.8639455782312925
+    },
+    "T3": {
+     "difference": 0.48299319727891155,
+     "interval99": [
+      0.36054421768707484,
+      0.6054421768707483
+     ],
+     "passed": true
+    }
+   },
+   "internvl25-2b": {
+    "shortest": {
+     "short": 0.19727891156462585,
+     "A": 0.14285714285714285,
+     "B": 0.29931972789115646,
+     "strict": 0.0,
+     "lenient": 0.4421768707482993
+    },
+    "full": {
+     "short": 0.14285714285714285,
+     "A": 0.10884353741496598,
+     "B": 0.2653061224489796,
+     "strict": 0.0,
+     "lenient": 0.3741496598639456
+    },
+    "standard": {
+     "short": 0.43537414965986393,
+     "A": 0.2653061224489796,
+     "B": 0.4897959183673469,
+     "strict": 0.0,
+     "lenient": 0.7551020408163265
+    },
+    "T3": {
+     "difference": 0.05442176870748299,
+     "interval99": [
+      -0.027210884353741496,
+      0.1360544217687075
+     ],
+     "passed": false
+    }
+   },
+   "smolvlm2-2b": {
+    "shortest": {
+     "short": 0.35374149659863946,
+     "A": 0.14285714285714285,
+     "B": 0.2653061224489796,
+     "strict": 0.0,
+     "lenient": 0.40816326530612246
+    },
+    "full": {
+     "short": 0.2108843537414966,
+     "A": 0.10204081632653061,
+     "B": 0.19047619047619047,
+     "strict": 0.0,
+     "lenient": 0.2925170068027211
+    },
+    "standard": {
+     "short": 0.46258503401360546,
+     "A": 0.2653061224489796,
+     "B": 0.3469387755102041,
+     "strict": 0.0,
+     "lenient": 0.6122448979591837
+    },
+    "T3": {
+     "difference": 0.14285714285714285,
+     "interval99": [
+      0.05442176870748299,
+      0.23129251700680273
+     ],
+     "passed": true
+    }
+   },
+   "qwen3vl-8b": {
+    "shortest": {
+     "short": 0.7142857142857143,
+     "A": 0.2925170068027211,
+     "B": 0.47619047619047616,
+     "strict": 0.0,
+     "lenient": 0.7687074829931972
+    },
+    "full": {
+     "short": 0.30612244897959184,
+     "A": 0.2925170068027211,
+     "B": 0.4897959183673469,
+     "strict": 0.0,
+     "lenient": 0.782312925170068
+    },
+    "standard": {
+     "short": 0.5510204081632653,
+     "A": 0.2585034013605442,
+     "B": 0.6190476190476191,
+     "strict": 0.0,
+     "lenient": 0.8775510204081632
+    },
+    "T3": {
+     "difference": 0.40816326530612246,
+     "interval99": [
+      0.2653061224489796,
+      0.54421768707483
+     ],
+     "passed": true
+    }
+   }
+  },
+  "models failed": [
+   "llava-ov-7b"
+  ],
+  "standard baseline": "stored STYLES answers (A100, BF16)",
+  "T3 pooled": {
+   "difference": 0.272108843537415,
+   "interval99": [
+    0.1921768707482993,
+    0.35034013605442177
+   ],
+   "passed": true
+  }
  },
  "B2": {
   "available": false,
+  "dropped": "2026-12-11, amendment 2: optional, and neither candidate fits in 11 GB",
   "failed candidates": []
  },
  "teacher-forced": {
   "qwen3vl-2b": {
-   "documents scored": 0,
-   "complete": false,
-   "argmax check": null
+   "documents scored": 1005,
+   "complete": true,
+   "argmax check": {
+    "argmax share": 1.0,
+    "passed": true,
+    "per document": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
   },
   "internvl25-2b": {
-   "documents scored": 0,
-   "complete": false,
-   "argmax check": null
+   "documents scored": 1005,
+   "complete": true,
+   "argmax check": {
+    "argmax share": 1.0,
+    "passed": true,
+    "per document": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
   },
   "smolvlm2-2b": {
-   "documents scored": 0,
-   "complete": false,
-   "argmax check": null
+   "documents scored": 1005,
+   "complete": true,
+   "argmax check": {
+    "argmax share": 0.9737192291390642,
+    "passed": true,
+    "per document": [
+     0.9655172413793104,
+     0.9767441860465116,
+     0.99609375,
+     0.9565217391304348
+    ]
+   }
   },
   "qwen3vl-8b": {
-   "documents scored": 0,
-   "complete": false,
-   "argmax check": null
+   "documents scored": 1005,
+   "complete": true,
+   "argmax check": {
+    "argmax share": 1.0,
+    "dtype": "torch.float16",
+    "passed": true,
+    "per document": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
   },
   "llava-ov-7b": {
    "documents scored": 0,

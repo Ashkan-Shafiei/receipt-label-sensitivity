@@ -1,0 +1,42 @@
+{
+ "sample": 100,
+ "seed": 20261210,
+ "warmup": 3,
+ "gpu": "GPU 0: NVIDIA GeForce RTX 2080 Ti (UUID: GPU-5bcbc0f7-f1ed-b7f0-5ebb-52173b6a354b)",
+ "models": {
+  "2b": {
+   "label": "Qwen3-VL-2B (BF16)",
+   "repo": "Qwen/Qwen3-VL-2B-Instruct",
+   "dtype": "float16",
+   "load_seconds": 40.9792235950008,
+   "p50_ms": 2054.913464933634,
+   "p95_ms": 3090.4740689788014,
+   "receipts_per_minute": 24.59949043730704,
+   "exact_match": {
+    "company": 0.73,
+    "date": 0.88,
+    "total": 0.93
+   },
+   "exact_match_all_fields": 0.8466666666666667,
+   "peak_vram_mib": 10067.875,
+   "note": "peak GPU memory includes the share vLLM reserves (gpu_memory_utilization 0.9)"
+  },
+  "8b": {
+   "label": "Qwen3-VL-8B (4-bit)",
+   "repo": "unsloth/Qwen3-VL-8B-Instruct-bnb-4bit",
+   "dtype": "float16",
+   "load_seconds": 53.4770709881559,
+   "p50_ms": 6037.4643134418875,
+   "p95_ms": 8278.649018937722,
+   "receipts_per_minute": 9.440940016331274,
+   "exact_match": {
+    "company": 0.75,
+    "date": 0.92,
+    "total": 0.89
+   },
+   "exact_match_all_fields": 0.8533333333333334,
+   "peak_vram_mib": 9849.875,
+   "note": "peak GPU memory includes the share vLLM reserves (gpu_memory_utilization 0.9)"
+  }
+ }
+}

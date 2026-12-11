@@ -25,7 +25,14 @@ Answers that flip between right and wrong with the label set: **8.9 points**, 99
 
 ### Extract benchmark
 
-Extract benchmark: not run yet.
+| Model | p50 ms | p95 ms | Receipts/min | Peak GPU memory MiB | Exact match % (company, date, total) |
+|---|---|---|---|---|---|
+| Qwen3-VL-2B in FP16 | 2055 | 3090 | 24.6 | 10068 | 84.7 (73.0, 88.0, 93.0) |
+| Qwen3-VL-8B (4-bit) in FP16 | 6037 | 8279 | 9.4 | 9850 | 85.3 (75.0, 92.0, 89.0) |
+
+100 fixed receipts (seed 20261210), GPU: NVIDIA GeForce RTX 2080 Ti. Peak memory includes the share vLLM reserves.
+
+![Extract latency](docs/benchmark-chart.png)
 <!-- results:end -->
 
 Strict = right under both label sets; lenient = right under either; the width of [strict, lenient] is the share of
