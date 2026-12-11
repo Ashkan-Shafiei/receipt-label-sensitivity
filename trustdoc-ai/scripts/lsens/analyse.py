@@ -493,7 +493,9 @@ def markdown(r):
         L.append(f"Not available yet (models finished: {', '.join(d['models finished']) or 'none'}; {d['twins']} twins).")
     else:
         t3 = d["T3 pooled"]
-        L += [f"**T3 (pooled over five models): {'passed' if t3['passed'] else 'not passed'}.** match-short under "
+        L += [f"**T3 (pooled over {len(d['models'])} models; skipped as not fitting: "
+              f"{', '.join(d.get('models failed') or []) or 'none'}): {'passed' if t3['passed'] else 'not passed'}.** "
+              "match-short under "
               f"'shortest' minus under 'full': {pct(t3['difference'])} points, 99% {iv(t3['interval99'])}, "
               f"{d['twins']} twins.\n",
               "| Model | Prompt | Match-short % | Under A % | Under B % | Strict % | Lenient % | T3 |", "|---|---|---|---|---|---|---|---|"]

@@ -26,6 +26,7 @@ done
 .venv/bin/python scripts/lsens/export_table.py
 # 2. All LSENS analyses (B1, D3, B2, S2/S3 status) and the digest.
 .venv-ll/bin/python scripts/lsens/analyse.py
+.venv-ll/bin/python scripts/lsens/benchmark_report.py
 .venv/bin/python scripts/digest.py
 # 3. The anomaly review kit is drawn once, after the teacher-forced job ended (protocol-anomaly.md: quartiles of the
 #    combined score). If S2/S3 are missing the kit uses consensus only and says so in its key.

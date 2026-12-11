@@ -85,6 +85,8 @@ def main():
                     ("section", "D3 Steering the shop-name style", 2),
                     ("rows", "D3 Steering the shop-name style", r"\| shortest \|"),
                     ("section", "B2 Stronger model (secondary)", 6)])
+    parts += study("labellens-benchmark.md", "12. LabelLens extract benchmark (GPU, one request at a time)",
+                   [("section", "Results", 8)])
     (RESULTS / "DIGEST.md").write_text("\n".join(parts).rstrip() + "\n")
     print(f"written {RESULTS / 'DIGEST.md'} ({len(parts)} lines)")
 
