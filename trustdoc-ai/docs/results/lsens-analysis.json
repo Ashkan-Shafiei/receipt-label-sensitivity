@@ -3678,7 +3678,8 @@
      1.0,
      1.0
     ]
-   }
+   },
+   "failed": null
   },
   "internvl25-2b": {
    "documents scored": 1005,
@@ -3692,7 +3693,8 @@
      1.0,
      1.0
     ]
-   }
+   },
+   "failed": null
   },
   "smolvlm2-2b": {
    "documents scored": 1005,
@@ -3706,7 +3708,8 @@
      0.99609375,
      0.9565217391304348
     ]
-   }
+   },
+   "failed": null
   },
   "qwen3vl-8b": {
    "documents scored": 1005,
@@ -3721,12 +3724,14 @@
      1.0,
      1.0
     ]
-   }
+   },
+   "failed": null
   },
   "llava-ov-7b": {
    "documents scored": 0,
    "complete": false,
-   "argmax check": null
+   "argmax check": null,
+   "failed": "OutOfMemoryError('CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 10.57 GiB of which 60."
   }
  }
 }

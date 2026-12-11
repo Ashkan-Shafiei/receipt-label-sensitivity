@@ -160,7 +160,7 @@ IsolationForest baseline: the top 5% of fields by label-string outlier score are
 - internvl25-2b: 1005 of 1005 documents scored; argmax check 1.000 passed
 - smolvlm2-2b: 1005 of 1005 documents scored; argmax check 0.974 passed
 - qwen3vl-8b: 1005 of 1005 documents scored; argmax check 1.000 passed
-- llava-ov-7b: 0 of 1005 documents scored; argmax check not run yet
+- llava-ov-7b: did not fit on the GPU (out of memory); skipped, no log-probabilities
 
 ## 11. Contamination (B1), steering (D3), stronger model (B2)
 

@@ -377,8 +377,10 @@ def tf_status():
     for m in MODELS:
         check = root / f"{m}.check.json"
         done = len(jsonl(root / f"{m}.jsonl")) if (root / f"{m}.jsonl").is_file() else 0
+        failed = root / "failed" / f"{m}.json"
         out[m] = {"documents scored": done, "complete": done >= 1005,
-                  "argmax check": json.loads(check.read_text()) if check.is_file() else None}
+                  "argmax check": json.loads(check.read_text()) if check.is_file() else None,
+                  "failed": json.loads(failed.read_text()).get("error", "")[:120] if failed.is_file() else None}
     return out
 
 
@@ -522,6 +524,10 @@ def markdown(r):
     L.append("\n## Teacher-forced scoring (S2, S3)\n")
     for m, s in r["teacher-forced"].items():
         chk = s["argmax check"]
+        if s.get("failed") and not s["documents scored"]:
+            reason = "out of memory" if "OutOfMemory" in s["failed"] else "failed"
+            L.append(f"- {m}: did not fit on the GPU ({reason}); skipped, no log-probabilities")
+            continue
         L.append(f"- {m}: {s['documents scored']} of 1005 documents scored"
                  f"{'' if s['complete'] or not s['documents scored'] else ' (incomplete: not used)'}; argmax check "
                  f"{'not run yet' if chk is None else ('%.3f' % chk['argmax share']) + (' passed' if chk['passed'] else ' FAILED')}")
