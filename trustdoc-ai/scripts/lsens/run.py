@@ -46,8 +46,18 @@ def smoke_then_run(spec, tasks, root, settings, deadline, turn=None):
         write_json(failed, {"error": repr(error), "at": now()})
         print(f"{spec['name']}: smoke test failed: {error!r}", flush=True)
         return "failed"
-    finished = runner.run(model, tasks, root / "raw" / f"{spec['name']}.jsonl", settings["max_pixels"],
-                          deadline=deadline)
+    raw = root / "raw" / f"{spec['name']}.jsonl"
+    try:
+        finished = runner.run(model, tasks, raw, settings["max_pixels"], deadline=deadline)
+    except model.torch.cuda.OutOfMemoryError as error:
+        # Amendment 3: a model with a request that does not fit even alone is recorded and skipped; its partial file is
+        # moved aside so no model contributes a partial set of answers.
+        write_json(failed, {"error": repr(error)[:300], "at": now(), "during": "answering"})
+        if raw.is_file():
+            raw.rename(raw.with_name(f"{spec['name']}.partial-oom.jsonl"))
+        print(f"{spec['name']}: a request does not fit in memory even alone; skipped", flush=True)
+        free(model)
+        return "failed"
     free(model)
     return "done" if finished else "time"
 

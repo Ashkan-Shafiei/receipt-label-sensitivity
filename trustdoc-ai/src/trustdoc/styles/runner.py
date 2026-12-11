@@ -84,6 +84,22 @@ class Model:
                 for t, n in zip(texts_out, produced)]
 
 
+def answer_batch(model, images, texts):
+    """Answer a batch. A batch that runs out of GPU memory (a receipt that splits into many image tiles) is retried one
+    request at a time with the same settings; those rows carry ``batch_fallback: true``. A single request that still
+    does not fit raises, and the caller records the model as not fitting (protocol-lsens.md, amendment 3)."""
+    try:
+        return model.answer(images, texts)
+    except model.torch.cuda.OutOfMemoryError:
+        pass                                   # leave the except block so the failed batch's memory can be freed
+    model.torch.cuda.empty_cache()
+    results = []
+    for image, text in zip(images, texts):
+        results.append({**model.answer([image], [text])[0], "batch_fallback": True})
+        model.torch.cuda.empty_cache()
+    return results
+
+
 def run(model, tasks, out, max_pixels, *, deadline=None):
     """``tasks``: dicts with id, image, schema and card (None = standard). Resumable. False if time ran out."""
     finished = done(out)
@@ -99,7 +115,8 @@ def run(model, tasks, out, max_pixels, *, deadline=None):
             batch = pending[start:start + size]
             images = [capped(load_image(t["image"]), max_pixels) for t in batch]
             began = time.monotonic()
-            results = model.answer(images, [user_turn(t["schema"], t["card"]) for t in batch])
+            texts = [user_turn(t["schema"], t["card"]) for t in batch]
+            results = answer_batch(model, images, texts)
             seconds = (time.monotonic() - began) / len(batch)
             for task, result in zip(batch, results, strict=True):
                 sink.write(json.dumps({"id": task["id"], "seconds": round(seconds, 4), **result}, ensure_ascii=False)

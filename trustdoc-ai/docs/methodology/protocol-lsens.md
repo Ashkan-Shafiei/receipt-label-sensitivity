@@ -136,3 +136,18 @@ of the non-twin sample were relative to the project folder while the job runs fr
   4-bit needs about 9 GB of weights before activations; Qwen3-VL-8B in BF16 about 17.5 GB).
 - **Extract benchmark** runs on the RTX in FP16 and reports that precision next to each number.
 - The plan's cap (under 11 h of new GPU time) and the project cap (72 h) are unchanged.
+
+## Amendment 3 (2026-12-11, after the first D3 job failed and before D3 was rerun; no D3 answer has been analysed)
+
+The first D3 job (103619) stopped after 3 min 40 s: InternVL2.5-2B ran out of GPU memory on a batch of 8 (one receipt
+splits into many image tiles, and attention on a 11 GB card without flash kernels grows with the square of the tile
+count). Qwen3-VL-2B had answered all 294 requests and InternVL2.5-2B 136. Changes, for D3 and for any later job:
+
+- A batch that runs out of memory is retried one request at a time with identical settings (greedy decoding, same
+  request text and image size). Rows answered this way carry `batch_fallback: true`. Batch size changes only the padding
+  of the input, not the request.
+- A request that does not fit even alone marks the model as not fitting: it is recorded in `failed/`, its partial file
+  is set aside (`*.partial-oom.jsonl`), and the analysis uses the models with complete answers, as in amendment 2.
+- The 136 InternVL2.5-2B answers already written are kept (same settings); the rerun resumes after them.
+- B1 and the teacher-forced job were not affected (no batch ran out of memory there; LLaVA-OV did not fit at all and was
+  skipped in both, as amendment 2 provides).
