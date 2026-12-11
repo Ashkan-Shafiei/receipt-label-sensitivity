@@ -132,48 +132,75 @@ def stage_tf(project, settings, deadline):
             write_json(root / "failed" / f"{spec['name']}.json", {"error": repr(error), "at": now()})
             print(f"{spec['name']}: failed to load: {error!r}", flush=True)
             continue
-        check = root / f"{spec['name']}.check.json"
-        if not check.is_file():
-            shares = []
-            for t in twins[:settings["smoke_documents"]]:
-                output = raw[f"{t['rb_id']}|standard"]
-                state = scorer.prefix(runner.capped(load_image(t["image"]), settings["max_pixels"]),
-                                      runner.user_turn(t["shared"], None))
-                shares.append(scorer.argmax_share(state, output["raw"]))
-            valid = [s for s in shares if s is not None]
-            share = sum(valid) / len(valid) if valid else None
-            write_json(check, {"argmax share": share, "per document": shares,
-                               "passed": share is not None and share >= settings["tf_argmax_check"]})
-            print(f"{spec['name']}: argmax check {share}", flush=True)
-        with out.open("a", encoding="utf-8") as sink:
-            for number, t in enumerate(pending):
-                if deadline and time.monotonic() > deadline:
-                    print(f"time budget reached in {spec['name']} after {number}/{len(pending)}", flush=True)
-                    return 5
-                began = time.monotonic()
-                output = raw.get(f"{t['rb_id']}|standard")
-                _, values = value_of(output, t["shared"]) if output else (None, {f: None for f in t["shared"]})
-                state = scorer.prefix(runner.capped(load_image(t["image"]), settings["max_pixels"]),
-                                      runner.user_turn(t["shared"], None))
-                fields = {}
-                for f in t["shared"]:
-                    candidates = {"answer": values[f], "A": t["source_fields"][f], "B": t["rb_fields"][f]}
-                    scored = {}
-                    for role, value in candidates.items():
-                        if value is None:
-                            continue
-                        if value not in scored:
-                            scored[value] = scorer.candidate(state, f, value) | {"roles": []}
-                        scored[value]["roles"].append(role)
-                    fields[f] = [{"value": v, **s} for v, s in scored.items()]
-                del state
-                sink.write(json.dumps({"id": t["rb_id"], "model": spec["name"], "fields": fields,
-                                       "seconds": round(time.monotonic() - began, 3)}, ensure_ascii=False) + "\n")
-                sink.flush()
-                if number % 100 == 0:
-                    print(f"  {spec['name']}: {number + 1}/{len(pending)}", flush=True)
+        import torch
+
+        try:
+            run_check(scorer, spec, twins, raw, root, settings)
+            status = score_documents(scorer, spec, pending, raw, out, settings, deadline)
+        except torch.cuda.OutOfMemoryError as error:
+            # Amendment 3 (protocol-anomaly.md): a model that does not fit is recorded and skipped; a partial file is
+            # moved aside so no model mixes scored and unscored documents.
+            write_json(root / "failed" / f"{spec['name']}.json", {"error": repr(error)[:300], "at": now()})
+            if out.is_file():
+                out.rename(out.with_name(f"{spec['name']}.partial-oom.jsonl"))
+            print(f"{spec['name']}: out of memory; skipped", flush=True)
+            status = 0
         free(model)
+        if status:
+            return status
     return 0
+
+
+def run_check(scorer, spec, twins, raw, root, settings):
+    """Argmax check on the smoke documents (protocol-anomaly.md), once per model and hardware."""
+    check = root / f"{spec['name']}.check.json"
+    if check.is_file():
+        return
+    shares = []
+    for t in twins[:settings["smoke_documents"]]:
+        output = raw[f"{t['rb_id']}|standard"]
+        state = scorer.prefix(runner.capped(load_image(t["image"]), settings["max_pixels"]),
+                              runner.user_turn(t["shared"], None))
+        shares.append(scorer.argmax_share(state, output["raw"]))
+    valid = [x for x in shares if x is not None]
+    share = sum(valid) / len(valid) if valid else None
+    write_json(check, {"argmax share": share, "per document": shares, "dtype": str(getattr(scorer, "dtype", "")),
+                       "passed": share is not None and share >= settings["tf_argmax_check"]})
+    print(f"{spec['name']}: argmax check {share}", flush=True)
+
+
+def score_documents(scorer, spec, pending, raw, out, settings, deadline):
+    """Teacher-forced scores of one model, one JSON line per document. Returns 5 if the time budget ran out."""
+    with out.open("a", encoding="utf-8") as sink:
+        for number, t in enumerate(pending):
+            if deadline and time.monotonic() > deadline:
+                print(f"time budget reached in {spec['name']} after {number}/{len(pending)}", flush=True)
+                return 5
+            began = time.monotonic()
+            output = raw.get(f"{t['rb_id']}|standard")
+            _, values = value_of(output, t["shared"]) if output else (None, {f: None for f in t["shared"]})
+            state = scorer.prefix(runner.capped(load_image(t["image"]), settings["max_pixels"]),
+                                  runner.user_turn(t["shared"], None))
+            fields = {}
+            for f in t["shared"]:
+                candidates = {"answer": values[f], "A": t["source_fields"][f], "B": t["rb_fields"][f]}
+                scored = {}
+                for role, value in candidates.items():
+                    if value is None:
+                        continue
+                    if value not in scored:
+                        scored[value] = scorer.candidate(state, f, value) | {"roles": []}
+                    scored[value]["roles"].append(role)
+                fields[f] = [{"value": v, **s} for v, s in scored.items()]
+            del state
+            sink.write(json.dumps({"id": t["rb_id"], "model": spec["name"], "fields": fields,
+                                   "seconds": round(time.monotonic() - began, 3)}, ensure_ascii=False) + "\n")
+            sink.flush()
+            if number % 100 == 0:
+                print(f"  {spec['name']}: {number + 1}/{len(pending)}", flush=True)
+    return 0
+
+
 
 
 def main():

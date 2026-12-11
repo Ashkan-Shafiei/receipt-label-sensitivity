@@ -107,3 +107,19 @@ No flag is called an error until the author has reviewed it. AI checks are never
 alternatives (other seller names, normalised total), the same set the scoring uses. Checked on the 2,396 fields: using
 the main labels only changes the class of 0 fields (suspected label errors 25 either way), so no reported number
 depends on this reading.
+
+## Amendment 3 (2026-12-11, before any score was computed on the RTX): teacher-forced scoring moves to the RTX
+
+On the user's instruction the teacher-forced job (td-l-tf, 103361) was stopped on the A100 after 43 minutes. Kept:
+Qwen3-VL-2B, InternVL2.5-2B and SmolVLM2, each scored completely on the A100 in BF16 (argmax checks 1.00, 1.00,
+0.97; bar 0.95). Qwen3-VL-8B was partly scored (353 of 1,005 documents); those rows are set aside
+(`runs/lsens/tf/a100-partial/`) and not used. Qwen3-VL-8B and LLaVA-OV-7B are scored completely on one RTX 2080 Ti
+in FP16 (no BF16 units), each with its own argmax check on that hardware.
+
+- **One GPU per model.** Every model's log-probabilities come from one GPU and one precision; no model mixes the two.
+  Across models, three come from the A100 (BF16) and two from the RTX (FP16). S2 and S3 average over models, so this
+  mix is reported as a limitation; the argmax check (unchanged bar) guards each model.
+- **A model that does not fit** (out of memory on 11 GB, for example LLaVA-OV-7B) is recorded in `failed/` and
+  skipped; its partial scores are set aside, and S2 and S3 use the models with complete scores, as the protocol
+  already provides for a model that fails its check.
+- Nothing else changes: candidates, scoring rule, combined score, classes, human validation and T4.
