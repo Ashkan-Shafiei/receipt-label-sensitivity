@@ -118,7 +118,10 @@ class Engines:
             # far larger image and video budget, which does not fit an 8B model on an 11 GB card.
             self.llms[key] = LLM(model=spec["repo"], revision=spec["revision"], gpu_memory_utilization=self.share,
                                  max_model_len=4096, limit_mm_per_prompt={"image": 1, "video": 0},
-                                 mm_processor_kwargs={"max_pixels": MAX_PIXELS}, max_num_seqs=1,
+                                 # Qwen3-VL's processor reads its pixel cap from size["longest_edge"] (vLLM sizes the
+                                 # worst-case image from it: default 16.7 MP, i.e. 16,384 vision tokens).
+                                 mm_processor_kwargs={"size": {"longest_edge": MAX_PIXELS, "shortest_edge": 65536}},
+                                 max_num_seqs=1, max_num_batched_tokens=4096,
                                  enforce_eager=True, dtype=dtype(), **spec["kwargs"])
         return self.llms[key]
 
