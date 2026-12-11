@@ -22,7 +22,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 from labellens.core.normalise import canon  # noqa: E402
-from service.server import MODELS, Engines, vram_mib  # noqa: E402
+from service.server import MODELS, Engines, dtype, vram_mib  # noqa: E402
 
 SEED, SIZE, WARMUP = 20261210, 100, 3
 
@@ -77,7 +77,7 @@ def main():
         engines = Engines([key], 0.85)
         monitor = PeakMemory()
         monitor.start()
-        entry = {"label": MODELS[key]["label"], "repo": MODELS[key]["repo"]}
+        entry = {"label": MODELS[key]["label"], "repo": MODELS[key]["repo"], "dtype": dtype()}
         try:
             began = time.perf_counter()
             engines.get(key)

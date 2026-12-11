@@ -190,10 +190,18 @@ def terciles(values):
 def b1(raw_root=None):
     raw_root = Path(raw_root or PROJECT / "runs/lsens/b1/raw")
     nontwins = jsonl(PROJECT / "runs/lsens/data/nontwins.jsonl")
+    from trustdoc.lsens import config as lsens_config
+
+    rerun = bool(lsens_config().get("b1_rerun_twins"))
+    expected = len(nontwins) + (529 if rerun else 0)
     present = [m for m in MODELS if (raw_root / f"{m}.jsonl").is_file()
-               and len(jsonl(raw_root / f"{m}.jsonl")) >= len(nontwins)]
-    if len(present) < len(MODELS):
-        return {"available": False, "models finished": present}
+               and len(jsonl(raw_root / f"{m}.jsonl")) >= expected]
+    failed_dir = raw_root.parent / "failed"
+    failed = sorted(p.stem for p in failed_dir.glob("*.json")) if failed_dir.is_dir() else []
+    # Amendment 2: a model that failed its smoke test (e.g. out of memory on 11 GB) is skipped; B1 needs at least 4.
+    if len(present) + len(failed) < len(MODELS) or len(present) < 4:
+        return {"available": False, "models finished": present, "models failed": failed}
+    models = present
     twins = [t for t in jsonl(PROJECT / "runs/styles/data/twins.jsonl") if t["shared"] == ["company", "date", "total"]]
     docs = [("twin", t) for t in twins] + [("non-twin", n) for n in nontwins]
     pixels = original_pixels([d["rb_id"] for _, d in docs])
@@ -201,35 +209,36 @@ def b1(raw_root=None):
     fields = ("company", "date", "total")
     rows = []  # (group, doc, field, model, right, proxies)
     answers = {}
-    for m in MODELS:
-        answers[("twin", m)] = parsed_answers(PROJECT / "runs/styles/raw" / f"{m}.jsonl", lambda d: list(fields))
+    twin_source = raw_root if rerun else PROJECT / "runs/styles/raw"
+    for m in models:
+        answers[("twin", m)] = parsed_answers(twin_source / f"{m}.jsonl", lambda d: list(fields))
         answers[("non-twin", m)] = parsed_answers(raw_root / f"{m}.jsonl", lambda d: list(fields))
     for group, d in docs:
         for f in fields:
             labels = [d["rb_fields"][f]] + ([] if f == "date" else list(d["rb_alternatives"].get(f, [])))
             normal = {canon(f, x) for x in labels} - {None}
             length = len(canon(f, d["rb_fields"][f]) or "")
-            for m in MODELS:
+            for m in models:
                 value = answers[(group, m)].get((d["rb_id"], "standard"), {}).get(f)
                 right = float(canon(f, value) is not None and canon(f, value) in normal)
                 rows.append((group, d["rb_id"], f, m, right, pixels[d["rb_id"]], lines[d["rb_id"]], length))
     px_t = terciles([pixels[d["rb_id"]] for _, d in docs])
     ln_t = terciles([lines[d["rb_id"]] for _, d in docs])
-    len_t = {f: terciles([r[7] for r in rows if r[2] == f and r[3] == MODELS[0]]) for f in fields}
+    len_t = {f: terciles([r[7] for r in rows if r[2] == f and r[3] == models[0]]) for f in fields}
     strata = sorted({(r[2], px_t(r[5]), ln_t(r[6]), len_t[r[2]](r[7])) for r in rows})
     s_index = {s: k for k, s in enumerate(strata)}
     matrices = {}
     for group in ("twin", "non-twin"):
         ids = sorted({r[1] for r in rows if r[0] == group})
         d_index = {d: k for k, d in enumerate(ids)}
-        n = np.zeros((len(ids), len(strata), len(MODELS)))
+        n = np.zeros((len(ids), len(strata), len(models)))
         s = np.zeros_like(n)
         for r in rows:
             if r[0] != group:
                 continue
             k = s_index[(r[2], px_t(r[5]), ln_t(r[6]), len_t[r[2]](r[7]))]
-            n[d_index[r[1]], k, MODELS.index(r[3])] += 1
-            s[d_index[r[1]], k, MODELS.index(r[3])] += r[4]
+            n[d_index[r[1]], k, models.index(r[3])] += 1
+            s[d_index[r[1]], k, models.index(r[3])] += r[4]
         matrices[group] = (n, s)
     (nt, st), (nn, sn) = matrices["twin"], matrices["non-twin"]
     both = (nt.sum(axis=(0, 2)) > 0) & (nn.sum(axis=(0, 2)) > 0)
@@ -267,13 +276,14 @@ def b1(raw_root=None):
                    "median text lines": float(np.median([lines[d["rb_id"]] for gg, d in docs if gg == g]))}
                for g in ("twin", "non-twin")}
     return {"available": True, "verdict": verdict, "pooled standardised difference": pooled,
-            "models with a positive difference": positive,
+            "models with a positive difference": positive, "models": models, "models failed": failed,
+            "twin answers": "re-answered in the B1 job (amendment 2)" if rerun else "stored STYLES answers",
             "per model": {m: {"standardised difference": float(point[k]),
                               "interval99": scoring.interval(boots[:, k], 0.99),
                               "raw difference": float(raw_diff[k]),
                               "twin accuracy": float(st[:, :, k].sum() / nt[:, :, k].sum()),
                               "non-twin accuracy": float(sn[:, :, k].sum() / nn[:, :, k].sum())}
-                          for k, m in enumerate(MODELS)},
+                          for k, m in enumerate(models)},
             "strata": len(strata), "strata with both groups": int(both.sum()),
             "twin share in dropped strata": dropped_share, "groups": proxies,
             "unreadable non-twins skipped": len(json.loads(
@@ -288,12 +298,17 @@ def d3(root=None):
     root = Path(root or PROJECT / "runs/lsens/d3/raw")
     twins = d3_twins(selected_twins(PROJECT))
     present = [m for m in MODELS if (root / f"{m}.jsonl").is_file() and len(jsonl(root / f"{m}.jsonl")) >= 2 * len(twins)]
-    if len(present) < len(MODELS):
-        return {"available": False, "models finished": present, "twins": len(twins)}
+    failed_dir = root.parent / "failed"
+    failed = sorted(p.stem for p in failed_dir.glob("*.json")) if failed_dir.is_dir() else []
+    # Amendment 2: models that failed their smoke test are skipped; pooled T3 is over the models that ran.
+    if not present or len(present) + len(failed) < len(MODELS):
+        return {"available": False, "models finished": present, "models failed": failed, "twins": len(twins)}
+    models = present
     ids = [t["rb_id"] for t in twins]
-    out = {"available": True, "twins": len(twins), "models": {}}
+    out = {"available": True, "twins": len(twins), "models": {}, "models failed": failed,
+           "standard baseline": "stored STYLES answers (A100, BF16)"}
     per_doc = {}
-    for m in MODELS:
+    for m in models:
         got = parsed_answers(root / f"{m}.jsonl", lambda d: ["company"])
         standard = parsed_answers(PROJECT / "runs/styles/raw" / f"{m}.jsonl",
                                   lambda d: next(t["shared"] for t in twins if t["rb_id"] == d) if d in ids else [])
@@ -316,7 +331,7 @@ def d3(root=None):
         lower = scoring.interval(diff[draws].mean(axis=1), 0.99)
         entry["T3"] = {"difference": float(diff.mean()), "interval99": lower, "passed": lower[0] > 0.02}
         out["models"][m] = entry
-    pooled = np.mean([per_doc[(m, "shortest")] - per_doc[(m, "full")] for m in MODELS], axis=0)
+    pooled = np.mean([per_doc[(m, "shortest")] - per_doc[(m, "full")] for m in models], axis=0)
     draws = scoring.draws_for(len(pooled), DRAWS, SEED)
     iv = scoring.interval(pooled[draws].mean(axis=1), 0.99)
     out["T3 pooled"] = {"difference": float(pooled.mean()), "interval99": iv, "passed": iv[0] > 0.02}
@@ -326,6 +341,10 @@ def d3(root=None):
 # ---------------------------------------------------------------- B2 and teacher-forced status
 
 def b2(t, root=None):
+    from trustdoc.lsens import config as lsens_config
+
+    if root is None and lsens_config().get("b2_dropped"):
+        return {"available": False, "dropped": lsens_config()["b2_dropped"], "failed candidates": []}
     root = Path(root or PROJECT / "runs/lsens/b2")
     chosen = root / "chosen.json"
     if not chosen.is_file():
@@ -459,7 +478,7 @@ def markdown(r):
     else:
         L += [f"**Verdict: {b['verdict']}.** Pooled standardised difference (twins minus non-twins, ReceiptBench labels): "
               f"{pct(b['pooled standardised difference']['estimate'])} points, 99% "
-              f"{iv(b['pooled standardised difference']['interval'])}; {b['models with a positive difference']} of 5 "
+              f"{iv(b['pooled standardised difference']['interval'])}; {b['models with a positive difference']} of {len(b['per model'])} "
               f"models positive. Strata: {b['strata with both groups']} of {b['strata']} hold both groups; "
               f"{pct(b['twin share in dropped strata'])}% of twin fields fall in dropped strata.\n",
               "| Model | Twins % | Non-twins % | Raw difference | Standardised difference [99%] |", "|---|---|---|---|---|"]
@@ -487,7 +506,9 @@ def markdown(r):
                          f"{pct(x['lenient'])} | {t3m} |")
     e = r["B2"]
     L.append("\n## B2 Stronger model (secondary)\n")
-    if not e["available"]:
+    if not e["available"] and e.get("dropped"):
+        L.append(f"Dropped: {e['dropped']}.")
+    elif not e["available"]:
         L.append(f"Not available yet (failed candidates: {', '.join(e['failed candidates']) or 'none'}).")
     else:
         L.append(f"Model: {e['model']}. Six models: T1 {pct(e['T1 (six models)']['estimate'])} points, 99% "

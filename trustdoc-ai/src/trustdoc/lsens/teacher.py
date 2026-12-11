@@ -34,7 +34,8 @@ class Scorer:
         self.keep = {"logits_to_keep": 1} if "logits_to_keep" in parameters else {}
         self.device = next(model.model.parameters()).device
         # Same as the STYLES runner on the GPU (BF16 inputs); the model's own dtype elsewhere (CPU tests).
-        self.dtype = self.torch.bfloat16 if self.device.type == "cuda" else model.model.dtype
+        self.dtype = getattr(model, "dtype", None) or (self.torch.bfloat16 if self.device.type == "cuda"
+                                                        else model.model.dtype)
 
     def prefix(self, image, text):
         torch = self.torch

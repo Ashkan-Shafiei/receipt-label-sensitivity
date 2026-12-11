@@ -69,6 +69,10 @@ def with_turn(run_tasks):
 def stage_b1(project, settings, deadline):
     root = data.run_root(project) / "b1"
     rows = [json.loads(line) for line in (data.run_root(project) / "data/nontwins.jsonl").read_text().splitlines()]
+    if settings.get("b1_rerun_twins"):
+        # Amendment 2: the twins are answered again on the same GPU and precision as the non-twins.
+        rows += [{**t, "schema": t["shared"]} for t in data.selected_twins(project)
+                 if t["shared"] == ["company", "date", "total"]]
     tasks = [{"id": f"{r['rb_id']}|standard", "image": r["image"], "schema": r["schema"], "card": None} for r in rows]
     for spec in styles_config()["models"]:
         if smoke_then_run(spec, tasks, root, settings, deadline) == "time":

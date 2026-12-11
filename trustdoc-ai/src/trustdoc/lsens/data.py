@@ -51,7 +51,9 @@ def prepare_b1(project, count, seed):
     """Draw the non-twin sample (seed fixed in the protocol), store resized images exactly as for the twins."""
     from trustdoc.conv.build import stored
 
-    project, root = Path(project), run_root(project) / "data"
+    # Absolute paths: the GPU job runs from an archived copy of the code, not from the project folder.
+    project = Path(project).resolve()
+    root = run_root(project) / "data"
     candidates = nontwin_candidates(project)
     order = np.random.default_rng(seed).permutation(len(candidates))
     images = zipfile.ZipFile(project / "runs/rb/downloads/ReceiptBench_image_v1.zip")

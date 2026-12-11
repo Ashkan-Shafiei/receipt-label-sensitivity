@@ -111,3 +111,28 @@ time). Order: B1, teacher-forced scoring (protocol-anomaly.md), D3, B2.
 "One name contains the other" is a kind of *disagreement*: the D3 set contains only twins whose two company labels
 differ after normalisation and where one compacted name contains the other (identical names are excluded; the
 helper `kind` alone would also accept them). No answer had been produced when this was written.
+
+## Amendment 2 (2026-12-11, before any B1 or D3 request was answered): move to the RTX partition
+
+On the user's instruction no further GPU work runs on the A100 partition. The teacher-forced job (td-l-tf) was
+already running there and finishes on the A100 in BF16 (the user's choice), so S2 and S3 of all five models come from
+one GPU and one precision. The first B1 job answered nothing: every model's smoke test failed because the image paths
+of the non-twin sample were relative to the project folder while the job runs from an archived copy of the code
+(fixed; no answer was produced, so no result was seen). Changes for B1 and D3, which now run on one RTX 2080 Ti (11 GB):
+
+- **Precision.** The RTX 2080 Ti has no BF16 units (BF16 ran about 40 times slower in an earlier test), so models
+  run in FP16, and 4-bit layers compute in FP16. Everything else (images, request text, greedy decoding, 256 tokens)
+  is unchanged.
+- **B1 compares like with like.** The stored STYLES twin answers come from the A100 in BF16, so the 529 twins are
+  answered again in the B1 job on the same RTX in FP16, and B1 uses these answers, not the stored ones. Sample, strata,
+  statistic, intervals and the 2.0-point margin are unchanged.
+- **A model that does not fit.** A model whose smoke test fails (for example LLaVA-OV-7B, which ran out of memory on
+  this GPU in an earlier test) is recorded and skipped, as before. B1's verdict then needs a positive difference for
+  at least 4 of the models that ran (with 4 models: all 4, which is stricter than 4 of 5), and B1 is "not available"
+  with fewer than 4 models. D3's pooled T3 is over the models that ran.
+- **D3** compares two instructions answered on the same GPU, so the change of hardware does not enter T3. The
+  standard-request baseline in the D3 table comes from the stored A100 answers and is labelled as such.
+- **B2 is dropped**, as the plan allows for the optional part: neither candidate fits in 11 GB (InternVL3.5-14B in
+  4-bit needs about 9 GB of weights before activations; Qwen3-VL-8B in BF16 about 17.5 GB).
+- **Extract benchmark** runs on the RTX in FP16 and reports that precision next to each number.
+- The plan's cap (under 11 h of new GPU time) and the project cap (72 h) are unchanged.

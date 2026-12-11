@@ -59,6 +59,11 @@ def main():
     if len(queue) + 1 > SUBMIT_LIMIT:
         raise SystemExit(f"{len(queue)} jobs queued; the account allows {SUBMIT_LIMIT}")
     resources = header(script)
+    # 2026-12-11, user's instruction: no new GPU work on the A100 partition; B2 dropped (protocol-lsens amendment 2).
+    if resources["partition"] == "A100":
+        raise SystemExit(f"{script.name} targets the A100, which the user stopped using on 2026-12-11; ask the user")
+    if args.stage == "b2":
+        raise SystemExit("B2 was dropped on 2026-12-11 (protocol-lsens.md amendment 2)")
     cap, used, requested = styles_config()["gpu_cap_seconds"], gpu_seconds_committed(), 60 * resources["minutes"]
     plan = plan_minutes_requested()
     print(f"project GPU hours used or reserved {used / 3600:.1f}, requested {requested / 3600:.1f}, cap "

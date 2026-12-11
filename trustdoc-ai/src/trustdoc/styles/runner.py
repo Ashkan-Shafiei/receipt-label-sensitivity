@@ -1,6 +1,7 @@
 """One runner for every model family: the same request text, image size, decoding and answer format."""
 
 import json
+import os
 from pathlib import Path
 import time
 
@@ -34,6 +35,12 @@ def user_turn(schema, card):
     return chat[0]["content"][0]["text"] + "\n\n" + chat[1]["content"][1]["text"]
 
 
+def compute_dtype(torch):
+    name = os.environ.get("TD_DTYPE", "bfloat16")
+    correctness(name in ("bfloat16", "float16"), f"TD_DTYPE must be bfloat16 or float16, not {name!r}")
+    return getattr(torch, name)
+
+
 class Model:
     def __init__(self, spec, max_new_tokens):
         import torch
@@ -41,12 +48,18 @@ class Model:
 
         correctness(torch.cuda.is_available(), "no CUDA device")
         self.torch, self.spec, self.max_new_tokens = torch, spec, max_new_tokens
+        # BF16 everywhere by default (the STYLES setting). TD_DTYPE=float16 is for GPUs without BF16 units (RTX 2080 Ti,
+        # protocol-lsens.md amendment 2); it also switches the compute type of 4-bit layers.
+        self.dtype = compute_dtype(torch)
         path = snapshot(spec)
-        arguments = {"dtype": torch.bfloat16, "device_map": {"": 0}, "local_files_only": True}
+        arguments = {"dtype": self.dtype, "device_map": {"": 0}, "local_files_only": True}
         if spec.get("quantize") == "nf4":
             arguments["quantization_config"] = BitsAndBytesConfig(
-                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
+                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=self.dtype)
         self.model = AutoModelForImageTextToText.from_pretrained(path, **arguments).eval()
+        for module in self.model.modules():   # pre-quantized checkpoints carry their own compute type in their config
+            if getattr(module, "compute_dtype", None) not in (None, self.dtype):
+                module.compute_dtype = self.dtype
         self.processor = AutoProcessor.from_pretrained(path, local_files_only=True)
         self.processor.tokenizer.padding_side = "left"
         if self.processor.tokenizer.pad_token_id is None:
@@ -58,7 +71,7 @@ class Model:
                          for image, text in zip(images, texts)]
         batch = self.processor.apply_chat_template(conversations, add_generation_prompt=True, tokenize=True,
                                                    return_dict=True, return_tensors="pt", padding=True)
-        batch = {k: (v.to("cuda", dtype=torch.bfloat16) if torch.is_floating_point(v) else v.to("cuda"))
+        batch = {k: (v.to("cuda", dtype=self.dtype) if torch.is_floating_point(v) else v.to("cuda"))
                  for k, v in batch.items()}
         length = batch["input_ids"].shape[1]
         with torch.inference_mode():

@@ -21,6 +21,24 @@ class ContinuationTest(unittest.TestCase):
         self.assertIsNone(teacher.mean_logprob([-1.0], []))
 
 
+class JobInputTest(unittest.TestCase):
+    """Every image a GPU job opens must be an absolute, existing path: the job runs from an archived copy of the
+    code in another folder (relative paths broke the first B1 job)."""
+
+    def test_image_paths_are_absolute_and_exist(self):
+        import json
+        from pathlib import Path
+
+        project = Path(__file__).resolve().parents[1]
+        for name in ("runs/lsens/data/nontwins.jsonl", "runs/styles/data/twins.jsonl"):
+            path = project / name
+            if not path.is_file():
+                self.skipTest(f"{name} not present")
+            for row in map(json.loads, path.read_text().splitlines()):
+                self.assertTrue(Path(row["image"]).is_absolute(), row["image"])
+                self.assertTrue(Path(row["image"]).is_file(), row["image"])
+
+
 class D3Test(unittest.TestCase):
     def test_turn_differs_from_styles_turn_only_in_description(self):
         standard = user_turn(["company"], None)

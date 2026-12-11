@@ -26,14 +26,38 @@ class AnalysisDryRunTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("".join(json.dumps(r) + "\n" for r in rows))
 
+    def test_b1_skips_a_model_that_failed_and_needs_four(self):
+        rows = [json.loads(l) for l in DATA.read_text().splitlines()]
+        good = (self.tmp / "b1/raw/qwen3vl-2b.jsonl")
+        if not good.is_file():
+            self.test_b1_perfect_answers()
+        folder = self.tmp / "b1-skip"
+        (folder / "raw").mkdir(parents=True, exist_ok=True)
+        (folder / "failed").mkdir(parents=True, exist_ok=True)
+        for model in self.analyse.MODELS[:4]:
+            (folder / "raw" / f"{model}.jsonl").write_text((self.tmp / "b1/raw" / f"{model}.jsonl").read_text())
+        (folder / "failed" / f"{self.analyse.MODELS[4]}.json").write_text("{}")
+        result = self.analyse.b1(folder / "raw")
+        self.assertTrue(result["available"])
+        self.assertEqual(len(result["per model"]), 4)
+        (folder / "raw" / f"{self.analyse.MODELS[3]}.jsonl").unlink()
+        (folder / "failed" / f"{self.analyse.MODELS[3]}.json").write_text("{}")
+        self.assertFalse(self.analyse.b1(folder / "raw")["available"])    # 3 models: not available
+
     def test_b1_perfect_answers(self):
         """Every non-twin answered with its ReceiptBench labels: non-twin accuracy must be 100%."""
         rows = [json.loads(l) for l in DATA.read_text().splitlines()]
-        for model in self.analyse.MODELS:
-            self.write(self.tmp / "b1" / f"{model}.jsonl",
+        twins = [json.loads(l) for l in (PROJECT / "runs/styles/data/twins.jsonl").read_text().splitlines()]
+        twins = [t for t in twins if t["shared"] == ["company", "date", "total"]]
+        stored = {}
+        for line in (PROJECT / "runs/styles/raw/qwen3vl-2b.jsonl").read_text().splitlines():
+            stored[json.loads(line)["id"]] = json.loads(line)
+        for model in self.analyse.MODELS:          # amendment 2: twins answered again inside the B1 job
+            self.write(self.tmp / "b1/raw" / f"{model}.jsonl",
                        [{"id": f"{r['rb_id']}|standard", "raw": json.dumps({f: r["rb_fields"][f] for f in r["schema"]}),
-                         "truncated": False} for r in rows])
-        result = self.analyse.b1(self.tmp / "b1")
+                         "truncated": False} for r in rows]
+                       + [stored[f"{t['rb_id']}|standard"] for t in twins])
+        result = self.analyse.b1(self.tmp / "b1/raw")
         self.assertTrue(result["available"])
         for model, entry in result["per model"].items():
             self.assertEqual(entry["non-twin accuracy"], 1.0, model)
@@ -52,8 +76,8 @@ class AnalysisDryRunTest(unittest.TestCase):
             rows += [{"id": f"{t['rb_id']}|shortest", "raw": json.dumps({"company": short}), "truncated": False},
                      {"id": f"{t['rb_id']}|full", "raw": json.dumps({"company": full}), "truncated": False}]
         for model in self.analyse.MODELS:
-            self.write(self.tmp / "d3" / f"{model}.jsonl", rows)
-        result = self.analyse.d3(self.tmp / "d3")
+            self.write(self.tmp / "d3/raw" / f"{model}.jsonl", rows)
+        result = self.analyse.d3(self.tmp / "d3/raw")
         self.assertTrue(result["available"])
         self.assertEqual(result["T3 pooled"]["difference"], 1.0)
         self.assertTrue(result["T3 pooled"]["passed"])

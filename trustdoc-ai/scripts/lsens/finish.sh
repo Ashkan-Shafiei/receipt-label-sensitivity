@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# After the LSENS GPU jobs (td-l-b1, td-l-tf, td-l-d3, td-l-b2, td-l-bench) have finished: rebuild every derived file
+# After the LSENS GPU jobs (td-l-b1, td-l-tf, td-l-d3, td-l-bench) have finished: rebuild every derived file
 # by script. CPU only, login node. Commits nothing (commit result files with explicit paths afterwards).
 #   bash scripts/lsens/finish.sh
 set -euo pipefail
@@ -11,7 +11,7 @@ if squeue -u "$USER" -h -o "%j" | grep -q '^td-l-'; then
 fi
 
 # 0. A stage that ran out of time (exit 5) or failed is resumed, not analysed half-done.
-for stage in b1 tf d3 b2; do
+for stage in b1 tf d3; do   # B2 was dropped (protocol-lsens.md amendment 2)
   status="runs/lsens/$stage/status.json"
   if [ ! -f "$status" ]; then echo "$stage: never ran (check sacct; resubmit: .venv/bin/python scripts/lsens/submit.py $stage)"; exit 4; fi
   state=$(.venv/bin/python -c "import json,sys; print(json.load(open(sys.argv[1])).get('state'))" "$status")
