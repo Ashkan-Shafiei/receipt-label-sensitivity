@@ -108,7 +108,7 @@ def bench_md(bench):
             lines.append(f"| {v.get('label', '?')} | failed: {v.get('error', 'did not run')[:80]} | | | | |")
             continue
         em = v["exact_match"]
-        lines.append(f"| {v['label']} | {v['p50_ms']:.0f} | {v['p95_ms']:.0f} | {v['receipts_per_minute']:.1f} | "
+        lines.append(f"| {v['label']}, run in {v.get('dtype', 'bfloat16')} | {v['p50_ms']:.0f} | {v['p95_ms']:.0f} | {v['receipts_per_minute']:.1f} | "
                      f"{v['peak_vram_mib']:.0f} | {100 * v['exact_match_all_fields']:.1f} ({100 * em['company']:.1f}, "
                      f"{100 * em['date']:.1f}, {100 * em['total']:.1f}) |")
     lines.append(f"\n{bench['sample']} fixed receipts (seed {bench['seed']}), GPU: {bench.get('gpu') or 'not recorded'}. "
