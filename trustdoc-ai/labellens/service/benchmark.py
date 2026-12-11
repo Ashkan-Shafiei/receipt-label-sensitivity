@@ -74,7 +74,7 @@ def main():
         return merge(args.project, out_dir)
     receipts = sample(args.project)
     for key in [args.model]:
-        engines = Engines([key], 0.85)
+        engines = Engines([key], 0.9)
         monitor = PeakMemory()
         monitor.start()
         entry = {"label": MODELS[key]["label"], "repo": MODELS[key]["repo"], "dtype": dtype()}
@@ -104,7 +104,7 @@ def main():
         monitor.running = False
         monitor.join()
         entry["peak_vram_mib"] = monitor.peak
-        entry["note"] = "peak GPU memory includes the share vLLM reserves (gpu_memory_utilization 0.85)"
+        entry["note"] = "peak GPU memory includes the share vLLM reserves (gpu_memory_utilization 0.9)"
         (out_dir / f"{key}.summary.json").write_text(json.dumps(entry, indent=1))
         print(json.dumps({key: entry}, indent=1), flush=True)
 

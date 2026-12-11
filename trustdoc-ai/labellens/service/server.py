@@ -113,9 +113,13 @@ class Engines:
 
             spec = MODELS[key]
             # BF16 by default; LABELLENS_DTYPE=float16 on GPUs without BF16 (compute capability < 8.0, e.g. RTX 2080 Ti).
+            # Memory profiling is sized for what is actually sent: one image per request, no video, images capped at
+            # MAX_PIXELS (the same cap ``capped`` applies), one request at a time. Without these limits vLLM profiles a
+            # far larger image and video budget, which does not fit an 8B model on an 11 GB card.
             self.llms[key] = LLM(model=spec["repo"], revision=spec["revision"], gpu_memory_utilization=self.share,
-                                 max_model_len=4096, limit_mm_per_prompt={"image": 1}, enforce_eager=True,
-                                 dtype=dtype(), **spec["kwargs"])
+                                 max_model_len=4096, limit_mm_per_prompt={"image": 1, "video": 0},
+                                 mm_processor_kwargs={"max_pixels": MAX_PIXELS}, max_num_seqs=1,
+                                 enforce_eager=True, dtype=dtype(), **spec["kwargs"])
         return self.llms[key]
 
     def answer(self, key, image, style="standard"):
