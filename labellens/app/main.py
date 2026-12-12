@@ -256,7 +256,8 @@ def build():
                     review_text = gr.Markdown(calibrated(None)[0])
             with gr.Tab("Extract", visible=bool(EXTRACT_URL)):  # needs the GPU service
                 gr.Markdown("Read company, date, total and address from one receipt with a local model (GPU service). "
-                            "Fields are editable before you copy them.")
+                            "Check each value against the image: the model does not test whether the image is a receipt "
+                            "and can make values up. Fields are editable before you copy them.")
                 with gr.Row():
                     image = gr.Image(type="filepath", label="Receipt image", height=560)
                     with gr.Column():

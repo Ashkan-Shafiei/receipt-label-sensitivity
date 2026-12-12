@@ -43,6 +43,16 @@ screenshots use the made-up example data that ships with it, not the results abo
 
 ![Anomaly classes per source](labellens/docs/screenshots/readme-anomalies.png)
 
+**Extract mode: first run on a GPU**
+
+![A made-up receipt and the four fields read from it](labellens/docs/screenshots/readme-extract.png)
+
+The receipt is made up ([sample-receipt.png](labellens/examples/sample-receipt.png)). Qwen3-VL-2B on an RTX 2080 Ti read
+its company, date, address and total correctly. The model does not check that an image is a receipt: given a made-up CV,
+it returned an employer as the company, and a date and a total that are not on the page. This is one image of each and
+says nothing about accuracy in general; speed and exact match on 100 receipts are in the
+[LabelLens README](labellens/README.md).
+
 ## Quick start: audit your own answers (CPU, no model, no dataset)
 
 ```bash
