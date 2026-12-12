@@ -29,7 +29,7 @@ The twin matches come from an automatic rule that a person has not yet checked, 
 ## Quick start: audit your own answers (CPU, no model, no dataset)
 
 ```bash
-git clone <repository-url> && cd <repository-folder>/labellens
+git clone https://github.com/Ashkan-Shafiei/receipt-label-sensitivity.git && cd receipt-label-sensitivity/labellens
 pip install -r requirements-audit.txt
 python -m app.main            # web app on http://localhost:7860
 ```

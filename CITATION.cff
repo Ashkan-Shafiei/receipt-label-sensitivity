@@ -7,3 +7,4 @@ authors:
     given-names: "Ashkan"
 version: "0.1.0"
 license: MIT
+repository-code: "https://github.com/Ashkan-Shafiei/receipt-label-sensitivity"
