@@ -89,4 +89,5 @@ messages trimmed). Author dates are kept, and the commit IDs in the paper refer 
 
 ## License
 
-No license has been chosen yet, so all rights are reserved. Third-party datasets and models keep their own licenses.
+The code and documentation are under the [MIT License](LICENSE). The paper in `paper/` is not covered by it; all rights
+in the paper are reserved. Third-party datasets and models, and any text taken from them, keep their own licenses.

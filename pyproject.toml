@@ -7,6 +7,7 @@ name = "receipt-label-sensitivity"
 version = "0.1.0"
 description = "Label sensitivity in receipt field extraction: two human label sets, five small vision-language models"
 requires-python = ">=3.11,<3.12"
+license = "MIT"
 dependencies = [
     "Pillow==13.0.0",
     "psutil==7.2.2",

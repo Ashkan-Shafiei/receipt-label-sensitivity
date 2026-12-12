@@ -6,3 +6,4 @@ authors:
   - family-names: "Shafiei"
     given-names: "Ashkan"
 version: "0.1.0"
+license: MIT
