@@ -50,7 +50,22 @@ CSS = """
 .ll-scroll .table-wrap, .ll-scroll table { max-width: none; }
 .ll-card { border: 1px solid var(--border-color-primary); border-radius: 10px; padding: 14px 16px; background: var(--block-background-fill); }
 .ll-card .v { font-size: 1.55rem; font-weight: 650; line-height: 1.2; color: var(--body-text-color); white-space: nowrap; }
-.ll-card .k { font-size: .85rem; color: var(--body-text-color-subdued); margin-top: 2px; }
+.ll-card .k { font-size: .85rem; color: var(--body-text-color); opacity: .72; margin-top: 2px; }
+.ll-head { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: var(--ll-space); }
+.ll-head .ll-card { border-top: 4px solid %(accent)s; padding: 16px 20px; }
+.ll-head .ll-card .v { font-size: 2.3rem; color: %(accent)s; }
+.ll-details { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.ll-details .ll-card { padding: 8px 14px; }
+.ll-details .ll-card .v { font-size: 1.15rem; }
+.ll-findings { margin-top: 18px; }
+.ll-findings h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.ll-findings ul { margin: 0; padding-left: 20px; }
+.ll-findings li { margin: 4px 0; }
+footer { display: none !important; }
+@media (max-width: 640px) {
+  .ll-options .form { flex-direction: column !important; }
+  .ll-options .form > * { width: 100%% !important; flex: none !important; }
+}
 .ll-note { border-left: 3px solid %(accent)s; padding: 8px 12px; background: var(--block-background-fill); border-radius: 4px; }
 .ll-warn { border-left: 3px solid #f2a600; padding: 8px 12px; border-radius: 4px; }
 .ll-empty { color: var(--body-text-color-subdued); padding: 24px; text-align: center; border: 1px dashed var(--border-color-primary); border-radius: 8px; }

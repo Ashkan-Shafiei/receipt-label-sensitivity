@@ -35,16 +35,18 @@ def cards(s):
     widths = [v["flip"]["estimate"] for v in s["scores"].values()]
     robust = len([x for x in s["robust"]["robustly ranked"] if x["robust with 95% support"]])
     tau = s["stability"]["Kendall tau-b"]
-    items = [card(f"{s['items']:,}", "items (documents)"), card(f"{s['fields']:,}", "fields scored"),
-             card(len(s["models"]), "models"),
-             card(f"{100 * s['contested fields'] / max(s['consensus fields'] + s['contested fields'], 1):.1f}%",
-                  "fields whose two labels differ"),
-             card(f"{100 * f['estimate']:.1f}%", f"answers that flip with the label set [{100 * f['interval'][0]:.1f}, "
-                                                 f"{100 * f['interval'][1]:.1f}]"),
-             card(f"{100 * min(widths):.1f}\u2013{100 * max(widths):.1f}", "points between strict and lenient"),
-             card(f"{robust} of {s['robust']['pairs']}", "model pairs robustly ordered"),
-             card("–" if tau is None else f"{tau:.2f}", "Kendall tau-b, ranking A vs B")]
-    return '<div class="ll-cards">' + "".join(items) + "</div>"
+    low, high = (100 * x for x in f["interval"])
+    headline = [card(f"{100 * f['estimate']:.1f}%", f"answers that flip with the label set [{low:.1f}, {high:.1f}]"),
+                card(f"{100 * min(widths):.1f}\u2013{100 * max(widths):.1f}", "points between strict and lenient"),
+                card(f"{robust} of {s['robust']['pairs']}", "model pairs robustly ordered")]
+    differ = 100 * s['contested fields'] / max(s['consensus fields'] + s['contested fields'], 1)
+    details = [card(f"{s['items']:,}", "items (documents)"), card(f"{s['fields']:,}", "fields scored"),
+               card(len(s["models"]), "models"), card(f"{differ:.1f}%", "fields whose two labels differ"),
+               card("–" if tau is None else f"{tau:.2f}", "Kendall tau-b, ranking A vs B")]
+    findings = "".join(f"<li>{html.escape(x)}</li>" for x in report.takeaways(s).values())
+    return (f'<div class="ll-cards ll-head">{"".join(headline)}</div>'
+            f'<div class="ll-cards ll-details">{"".join(details)}</div>'
+            f'<div class="ll-findings"><h3>Main findings</h3><ul>{findings}</ul></div>')
 
 
 def warnings_html(t, s):
@@ -193,14 +195,17 @@ def build():
     steer = steering_models()
     with gr.Blocks(title="LabelLens", analytics_enabled=False) as demo:
         table_state = gr.State(None)
-        gr.Markdown("# LabelLens\nHow much of a benchmark score belongs to the label set? Upload model answers scored "
-                    "against two label sets, or load an example.")
-        with gr.Row():
-            upload = gr.File(label="CSV: item_id, field, model, answer, label_set_A, label_set_B", file_types=[".csv"])
-            with gr.Column():
+        gr.Markdown("# LabelLens\nHow much of a benchmark score belongs to the label set? Pick an example, or upload a "
+                    "CSV with these columns: `item_id, field, model, answer, label_set_A, label_set_B`")
+        with gr.Row(equal_height=True):
+            upload = gr.File(label="Your CSV file",
+                             file_types=[".csv"], height=170, scale=2)
+            with gr.Column(scale=3):
                 example = gr.Radio(list(EXAMPLES), value=list(EXAMPLES)[0], label="Or use an example (synthetic data)")
-                consensus = gr.Checkbox(label="Consensus subset only (fields whose two labels agree)", value=False)
-                mode = gr.Radio(["light", "dark"], value="light", label="Theme")
+                with gr.Row(equal_height=True, elem_classes=["ll-options"]):
+                    consensus = gr.Checkbox(label="Only fields whose two labels agree", value=False,
+                                            scale=3, min_width=260)
+                    mode = gr.Radio(["light", "dark"], value="light", label="Theme", scale=2, min_width=200)
         status = gr.HTML()
         with gr.Tabs():
             with gr.Tab("Summary"):
@@ -245,7 +250,7 @@ def build():
                 with gr.Accordion("Calibrated threshold from a human review", open=False):
                     review = gr.File(label="lsens-anomaly-review.json", file_types=[".json"])
                     review_text = gr.Markdown(calibrated(None)[0])
-            with gr.Tab("Extract"):
+            with gr.Tab("Extract", visible=bool(EXTRACT_URL)):  # needs the GPU service
                 gr.Markdown("Read company, date, total and address from one receipt with a local model (GPU service). "
                             "Fields are editable before you copy them.")
                 with gr.Row():

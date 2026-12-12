@@ -10,6 +10,8 @@ from playwright.sync_api import sync_playwright
 
 TABS = ["Summary", "Intervals", "Rankings", "Agreement", "Disagreements", "Table", "Anomalies", "Extract"]
 SIZES = {"desktop": (1280, 900), "mobile": (390, 844)}
+# Cropped copies for the top-level README: the tab and its chart, without the upload controls above (heights in px).
+README_CROPS = {"Intervals": 480, "Anomalies": 705}
 
 
 def main(url, out):
@@ -26,6 +28,8 @@ def main(url, out):
                     page.get_by_label("dark").check()
                     page.wait_for_timeout(3000)
                 for tab in TABS if mode == "light" else ["Summary", "Intervals", "Anomalies"]:
+                    if tab == "Extract" and not page.get_by_text("Extract", exact=True).count():
+                        continue  # the tab is shown only when the GPU service is connected
                     target = page.get_by_role("tab", name=tab, exact=True)
                     if target.count() and target.first.is_visible():
                         target.first.click()
@@ -35,6 +39,11 @@ def main(url, out):
                         page.locator(".overflow-dropdown button", has_text=tab).first.click()
                     page.wait_for_timeout(2500)
                     page.screenshot(path=str(out / f"{tab.lower()}-{size}-{mode}.png"), full_page=True)
+                    if size == "desktop" and mode == "light" and tab in README_CROPS:
+                        box = page.get_by_role("tab", name=tab, exact=True).first.bounding_box()
+                        top = box["y"] + page.evaluate("window.scrollY") - 12
+                        page.screenshot(path=str(out / f"readme-{tab.lower()}.png"), full_page=True,
+                                        clip={"x": 0, "y": top, "width": width, "height": README_CROPS[tab]})
                     print("saved", tab, size, mode, flush=True)
                 page.close()
         browser.close()

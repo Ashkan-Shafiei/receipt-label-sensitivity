@@ -28,6 +28,21 @@ Paper source: [`paper/`](paper/) · App: [`labellens/`](labellens/) · Every res
 
 The twin matches come from an automatic rule that a person has not yet checked, and the review had one reviewer.
 
+## The app: LabelLens
+
+LabelLens shows how far scores and rankings move between two label sets, and ranks fields for human review. The
+screenshots use the made-up example data that ships with it, not the results above.
+
+![LabelLens summary: key numbers and main findings](labellens/docs/screenshots/summary-desktop-light.png)
+
+**Score interval per model**
+
+![Strict and lenient score per model](labellens/docs/screenshots/readme-intervals.png)
+
+**Fields flagged for review**
+
+![Anomaly classes per source](labellens/docs/screenshots/readme-anomalies.png)
+
 ## Quick start: audit your own answers (CPU, no model, no dataset)
 
 ```bash
