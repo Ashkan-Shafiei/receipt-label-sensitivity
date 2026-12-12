@@ -12,7 +12,9 @@ Paper source: [`paper/`](paper/) · App: [`labellens/`](labellens/) · Every res
 
 - **Scores depend on the labels.** 8.9 points of answers are right under one label set and wrong under the other
   (99% interval [7.7, 10.2]).
-- **Rankings mostly do not.** 0 of 30 model pairs show a significant reversal.
+- **No significant ranking reversal, but limited separation.** 0 of 30 model pairs show a significant reversal. The
+  score intervals separate only the four pairs against SmolVLM2, so the order of the other four models is not
+  established.
 - **Label problems can be triaged.** In a review of 200 fields by the author, the share of confirmed label problems
   rose from 13.6% in the lowest score quartile to 92.0% in the highest.
 

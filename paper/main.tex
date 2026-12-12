@@ -40,7 +40,7 @@
 \textbf{Approach.} Of 4\,611 \rb{} shop receipts, 3\,063 are copies of images in WildReceipt, CORU or SROIE, so each carries two \labelsets{}.
 Five small open vision--language models were scored against both on 1\,005 copies (2\,396 fields), under criteria fixed in advance.
 \textbf{Results.} The label sets agree on the shop name in only 61.4\% to 82.2\% of cases, and 8.9 points of answers, 99\% interval [7.7, 10.2], flip between right and wrong with the choice of set; no model pair showed a significant reversal (T2).
-A [strict, lenient] interval per model separates 4 of 10 pairs robustly.
+A [strict, lenient] interval per model separates only 4 of 10 pairs, all four against SmolVLM2.
 In a model-based triage reviewed by the author on 200 fields, the share of confirmed label problems rises from 13.6\% in the lowest score quartile to 92.0\% in the highest (T4 passed), and a threshold calibrated on one half has a precision of 78.4\% [62.8, 88.6] on the other.
 The reused images are not easier than the others ($-2.0$ points [$-4.8$, 0.9]).
 \textbf{Conclusion.} The label set moves scores but not, here, rankings; the contribution is an audit, a measurement and a reporting protocol, not a new method.
@@ -103,6 +103,7 @@ This paper measures that variation for two real label sets of the same receipt i
 
 \textbf{Contamination.}
 Multimodal models can have seen benchmark images and texts in training~\cite{song2025}; detectors designed for language models are not reliable for vision--language models, so the test in this paper is weak by construction.
+Redundancy inside a document-extraction benchmark is also known: template replication is reported at 75\% in the official SROIE test set~\cite{laatiri2023}, so a score can reflect repetition inside one benchmark; the overlap measured here is between benchmarks.
 
 \textbf{Gap.}
 Web searches on 2026-12-09 and 2026-12-10, which were not systematic, found no report of the overlap between \rb{} and WildReceipt, CORU or SROIE, nor of a measurement of how two real label sets of the same receipt image change model scores and rankings.
@@ -204,7 +205,7 @@ Random & fixed seed & 0.49 [0.40, 0.58] \\
 \end{table}
 
 \textbf{Human validation (T4).} The author reviews 200 fields, 50 from each score quartile, blind to score, quartile and source, with six answers: label error in set A, label error in set B, both wrong, genuinely ambiguous, labels fine with wrong model answers, unsure.
-A confirmed problem is any of the first four.
+A confirmed problem is any of the first four: a label error in either set, both labels wrong, or a field whose correct label is genuinely ambiguous.
 T4 holds if the top quartile's confirmed share has a Wilson 95\% lower bound above 50\% and lies above the bottom quartile's interval.
 On a calibration half of 100 fields, the threshold is the smallest score whose one-sided Clopper--Pearson 95\% lower bound on precision is at least 70\%; it is evaluated once on the test half, with coverage reported.
 
@@ -293,7 +294,7 @@ T1 passed: 8.9 points of answers were right under one label set and wrong under 
 T2 was not passed: 0 significant reversals among 30 model pairs.
 On unrounded scores, one pair is not ordered the same way: on CORU, InternVL2.5-2B and LLaVA-OV-7B tie under the source labels and differ by $-0.70$ points under the \rb{} labels (order-flip probability 0.23 in the bootstrap).
 Kendall's $\tau_b$ is therefore 0.95 on CORU [0.60, 1.00] and 1.00 on WildReceipt [0.74, 1.00], SROIE [0.80, 1.00] and pooled [0.80, 1.00]; in 56.0\%, 43.5\% and 34.2\% of draws $\tau_b$ falls below 1 on CORU, WildReceipt and SROIE.
-Rankings are thus stable in the point estimates but not certain.
+Rankings are thus stable in the point estimates but not certain: the intervals separate only some pairs (Table~\ref{tab:interval}).
 Table~\ref{tab:scores} gives the scores, and Table~\ref{tab:style} which label the answers follow where the labels differ: four of five models match the \rb{} label more often than the source label.
 
 \begin{table*}[!t]
@@ -339,6 +340,7 @@ SmolVLM2-2.2B & 82 & 81 & 144 \\
 Table~\ref{tab:interval} gives the pooled [strict, lenient] interval per model.
 Widths range from 6.8 to 10.4 points.
 By point estimate 4 of 10 pairs are robustly ranked (strict above the other's lenient), all 4 with 95\% bootstrap support.
+All four are against SmolVLM2: Qwen3-VL-2B, InternVL2.5-2B, Qwen3-VL-8B and LLaVA-OV-7B are each robustly above it, and the intervals do not separate those four models from one another, so only the position of the weakest model is established.
 On the 2\,089 consensus fields the ranking is Qwen3-VL-8B, Qwen3-VL-2B, InternVL2.5-2B, LLaVA-OV-7B, SmolVLM2, with $\tau_b = 1.00$ against the ranking under either label set; the 307 contested fields carry the label sensitivity, and no answer can be right under both labels there.
 
 \begin{table}[!tb]
@@ -389,7 +391,11 @@ Among the decided fields, the labels differ in only 20, against 136 where they a
 When the two labels are identical, ``label error in set A'' and ``label error in set B'' mean the same thing, so no per-set error rate is reported.
 
 Removing the 863 fields at or above the threshold leaves T1 at 2.5 points [1.5, 3.4] and T2 at 0 reversals, with Kendall's $\tau_b$ of 1.00, 0.95 and 1.00 on CORU, SROIE and WildReceipt.
-T1 falls because 261 of the 307 fields whose labels differ lie above the threshold: the label-set effect sits in the fields the triage flags.
+T1 falls because 261 of the 307 fields whose labels differ lie above the threshold.
+This drop is largely a consequence of that overlap and not evidence that the score finds fields that flip.
+A control (post hoc, 10\,000 random draws) removes the same number of fields at random with the same split, 261 with differing and 602 with identical labels: T1 then falls to 2.1\% on average, and 95\% of draws lie in [1.8, 2.3], so the flagged fields are not more concentrated in the label effect than random fields with the same split.
+Removing 863 fields at random without that split leaves T1 at 8.9\% [8.1, 9.7], so the drop comes from removing fields with differing labels.
+Without the flagged fields the lower bound of T1 (1.5) is below the 2.0-point criterion, but T1 was pre-registered on all fields, where it passed.
 The primary results above are unchanged.
 
 \begin{figure}[!tb]
@@ -403,6 +409,9 @@ The primary results above are unchanged.
 
 T3 passed: on the 147 twins, asking for the shortest form instead of the full form raises the share of answers equal to the shorter label by 27.2 points, 99\% interval [19.2, 35.0], pooled over four models.
 Table~\ref{tab:d3} gives each model: the effect is 48.3 points for Qwen3-VL-2B, 40.8 for Qwen3-VL-8B and 14.3 for SmolVLM2, all passed, and 5.4 [$-2.7$, 13.6] for InternVL2.5-2B, not passed.
+Post hoc: the instruction does not narrow the [strict, lenient] interval by making answers agree with both labels.
+On these twins no answer can equal both names, so strict is 0 and the width of the interval equals the lenient score; that score is 77.7\% under the standard instruction, 60.5\% under the shortest form and 52.9\% under the full form, lower by 17.2 points [$-22.6$, $-11.7$] and 24.8 points [$-31.1$, $-18.7$] (99\% intervals).
+The interval narrows only because fewer answers equal either name, not because the labels agree more.
 
 \begin{table}[!tb]
 \caption{Steering the shop-name style on the 147 twins whose names differ and one contains the other. Share (\%) of answers equal to the shorter label and of answers equal to either label; T3 is the difference in the first share, shortest minus full, with a 99\% interval. The standard-instruction rows come from the stored A100 answers; the other rows were answered on the RTX in FP16.}
@@ -511,7 +520,7 @@ Qwen3-VL-8B (4-bit) & 6037 & 8279 & 9.4 & 9850 & 85.3 (75.0, 92.0, 89.0) \\
 \label{sec:discussion}
 
 The same answers of one model differ by up to 4.5 points between the two label sets on WildReceipt (Qwen3-VL-8B: 84.5 against 89.0), so comparisons between papers that use different label sets can differ by several points for reasons unrelated to reading.
-Rankings of the five models were stable in the point estimates, consistent with~\cite{northcutt2021}, but the bootstrap shows that the order of close pairs is uncertain, and one pair on CORU is tied under one label set only.
+Rankings of the five models were stable in the point estimates, consistent with~\cite{northcutt2021}, but the intervals separate only the pairs against SmolVLM2; the order of the other four models is not established by them, and one pair on CORU is tied under one label set only.
 Reporting [strict, lenient] makes this visible: a pair whose intervals overlap should not be called ordered on these data.
 The anomaly triage directs scarce human review to likely label problems, with a measured precision of 78.4\% [62.8, 88.6] on a held-out half, at the price of reviewing 36.0\% of the fields.
 Its signal is simple: the models find a label unlikely, which an unsupervised model on the label strings also does; the extra information from model consensus did not help.

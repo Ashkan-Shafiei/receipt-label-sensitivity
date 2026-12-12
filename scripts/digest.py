@@ -89,6 +89,9 @@ def main():
                    [("lines", r"^Reviewer:"), ("section", "Precision per score quartile", 12), ("section", "Calibrated threshold", 3),
                     ("section", "Discrimination", 14), ("section", "Consequences", 3),
                     ("section", "Post hoc: where the confirmed problems are", 24)])
+    parts += study("lsens-flag-control.md", "14. Control for 'without the flagged fields' (post hoc)", [("lines", r"^(T1 over|- |The flagged)")])
+    parts += study("lsens-steer-interval.md", "15. Steering and the [strict, lenient] interval (post hoc)",
+                   [("lines", r"^(\d+ twins|\| (standard|shortest|full) \||- Width)")])
     parts += study("labellens-benchmark.md", "12. LabelLens extract benchmark (GPU, one request at a time)",
                    [("section", "Results", 8)])
     (RESULTS / "DIGEST.md").write_text("\n".join(parts).rstrip() + "\n")

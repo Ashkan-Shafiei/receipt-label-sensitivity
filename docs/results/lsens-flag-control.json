@@ -1,0 +1,31 @@
+{
+ "threshold": 0.5308977035490606,
+ "fields": 2396,
+ "flagged": 863,
+ "flagged with differing labels": 261,
+ "flagged with identical labels": 602,
+ "fields with differing labels": 307,
+ "T1 all fields": 0.08898163606010016,
+ "T1 without the flagged fields": 0.024527071102413568,
+ "draws": 10000,
+ "seed": 20261211,
+ "control, same split (differing + identical)": {
+  "mean": 0.02082511415525114,
+  "p2.5": 0.018395303326810174,
+  "p97.5": 0.023222439660795825,
+  "share at or above the observed": 0.0013
+ },
+ "control, same number of fields at random": {
+  "mean": 0.0889942726679713,
+  "p2.5": 0.08114807566862361,
+  "p97.5": 0.09654272667971298,
+  "share at or above the observed": 1.0
+ },
+ "control, same number of differing fields only": {
+  "mean": 0.014958229508196723,
+  "p2.5": 0.013114754098360656,
+  "p97.5": 0.016674473067915693,
+  "share at or above the observed": 0.0
+ },
+ "differing fields left after flagged removal": 46
+}

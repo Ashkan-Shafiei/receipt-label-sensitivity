@@ -1,0 +1,61 @@
+{
+ "twins": 147,
+ "models": [
+  "qwen3vl-2b",
+  "internvl25-2b",
+  "smolvlm2-2b",
+  "qwen3vl-8b"
+ ],
+ "note": "post hoc, not pre-registered; strict is 0 by construction",
+ "prompts": {
+  "standard": {
+   "strict": 0.0,
+   "lenient": 0.7772108843537415,
+   "width": 0.7772108843537415,
+   "per model width": {
+    "qwen3vl-2b": 0.8639455782312925,
+    "internvl25-2b": 0.7551020408163265,
+    "smolvlm2-2b": 0.6122448979591837,
+    "qwen3vl-8b": 0.8775510204081632
+   }
+  },
+  "shortest": {
+   "strict": 0.0,
+   "lenient": 0.6054421768707483,
+   "width": 0.6054421768707483,
+   "per model width": {
+    "qwen3vl-2b": 0.8027210884353742,
+    "internvl25-2b": 0.4421768707482993,
+    "smolvlm2-2b": 0.40816326530612246,
+    "qwen3vl-8b": 0.7687074829931972
+   }
+  },
+  "full": {
+   "strict": 0.0,
+   "lenient": 0.5289115646258503,
+   "width": 0.5289115646258503,
+   "per model width": {
+    "qwen3vl-2b": 0.6666666666666666,
+    "internvl25-2b": 0.3741496598639456,
+    "smolvlm2-2b": 0.2925170068027211,
+    "qwen3vl-8b": 0.782312925170068
+   }
+  }
+ },
+ "width difference vs standard": {
+  "shortest": {
+   "difference": -0.1717687074829932,
+   "interval99": [
+    -0.2261904761904762,
+    -0.11734693877551021
+   ]
+  },
+  "full": {
+   "difference": -0.24829931972789115,
+   "interval99": [
+    -0.3112244897959184,
+    -0.1870748299319728
+   ]
+  }
+ }
+}

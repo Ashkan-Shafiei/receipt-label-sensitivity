@@ -20,7 +20,7 @@ CONSTANTS = {
 # Differences of two digest values, each stated as such in the text (38.6 = 100 - 61.4; 4.5 = 89.0 - 84.5).
 DERIVED = {"38.6", "4.5"}
 # Numbers quoted from cited papers (related work), not results of this project.
-LITERATURE = {"3.4", "3.5", "4.5", "10656", "2000"}
+LITERATURE = {"3.4", "3.5", "4.5", "10656", "2000", "75"}
 NUMBER = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?![\w])")
 
 
@@ -32,6 +32,9 @@ def numbers(text):
     text = re.sub(r"[\d.]+\\(?:textwidth|columnwidth)", "", text)
     text = re.sub(r"\\(cite|ref|label|includegraphics|texttt)\{[^}]*\}", "", text)  # commit hashes are in \texttt
     text = re.sub(r"\\begin\{tabular\}\{[^}]*\}", "", text)
+    text = re.sub(r"\\renewcommand\{\\(?:arraystretch|topfraction|bottomfraction|textfraction|floatpagefraction|dbltopfraction|dblfloatpagefraction)\}\{[^}]*\}", "", text)  # layout constants
+    text = re.sub(r"\\setlength\{\\tabcolsep\}\{[^}]*\}", "", text)
+    text = re.sub(r"\\definecolor\{[^}]*\}\{[^}]*\}\{[^}]*\}", "", text)
     text = re.sub(r"\\(?:,|\s)", "", text.replace("\\,", ""))
     text = re.sub(r"(\d)\\?,(\d{3})", r"\1\2", text)     # 1\,005 and 1,005 -> 1005
     for m in NUMBER.finditer(text):
