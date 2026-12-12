@@ -31,6 +31,11 @@ class AuditTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GRADIO_ANALYTICS_ENABLED": "True"}):
             self.assertFalse(main.build().analytics_enabled)
 
+    def test_working_files_stay_out_of_shared_temp_names(self):
+        folder = Path(os.environ["GRADIO_TEMP_DIR"]).parent
+        self.assertTrue(folder.name.startswith("labellens-"))
+        self.assertEqual(folder.stat().st_mode & 0o077, 0)        # private to this user
+
     def test_consensus_toggle_and_dark_mode(self):
         out = main.audit(self.table, True, "dark")
         self.assertIn("Consensus subset", out[1])

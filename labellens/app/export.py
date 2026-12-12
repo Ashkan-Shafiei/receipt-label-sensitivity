@@ -6,8 +6,10 @@ import json
 import tempfile
 from pathlib import Path
 
+from app import WORKDIR
 
-EXPORTS = Path(tempfile.gettempdir()) / "labellens-exports"
+
+EXPORTS = WORKDIR / "exports"
 KEEP_SECONDS = 3600
 
 
