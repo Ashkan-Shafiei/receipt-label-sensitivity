@@ -186,13 +186,17 @@ def extract(image, model, style):
     except httpx.HTTPError as error:
         return [], f"The extraction service did not answer ({html.escape(type(error).__name__)})."
     fields = [[k, v] for k, v in out["fields"].items()]
-    meta = (f"Model **{out['model']}** · service latency **{out['latency_ms']:.0f} ms** · round trip "
+    meta = (f"Model **{out['model'].replace(' (BF16)', '')}** · service latency **{out['latency_ms']:.0f} ms** · round trip "
             f"{1000 * (time.monotonic() - began):.0f} ms · GPU memory in use {out.get('vram_mib') or '–'} MiB{note}")
     return fields, meta
 
 
 def build():
     steer = steering_models()
+    # Offer only the models the service has loaded (same variable as the service; default: both).
+    loaded = [k.strip() for k in os.environ.get("LABELLENS_MODELS", "2b,8b").split(",")]
+    names = {"2b": ("Qwen3-VL-2B", "Qwen3-VL-2B (BF16)"), "8b": ("Qwen3-VL-8B (4-bit)", "Qwen3-VL-8B (4-bit)")}
+    choices = [v for k, v in names.items() if k in loaded] or list(names.values())  # (shown, sent to the service)
     with gr.Blocks(title="LabelLens", analytics_enabled=False) as demo:
         table_state = gr.State(None)
         gr.Markdown("# LabelLens\nHow much of a benchmark score belongs to the label set? Pick an example, or upload a "
@@ -254,16 +258,14 @@ def build():
                 gr.Markdown("Read company, date, total and address from one receipt with a local model (GPU service). "
                             "Fields are editable before you copy them.")
                 with gr.Row():
-                    image = gr.Image(type="filepath", label="Receipt image")
+                    image = gr.Image(type="filepath", label="Receipt image", height=560)
                     with gr.Column():
-                        model = gr.Radio(["Qwen3-VL-2B (BF16)", "Qwen3-VL-8B (4-bit)"], value="Qwen3-VL-2B (BF16)",
-                                         label="Model")
+                        model = gr.Radio(choices, value=choices[0][1], label="Model")
                         style = gr.Radio(["standard", "shortest", "full"], value="standard",
-                                         label="Shop-name style (only for: " + ", ".join(steer) + ")" if steer
-                                         else "Shop-name style", visible=bool(steer))
+                                         label="Shop-name style", visible=bool(steer))
                         run = gr.Button("Extract", variant="primary")
-                fields = gr.Dataframe(headers=["field", "value"], interactive=True, label="Fields")
-                meta = gr.Markdown("Extract mode is not connected." if not EXTRACT_URL else "")
+                        fields = gr.Dataframe(headers=["field", "value"], interactive=True, wrap=True, label="Fields")
+                        meta = gr.Markdown("Extract mode is not connected." if not EXTRACT_URL else "")
         gr.HTML(f'<div class="ll-note" style="margin-top:12px">{NOTE}</div>')
 
         audit_outputs = [summary_cards, summary_warn, forest_head, slope_head, heat_head, kinds_head,

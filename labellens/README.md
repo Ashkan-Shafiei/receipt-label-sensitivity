@@ -67,6 +67,14 @@ The shop-name style switch ("shortest" / "full") is offered only for models wher
 (D3) passed; set `LABELLENS_STEERING` to those models (for example `qwen3vl-2b`; an unknown name stops the service
 at start-up).
 
+On a Slurm cluster without Docker, one script starts the service as a GPU job, opens the app once the model has
+loaded, and cancels the job on Ctrl+C:
+
+```bash
+cd labellens
+VLLM_PYTHON=/path/to/vllm-env/bin/python APP_PYTHON=/path/to/app-env/bin/python bash scripts/start_extract.sh 2b
+```
+
 **Command line.** `python -m labellens.cli audit answers.csv --out report.json` prints the headline numbers and
 writes the full summary and review queue.
 
