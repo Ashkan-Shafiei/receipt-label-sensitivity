@@ -191,7 +191,7 @@ def extract(image, model, style):
 
 def build():
     steer = steering_models()
-    with gr.Blocks(title="LabelLens") as demo:
+    with gr.Blocks(title="LabelLens", analytics_enabled=False) as demo:
         table_state = gr.State(None)
         gr.Markdown("# LabelLens\nHow much of a benchmark score belongs to the label set? Upload model answers scored "
                     "against two label sets, or load an example.")

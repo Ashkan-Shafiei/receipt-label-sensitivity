@@ -1,7 +1,9 @@
 import fnmatch
 import json
+import os
 from pathlib import Path
 import unittest
+from unittest import mock
 
 from app import main
 from labellens.core import table
@@ -23,6 +25,11 @@ class AuditTest(unittest.TestCase):
         self.assertTrue(out[10])                              # disagreement rows
         self.assertTrue(json.loads(Path(out[11]).read_text())["disagreements"])
         self.assertTrue(Path(out[12]).read_bytes().startswith(b"%PDF"))
+
+    def test_app_sends_no_usage_statistics(self):
+        # Gradio's statistics step also crashes at launch on this theme's font list.
+        with mock.patch.dict(os.environ, {"GRADIO_ANALYTICS_ENABLED": "True"}):
+            self.assertFalse(main.build().analytics_enabled)
 
     def test_consensus_toggle_and_dark_mode(self):
         out = main.audit(self.table, True, "dark")
