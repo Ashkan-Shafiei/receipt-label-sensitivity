@@ -1,0 +1,19 @@
+{
+  "version": "vex-v1",
+  "models": {
+    "small": {"model": "Qwen/Qwen3-VL-2B-Instruct", "revision": "89644892e4d85e24eaac8bacfd4f463576704203", "batch": 8},
+    "large": {"model": "unsloth/Qwen3-VL-8B-Instruct-bnb-4bit", "revision": "10d842936325905934ea24e64325d774693f166e", "batch": 4}
+  },
+  "max_new_tokens": 256,
+  "counts": {"rb_cal": 300, "rb_test": 1200, "minimum_test": 500},
+  "pass_order": ["small", "amounts", "sample", "sharp", "large"],
+  "role_order": ["source-cal", "rb-test", "rb-cal"],
+  "large_role_order": ["rb-test", "source-cal", "rb-cal"],
+  "valid_gate": 0.95,
+  "escalation_share": 0.30,
+  "alpha": 0.05,
+  "interval_level": 0.9833,
+  "bootstrap_draws": 10000,
+  "gpu_cap_seconds": 259200,
+  "report_reserve_seconds": 1200
+}

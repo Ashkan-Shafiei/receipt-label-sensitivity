@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this research code, please cite it."
-title: "TrustDoc AI"
+message: "If you use this work, please cite it."
+title: "Label Sensitivity in Receipt Field Extraction: An Audit of Two Human Label Sets, Five Small Vision-Language Models and a Triage of Label Anomalies"
 type: software
 authors:
-  - name: "Ashkan-Shafiei"
+  - family-names: "Shafiei"
+    given-names: "Ashkan"
 version: "0.1.0"

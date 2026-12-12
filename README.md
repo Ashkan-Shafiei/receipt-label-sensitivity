@@ -1,100 +1,91 @@
-# TrustDoc AI
+# Label Sensitivity in Receipt Field Extraction
 
-TrustDoc is a research prototype that studies when examples from other documents help a frozen model extract fields and when those fields need review. It checks syntax, field types and evidence from the target document independently. It is not validated for production use.
+**An audit of two human label sets, five small vision-language models and a triage of label anomalies**
 
-```mermaid
-flowchart LR
-    A[Target document] --> B[OCR or frozen Qwen]
-    A --> C[Target OCR spans]
-    D[Training references or glossary] --> B
-    B --> E[Schema validation]
-    E --> F[Source validation and selection]
-    C --> F
-    F --> G[Extracted fields or review]
-```
+How much of a benchmark score belongs to the labels rather than to the model? 3,063 of 4,611 ReceiptBench shop and
+restaurant receipts are images already in WildReceipt, CORU or SROIE, so they carry two separately produced human
+label sets. Five frozen models read 1,005 of them (company, date, total), and every answer is scored against both.
 
-## Current focus: reading versus copying (Qwen3-VL study)
+Paper source: [`paper/`](paper/) · App: [`labellens/`](labellens/) · Every result: [`docs/results/DIGEST.md`](docs/results/DIGEST.md)
 
-Retrieved examples put other documents' values in front of a model. This study asks whether a LoRA-adapted
-Qwen3-VL-2B can be taught to read the page instead of copying them, using counterfactual receipts, and whether
-field-level losses add anything over the same data with ordinary training.
+## Results
 
-**Result: the training idea could not be tested, and the follow-up studies were mostly negative.** The frozen model
-did not copy shown values from readable pages (0 of 851), so there was nothing for the new losses to fix; copying
-appeared only when the target value was blurred or hidden. Training helped on receipt types seen in training
-(CORD/SROIE 88.7% → 92.3%) but not on new sources (WildReceipt/CORU 75.3% → 75.7%). Training a reader to follow
-written labelling rules worked on generated receipts but not on real ones, and calibrating the rules only undid the
-cost of a bad rule. A larger untrained model and a sharper image helped most. A later study compares models against
-two human label sets of the same receipts: see
-[`trustdoc-ai/docs/results/DIGEST.md`](trustdoc-ai/docs/results/DIGEST.md) for every study's headline and
-[`trustdoc-ai/docs/app.md`](trustdoc-ai/docs/app.md) for the app. No label has been audited by a person.
+- **Scores depend on the labels.** 8.9 points of answers are right under one label set and wrong under the other
+  (99% interval [7.7, 10.2]).
+- **Rankings mostly do not.** 0 of 30 model pairs show a significant reversal.
+- **Label problems can be triaged.** In a review of 200 fields by the author, the share of confirmed label problems
+  rose from 13.6% in the lowest score quartile to 92.0% in the highest.
 
-```mermaid
-flowchart LR
-    P[Document page] --> Q[Qwen3-VL-2B + LoRA on language layers]
-    R[Retrieved values from other documents] --> Q
-    Q --> J[JSON fields, all marked for review]
-    subgraph Training interventions
-      A[Alter the shown values: answer must not change]
-      B[Alter the page: answer must change]
-    end
-    A -.-> R
-    B -.-> P
-```
+| Model | Under source labels % | Under ReceiptBench labels % | Right under both % [95%] | Right under either % [95%] |
+|---|---|---|---|---|
+| Qwen3-VL-8B (4-bit) | 84.9 | 87.5 | 81.0 [79.5, 82.5] | 91.4 [90.2, 92.6] |
+| Qwen3-VL-2B | 83.5 | 85.1 | 79.4 [77.8, 81.0] | 89.1 [87.8, 90.4] |
+| InternVL2.5-2B | 79.8 | 81.3 | 76.0 [74.5, 77.6] | 85.0 [83.6, 86.5] |
+| LLaVA-OneVision-7B (4-bit) | 77.5 | 80.3 | 74.7 [73.0, 76.4] | 83.2 [81.7, 84.8] |
+| SmolVLM2-2.2B | 60.9 | 60.9 | 57.5 [55.5, 59.5] | 64.3 [62.4, 66.2] |
 
-[Protocol](trustdoc-ai/docs/methodology/protocol-dicl.md) ·
-[Related work](trustdoc-ai/docs/methodology/literature-novelty-matrix.md) ·
-[Reproduce](trustdoc-ai/docs/experiments/reproduce-dicl.md) ·
-[Earlier studies](trustdoc-ai/docs/historical/README.md)
+The twin matches come from an automatic rule that a person has not yet checked, and the review had one reviewer.
 
-<!-- recovery-status:start -->
-## Current status (recovery study)
-
-| Historical result | Status |
-|---|---|
-| SROIE: structure examples add 10 points over image only | **Invalid** as a retrieval effect: output-typing artifact |
-| CORD test, 12.50% in all three arms | **Invalid**: the model copied the request; no arm extracted |
-| CUAD text-rule span F1, full-example guidance above target-only | Verified arithmetic; project metric, not the publisher's |
-| SmolVLM2 receipt replication | Inconclusive: dominated by fallback |
-
-Confirmed under pre-registered rules:
-
-- Full example guidance on cord/confirmation: +7.50 pp exact match, 95% interval [+3.00, +12.50]. Caveat (post-hoc): on the 24 receipts whose examples print the same total the gain is +29.17 pp, and on the other 176 it is +4.55 pp [+0.00, +9.09]
-- Full-example guidance over target-only contract rules: +5.67 pp span F1, interval [+1.61, +10.27] (55 contracts)
-- Repaired contract-page vision (natural_1310k) vs historical: +18.71 pp quote F1, interval [+9.29, +27.82]
-
-Tested and not supported:
-
-- Structure-only example guidance on cord/confirmation: -1.00 pp exact match, 95% interval [-4.50, +2.50] — no benefit may be claimed
-- Structure-only example guidance on sroie/confirmation: -0.40 pp exact match, 95% interval [-4.55, +2.87] — no benefit may be claimed
-- Full example guidance on sroie/confirmation: +1.59 pp exact match, 95% interval [-1.17, +4.74] — no benefit may be claimed
-- Second family (internvl), structure-only example guidance on cord/confirmation: +0.50 pp, 95% interval [-4.00, +5.00] — no benefit may be claimed
-- Second family (internvl), full example guidance on cord/confirmation: -2.00 pp, 95% interval [-7.00, +3.00] — no benefit may be claimed
-- Second family (internvl), structure-only example guidance on sroie/confirmation: +0.40 pp, 95% interval [-2.94, +3.88] — no benefit may be claimed
-- Second family (internvl), full example guidance on sroie/confirmation: +1.98 pp, 95% interval [-2.61, +6.56] — no benefit may be claimed
-- Evidence-completeness selection vs static_V on cord/confirmation: +0.00 pp
-- Evidence-completeness selection vs static_V on sroie/confirmation: +0.79 pp
-
-[Integrity report](trustdoc-ai/docs/audit/scientific-integrity-report.md) · [Recovery results](trustdoc-ai/docs/recovery/results.md) · [Manuscript draft](trustdoc-ai/docs/recovery/manuscript.md) · [Reproduce](trustdoc-ai/docs/recovery/reproduce.md)
-<!-- recovery-status:end -->
-
-Earlier study notes, kept as history: [CVEG 2.0](trustdoc-ai/docs/development-results.md) · [CVEG 2.1](trustdoc-ai/docs/followup-v21-results.md) · [CVEG 3.0](trustdoc-ai/docs/cveg3/README.md) · [CUAD](trustdoc-ai/docs/cuad/README.md) · [Publication follow-up](trustdoc-ai/docs/publication/README.md). Their statements about retrieval benefit are superseded by the integrity report.
-
-## Local demo
-
-From `trustdoc-ai/`, use Python 3.11 and Tesseract with English trained data. The optional PDF path uses Poppler. Both services run locally.
+## Quick start: audit your own answers (CPU, no model, no dataset)
 
 ```bash
-python -m venv .venv-demo
-. .venv-demo/bin/activate
-python -m pip install -r requirements-demo.lock
-python -m streamlit run scripts/demo_streamlit.py --server.address 127.0.0.1
+git clone <repository-url> && cd <repository-folder>/labellens
+pip install -r requirements-audit.txt
+python -m app.main            # web app on http://localhost:7860
 ```
 
-### Containers
+The app takes a CSV of model answers with two label sets and ships with synthetic examples. Details, Docker profiles
+and the command line: [`labellens/README.md`](labellens/README.md).
 
-`trustdoc-ai/docker/` holds a CPU image (web page, API, OCR), a GPU image (Qwen view) and an Apptainer recipe; run
-`docker compose up --build` from `trustdoc-ai/`. The Docker files are tested for what they would contain but have not
-been built yet; see [the app guide](trustdoc-ai/docs/app.md).
+## Check the paper's numbers and figures
 
-[API and schema examples](trustdoc-ai/docs/cveg3/schema_examples.md) · [Research reproduction](trustdoc-ai/docs/cveg3/reproduce.md) · [Data and licenses](trustdoc-ai/docs/cveg3/data.md)
+These steps use only the files in this repository (Python 3.11).
+
+```bash
+pip install . -r requirements-report.lock
+python scripts/digest.py                               # rebuild the results digest
+python scripts/paper/check_numbers.py paper/main.tex   # every number must be in the digest or a protocol constant
+python scripts/paper/paper_figures.py                  # charts
+python scripts/paper/diagrams.py                       # diagrams
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
+
+## Run the models
+
+The GPU runs used Slurm on one NVIDIA A100 or RTX 2080 Ti. Versions: [`requirements-linux-cu128.lock`](requirements-linux-cu128.lock).
+Datasets: [`docs/data.md`](docs/data.md). The stages, in order:
+
+| # | Stage | Job script | Protocol |
+|---|---|---|---|
+| 1 | Copying study: data preparation, training, evaluation | `scripts/slurm/dicl/` | [dicl](docs/methodology/protocol-dicl.md) |
+| 2 | Written labelling rules | `scripts/slurm/conv/` | [conventions](docs/methodology/protocol-conventions.md) |
+| 3 | Rule calibration | `scripts/slurm/calib/` | [calibration](docs/methodology/protocol-calibration.md) |
+| 4 | Hashes of known datasets and ReceiptBench sets | `scripts/slurm/vex/prepare.sbatch` | [vex](docs/methodology/protocol-vex.md) |
+| 5 | Two label sets, five models | `scripts/slurm/styles/` | [styles](docs/methodology/protocol-styles.md) |
+| 6 | Intervals, contamination, steering, anomaly scores | `scripts/slurm/lsens/` | [lsens](docs/methodology/protocol-lsens.md), [anomaly](docs/methodology/protocol-anomaly.md) |
+
+**Not yet reproducible from a fresh download.** Stage 1 reads SROIE and CORD files and OCR output that earlier studies
+produced; the code that made them is not in this repository. Later stages depend on stage 1. The job scripts also
+expect this cluster's Slurm setup. Raw model answers and run outputs are not included.
+
+## Repository layout
+
+```
+paper/        LaTeX source, bibliography and figures
+docs/         protocols (methodology/), results (results/), data sources (data.md)
+src/trustdoc/ Python package: data preparation, inference, scoring, analysis
+scripts/      one folder per study, Slurm job scripts, paper checks and figures
+configs/      pinned models, revisions and study settings
+labellens/    audit web app and local extraction service
+tests/        unit tests (python -m unittest discover -s tests, with PYTHONPATH=src)
+```
+
+## Pre-registration
+
+Each protocol in [`docs/methodology/`](docs/methodology/) was committed before its results; later changes are dated
+amendments, listed in the paper. The commit history was filtered for publication (unrelated files removed, commit
+messages trimmed). Author dates are kept, and the commit IDs in the paper refer to this history.
+
+## License
+
+No license has been chosen yet, so all rights are reserved. Third-party datasets and models keep their own licenses.

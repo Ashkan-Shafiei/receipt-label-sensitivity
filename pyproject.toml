@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "receipt-label-sensitivity"
+version = "0.1.0"
+description = "Label sensitivity in receipt field extraction: two human label sets, five small vision-language models"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "Pillow==13.0.0",
+    "psutil==7.2.2",
+    "pyarrow==23.0.1",
+    "pydantic==2.12.5",
+    "PyYAML==6.0.3",
+    "requests==2.34.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

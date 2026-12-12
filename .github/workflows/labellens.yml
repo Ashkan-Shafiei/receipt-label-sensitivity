@@ -8,10 +8,10 @@ on:
         type: boolean
         default: false
   push:
-    paths: ["trustdoc-ai/labellens/**", "trustdoc-ai/docs/results/**", "trustdoc-ai/scripts/digest.py",
+    paths: ["labellens/**", "docs/results/**", "scripts/digest.py",
             ".github/workflows/labellens.yml"]
   pull_request:
-    paths: ["trustdoc-ai/labellens/**", "trustdoc-ai/docs/results/**"]
+    paths: ["labellens/**", "docs/results/**"]
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: trustdoc-ai/labellens
+        working-directory: labellens
     env:
       PYTHONPATH: .
       PYTHONDONTWRITEBYTECODE: "1"
@@ -36,13 +36,13 @@ jobs:
       - run: python -m compileall -q labellens app service
       # The digest must be what the script generates from the committed result files.
       - run: python ../scripts/digest.py && git diff -I '^# Results digest' --exit-code -- ../docs/results/DIGEST.md
-        working-directory: trustdoc-ai/labellens
+        working-directory: labellens
   docker-audit:
     runs-on: ubuntu-latest
     needs: tests
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f trustdoc-ai/labellens/docker/Dockerfile.audit -t labellens-audit trustdoc-ai
+      - run: docker build -f labellens/docker/Dockerfile.audit -t labellens-audit .
       - run: |
           docker run -d --name ll -p 7860:7860 labellens-audit
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:7860/ >/dev/null && exit 0; sleep 2; done
@@ -55,4 +55,4 @@ jobs:
     needs: tests
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f trustdoc-ai/labellens/docker/Dockerfile.extract -t labellens-extract trustdoc-ai
+      - run: docker build -f labellens/docker/Dockerfile.extract -t labellens-extract .

@@ -1,44 +1,32 @@
-# Python virtual environment
-.venv/
-venv/
+# Environments and caches
+.venv*/
 __pycache__/
-*.pyc
-
-# Secrets and API keys
+*.egg-info/
+.pytest_cache/
+/.cache/
+/build/
+/dist/
 .env
 .env.*
-!.env.example
-*.key
-*.pem
 
-# Datasets
-data/
-
-# AI models and checkpoints
-models/
-checkpoints/
+# Data, model weights and run outputs stay local
+/data/
+/runs/
+/logs/
+/artifacts/
+*.safetensors
 *.pt
 *.pth
-*.safetensors
-*.onnx
-*.ckpt
+*.part
+*.parquet
+*.zip
+*.pdf
+*.token
+/secrets/
+/site*.private.json
 
-# Experiment outputs
-results/
-!trustdoc-ai/docs/results/
-logs/
-outputs/
-wandb/
+# Human-check sheets embed third-party receipt images
+/checks/
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Local IDE and AI agent settings
-.vscode/
-
-# Temporary files
-*.tmp
-*.log
-
-# Hugging Face cache
-.venv-cache/
+# The paper compiles from these constructed figures (no dataset content)
+!paper/figures/*.pdf
