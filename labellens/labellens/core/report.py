@@ -65,8 +65,8 @@ def takeaways(s):
     top_kind = s["kinds"][0] if s["kinds"] else None
     total_kinds = sum(k["fields"] for k in s["kinds"])
     return {
-        "forest": (f"Changing the label set moves each model's score by {100 * min(widths):.1f}\u2013"
-                   f"{100 * max(widths):.1f} points"
+        "forest": (f"Each model's strict and lenient scores are {100 * min(widths):.1f}\u2013"
+                   f"{100 * max(widths):.1f} points apart"
                    + (f"; {robust} of {s['robust']['pairs']} pairs stay ordered" if s["robust"]["pairs"] else "")),
         "slope": ("One model: there is no ranking to compare" if len(s["models"]) < 2 else
                   "Every model keeps its place under both label sets" if not changed else
