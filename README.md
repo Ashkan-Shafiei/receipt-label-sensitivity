@@ -39,7 +39,8 @@ and the command line: [`labellens/README.md`](labellens/README.md).
 
 ## Check the paper's numbers and figures
 
-These steps use only the files in this repository (Python 3.11).
+These steps use only the files in this repository (Python 3.11). The diagrams and the tests also need the DejaVu and
+FreeFont typefaces (Debian or Ubuntu: `apt-get install fonts-dejavu-core fonts-freefont-ttf`).
 
 ```bash
 pip install . -r requirements-report.lock
