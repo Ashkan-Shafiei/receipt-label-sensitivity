@@ -2,6 +2,8 @@
 
 **An audit of two human label sets, five small vision-language models and a triage of label anomalies**
 
+[![Tests](https://github.com/Ashkan-Shafiei/receipt-label-sensitivity/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashkan-Shafiei/receipt-label-sensitivity/actions/workflows/ci.yml) [![LabelLens](https://github.com/Ashkan-Shafiei/receipt-label-sensitivity/actions/workflows/labellens.yml/badge.svg)](https://github.com/Ashkan-Shafiei/receipt-label-sensitivity/actions/workflows/labellens.yml)
+
 How much of a benchmark score belongs to the labels rather than to the model? 3,063 of 4,611 ReceiptBench shop and
 restaurant receipts are images already in WildReceipt, CORU or SROIE, so they carry two separately produced human
 label sets. Five frozen models read 1,005 of them (company, date, total), and every answer is scored against both.
